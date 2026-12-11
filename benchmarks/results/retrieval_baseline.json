@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-10T22:49:40.265196",
+  "dataset": "benchmarks/datasets/k12_eval_v2.jsonl",
+  "total_items": 120,
+  "evaluated_answerable": 100,
+  "top_k": 5,
+  "vector_store_chunks": 2638,
+  "variants": {
+    "dense_hybrid_lexical": {
+      "recall@5": 0.9,
+      "mrr@5": 0.8642,
+      "ndcg@5": 0.8623,
+      "num_samples": 100,
+      "avg_latency_ms": 67.59,
+      "p50_latency_ms": 51.123,
+      "p95_latency_ms": 136.057
+    },
+    "kg_enhanced": {
+      "recall@5": 0.88,
+      "mrr@5": 0.825,
+      "ndcg@5": 0.8329,
+      "num_samples": 100,
+      "avg_latency_ms": 2.23,
+      "p50_latency_ms": 2.183,
+      "p95_latency_ms": 3.001
+    }
+  }
+}

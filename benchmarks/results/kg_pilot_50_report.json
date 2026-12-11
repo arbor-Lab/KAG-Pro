@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-10T23:38:59.293268",
+  "pilot_chunks": 50,
+  "total_corpus_chunks": 2638,
+  "max_triples_per_chunk": 5,
+  "min_confidence": 0.75,
+  "error_chunks": 0,
+  "extracted_triples_raw": 211,
+  "avg_triples_per_chunk": 4.22,
+  "kg_growth": {
+    "base_entities": 168,
+    "merged_entities": 458,
+    "new_entities": 290,
+    "base_relations": 132,
+    "merged_relations": 343,
+    "new_relations": 211
+  },
+  "tokens": {
+    "pilot_prompt_tokens": 24043,
+    "pilot_completion_tokens": 10515,
+    "pilot_total_tokens": 34558,
+    "avg_prompt_per_chunk": 480.9,
+    "avg_completion_per_chunk": 210.3,
+    "projected_full_corpus_prompt_tokens": 1268508,
+    "projected_full_corpus_completion_tokens": 554771,
+    "avg_latency_ms": 943.0
+  },
+  "per_subject_triples": {
+    "biology": 28,
+    "chemistry": 20,
+    "chinese": 18,
+    "english": 28,
+    "general": 27,
+    "geography": 25,
+    "history": 23,
+    "math": 23,
+    "physics": 19
+  }
+}

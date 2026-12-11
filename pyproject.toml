@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kag-pro"
+version = "0.1.0"
+description = "Knowledge-Augmented Generation for Education — 面向全学段教育的知识增强大语言模型智能问答框架"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "KAG-Pro Team"}]
+
+dependencies = [
+    "openai>=1.0",
+    "chromadb>=0.5",
+    "langchain-text-splitters>=0.3",
+    "jieba>=0.42",
+    "rank-bm25>=0.2.2",
+    "python-dotenv>=1.0",
+    "pypdf>=5.0",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "uvicorn[standard]>=0.32", "pydantic>=2.0", "python-multipart>=0.0.9"]
+local-embed = ["sentence-transformers>=3.0"]
+multimodal = [
+    "torch>=2.0",
+    "transformers>=4.35",
+    "pillow>=10.0",
+    "accelerate>=0.24",
+]
+clip-embed = ["clip>=1.0", "torchvision>=0.16"]
+faiss = ["faiss-cpu>=1.8"]
+dev = ["pytest>=8.0", "pytest-cov>=6.0", "ruff>=0.5", "pre-commit>=3.6"]
+all = ["kag-pro[server,local-embed,multimodal,clip-embed,faiss,dev]"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src", "tests"]
+exclude = [
+    "src/kag_pro/data/external/**",
+]
+extend-exclude = ["src/kag_pro/data/external"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B006",  # mutable argument defaults
+    "B905",  # zip without strict
+    "E722",  # bare except
+    "UP031", # percent format (false positives with f-strings)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["B", "UP"]

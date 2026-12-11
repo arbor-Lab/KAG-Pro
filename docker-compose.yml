@@ -1,0 +1,28 @@
+services:
+  kag-pro:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kag-pro:0.1.0
+    container_name: kag-pro-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # 显式覆盖容器内路径；模型权重通过 volume 挂载，不打进镜像
+      CHROMA_PERSIST_DIR: /app/data/chroma_db
+      HF_HOME: /models
+      SENTENCE_TRANSFORMERS_HOME: /models
+    volumes:
+      # 单机开发：与宿主机共用 ./data；生产必须换成独立数据卷（容器可写会导致
+      # 两边同时重建索引，历史上出现过 2606 -> 5237 的二次写入事故）
+      - ./data:/app/data
+      - ${HOME}/.cache/huggingface:/models
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped

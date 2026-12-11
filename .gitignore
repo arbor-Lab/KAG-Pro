@@ -1,0 +1,51 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Logs & runtime state
+*.log
+data/chroma_db/
+data/error_history.json
+data/knowledge_state.json
+benchmark_results.json
+ab_test_reports/
+
+# User uploaded images (keep directory only)
+frontend/uploads/*
+!frontend/uploads/.gitkeep
+
+# Local tool caches & cloud sync temp directories
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# External datasets (too large for Git, download separately)
+src/kag_pro/data/external/*.csv
+src/kag_pro/data/external/*.json
+src/kag_pro/data/external/SC-Ques-main/datasets/
+src/kag_pro/data/external/math23k_train.json
+data/*.jsonl
+
+# Large KG build artifacts (>1MB): regenerate with scripts/pilot_kg_extract.py + scripts/consolidate_kg.py
+data/kg_pilot_4subj*.json
+data/kg_pilot_guardcheck.json
+benchmarks/results/*.jsonl
+# Knowledge-tracing dataset (31MB) and checkpoints: regenerate with scripts/train_kt_models.py
+data/kt/

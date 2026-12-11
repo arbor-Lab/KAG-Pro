@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-10T23:58:35.013244",
+  "pilot_chunks": 1394,
+  "subjects_filter": [
+    "math",
+    "physics",
+    "chemistry",
+    "biology"
+  ],
+  "workers": 8,
+  "total_corpus_chunks": 2638,
+  "max_triples_per_chunk": 5,
+  "min_confidence": 0.75,
+  "error_chunks": 0,
+  "extracted_triples_raw": 5104,
+  "avg_triples_per_chunk": 3.66,
+  "kg_growth": {
+    "base_entities": 168,
+    "merged_entities": 5082,
+    "new_entities": 4914,
+    "base_relations": 132,
+    "merged_relations": 4972,
+    "new_relations": 4840
+  },
+  "tokens": {
+    "pilot_prompt_tokens": 865802,
+    "pilot_completion_tokens": 264548,
+    "pilot_total_tokens": 1130350,
+    "avg_prompt_per_chunk": 621.1,
+    "avg_completion_per_chunk": 189.8,
+    "projected_full_corpus_prompt_tokens": 1638440,
+    "projected_full_corpus_completion_tokens": 500629,
+    "avg_latency_ms": 862.4
+  },
+  "per_subject_triples": {
+    "biology": 849,
+    "chemistry": 678,
+    "math": 2295,
+    "physics": 1282
+  }
+}

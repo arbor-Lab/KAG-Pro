@@ -1,0 +1,18 @@
+{
+  "mode": "rebuild",
+  "before": 2606,
+  "chunks": 2606,
+  "after": 2606,
+  "subject_totals": {
+    "math": 842,
+    "physics": 338,
+    "chemistry": 235,
+    "chinese": 139,
+    "english": 131,
+    "general": 246,
+    "biology": 241,
+    "geography": 196,
+    "history": 238
+  },
+  "idempotent": true
+}

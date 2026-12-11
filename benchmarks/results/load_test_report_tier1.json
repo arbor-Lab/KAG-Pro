@@ -1,0 +1,58 @@
+{
+  "base_url": "http://127.0.0.1:8010",
+  "generated_at": "2026-12-11 09:52:06",
+  "server_pid": 62358,
+  "env": {
+    "KAG_LLM_STUB": ""
+  },
+  "tier1": {
+    "question": "一元二次方程的判别式是什么？",
+    "runs": [
+      {
+        "requests": 1704,
+        "errors": 0,
+        "error_rate": 0.0,
+        "qps": 56.68,
+        "p50_ms": 85.7,
+        "p95_ms": 103.4,
+        "p99_ms": 135.6,
+        "mean_ms": 88.2,
+        "max_ms": 292.9,
+        "concurrency": 5,
+        "duration_s": 30.1,
+        "rss_peak_mb": 682.1,
+        "rss_samples": 60
+      },
+      {
+        "requests": 1708,
+        "errors": 0,
+        "error_rate": 0.0,
+        "qps": 56.8,
+        "p50_ms": 180.4,
+        "p95_ms": 267.0,
+        "p99_ms": 305.0,
+        "mean_ms": 176.1,
+        "max_ms": 441.6,
+        "concurrency": 10,
+        "duration_s": 30.1,
+        "rss_peak_mb": 690.9,
+        "rss_samples": 60
+      },
+      {
+        "requests": 1928,
+        "errors": 0,
+        "error_rate": 0.0,
+        "qps": 64.11,
+        "p50_ms": 314.9,
+        "p95_ms": 429.5,
+        "p99_ms": 479.8,
+        "mean_ms": 311.9,
+        "max_ms": 539.8,
+        "concurrency": 20,
+        "duration_s": 30.1,
+        "rss_peak_mb": 674.0,
+        "rss_samples": 60
+      }
+    ]
+  }
+}

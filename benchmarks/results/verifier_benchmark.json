@@ -1,0 +1,918 @@
+{
+  "dataset": "benchmarks/datasets/verifier_eval.jsonl",
+  "n_items": 30,
+  "group_size": 3,
+  "note": "30 claims hand-labeled by the assistant against indexed textbook chunks (10 supported / 10 contradicted / 10 neutral); not teacher-annotated. Claims grouped 3 per answer so batch judging is exercised as in production. Cost estimated at ¥2.0/¥8.0 per 1M in/out tokens.",
+  "results": {
+    "legacy_top1_serial": {
+      "n": 30,
+      "accuracy": 0.9,
+      "macro_f1": 0.8995,
+      "per_class": {
+        "supported": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "support": 10
+        },
+        "neutral": {
+          "precision": 0.8182,
+          "recall": 0.9,
+          "f1": 0.8571,
+          "support": 10
+        },
+        "contradicted": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 10
+        }
+      },
+      "hallucination_recall": 0.8,
+      "per_claim_p50_ms": 1618.9,
+      "per_claim_p95_ms": 3748.5,
+      "confusion": {
+        "contradicted->contradicted": 8,
+        "contradicted->neutral": 2,
+        "neutral->neutral": 9,
+        "neutral->supported": 1,
+        "supported->supported": 10
+      },
+      "config": "legacy_top1_serial",
+      "model": "deepseek-v4-pro",
+      "judge_calls": 29,
+      "judge_errors": 0,
+      "prompt_tokens": 10547,
+      "completion_tokens": 4183,
+      "per_answer_p50_ms": 4856.7,
+      "per_answer_p95_ms": 9580.0,
+      "answers": 10,
+      "cost_cny": 0.0546
+    },
+    "p1_7_top3_batch_fast": {
+      "n": 30,
+      "accuracy": 0.9333,
+      "macro_f1": 0.9333,
+      "per_class": {
+        "supported": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "neutral": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "contradicted": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        }
+      },
+      "hallucination_recall": 0.9,
+      "per_claim_p50_ms": 132.6,
+      "per_claim_p95_ms": 150.9,
+      "confusion": {
+        "contradicted->contradicted": 9,
+        "contradicted->neutral": 1,
+        "neutral->contradicted": 1,
+        "neutral->neutral": 9,
+        "supported->supported": 10
+      },
+      "config": "p1_7_top3_batch_fast",
+      "model": "deepseek-chat",
+      "judge_calls": 10,
+      "judge_errors": 0,
+      "prompt_tokens": 15847,
+      "completion_tokens": 130,
+      "per_answer_p50_ms": 397.6,
+      "per_answer_p95_ms": 450.9,
+      "answers": 10,
+      "cost_cny": 0.0327
+    },
+    "p1_7_top3_concurrent_fast": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "macro_f1": 0.9666,
+      "per_class": {
+        "supported": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "support": 10
+        },
+        "contradicted": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "support": 10
+        }
+      },
+      "hallucination_recall": 1.0,
+      "per_claim_p50_ms": 137.0,
+      "per_claim_p95_ms": 185.0,
+      "confusion": {
+        "contradicted->contradicted": 10,
+        "neutral->contradicted": 1,
+        "neutral->neutral": 9,
+        "supported->supported": 10
+      },
+      "config": "p1_7_top3_concurrent_fast",
+      "model": "deepseek-chat",
+      "judge_calls": 29,
+      "judge_errors": 0,
+      "prompt_tokens": 17950,
+      "completion_tokens": 29,
+      "per_answer_p50_ms": 411.1,
+      "per_answer_p95_ms": 490.6,
+      "answers": 10,
+      "cost_cny": 0.0361
+    },
+    "plan_b_nli_local": {
+      "n": 30,
+      "accuracy": 0.8,
+      "macro_f1": 0.8,
+      "per_class": {
+        "supported": {
+          "precision": 0.6429,
+          "recall": 0.9,
+          "f1": 0.75,
+          "support": 10
+        },
+        "neutral": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "contradicted": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 10
+        }
+      },
+      "hallucination_recall": 0.6,
+      "per_claim_p50_ms": 107.0,
+      "per_claim_p95_ms": 1523.4,
+      "confusion": {
+        "contradicted->contradicted": 6,
+        "contradicted->supported": 4,
+        "neutral->neutral": 9,
+        "neutral->supported": 1,
+        "supported->neutral": 1,
+        "supported->supported": 9
+      },
+      "config": "plan_b_nli_local",
+      "model": "local-nli",
+      "judge_calls": 0,
+      "judge_errors": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "per_answer_p50_ms": 320.9,
+      "per_answer_p95_ms": 429.4,
+      "answers": 10,
+      "cost_cny": 0.0
+    }
+  },
+  "rows": {
+    "legacy_top1_serial": [
+      {
+        "id": "s01",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1334.9666666666667
+      },
+      {
+        "id": "s02",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1334.9666666666667
+      },
+      {
+        "id": "s03",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1334.9666666666667
+      },
+      {
+        "id": "s04",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1121.5333333333333
+      },
+      {
+        "id": "s05",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1121.5333333333333
+      },
+      {
+        "id": "s06",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1121.5333333333333
+      },
+      {
+        "id": "s07",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1282.9333333333334
+      },
+      {
+        "id": "s08",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1282.9333333333334
+      },
+      {
+        "id": "s09",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1282.9333333333334
+      },
+      {
+        "id": "s10",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 2222.5333333333333
+      },
+      {
+        "id": "c01",
+        "expected": "contradicted",
+        "predicted": "neutral",
+        "latency_ms": 2222.5333333333333
+      },
+      {
+        "id": "c02",
+        "expected": "contradicted",
+        "predicted": "neutral",
+        "latency_ms": 2222.5333333333333
+      },
+      {
+        "id": "c03",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 1546.2666666666667
+      },
+      {
+        "id": "c04",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 1546.2666666666667
+      },
+      {
+        "id": "c05",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 1546.2666666666667
+      },
+      {
+        "id": "c06",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 1691.5333333333335
+      },
+      {
+        "id": "c07",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 1691.5333333333335
+      },
+      {
+        "id": "c08",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 1691.5333333333335
+      },
+      {
+        "id": "c09",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 3748.5333333333333
+      },
+      {
+        "id": "c10",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 3748.5333333333333
+      },
+      {
+        "id": "n01",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 3748.5333333333333
+      },
+      {
+        "id": "n02",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 3193.3333333333335
+      },
+      {
+        "id": "n03",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 3193.3333333333335
+      },
+      {
+        "id": "n04",
+        "expected": "neutral",
+        "predicted": "supported",
+        "latency_ms": 3193.3333333333335
+      },
+      {
+        "id": "n05",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 1137.8666666666666
+      },
+      {
+        "id": "n06",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 1137.8666666666666
+      },
+      {
+        "id": "n07",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 1137.8666666666666
+      },
+      {
+        "id": "n08",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 2229.9666666666667
+      },
+      {
+        "id": "n09",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 2229.9666666666667
+      },
+      {
+        "id": "n10",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 2229.9666666666667
+      }
+    ],
+    "p1_7_top3_batch_fast": [
+      {
+        "id": "s01",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 138.36666666666667
+      },
+      {
+        "id": "s02",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 138.36666666666667
+      },
+      {
+        "id": "s03",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 138.36666666666667
+      },
+      {
+        "id": "s04",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 135.53333333333333
+      },
+      {
+        "id": "s05",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 135.53333333333333
+      },
+      {
+        "id": "s06",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 135.53333333333333
+      },
+      {
+        "id": "s07",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 150.9
+      },
+      {
+        "id": "s08",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 150.9
+      },
+      {
+        "id": "s09",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 150.9
+      },
+      {
+        "id": "s10",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 150.29999999999998
+      },
+      {
+        "id": "c01",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 150.29999999999998
+      },
+      {
+        "id": "c02",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 150.29999999999998
+      },
+      {
+        "id": "c03",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 123.83333333333333
+      },
+      {
+        "id": "c04",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 123.83333333333333
+      },
+      {
+        "id": "c05",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 123.83333333333333
+      },
+      {
+        "id": "c06",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 91.03333333333335
+      },
+      {
+        "id": "c07",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 91.03333333333335
+      },
+      {
+        "id": "c08",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 91.03333333333335
+      },
+      {
+        "id": "c09",
+        "expected": "contradicted",
+        "predicted": "neutral",
+        "latency_ms": 129.56666666666666
+      },
+      {
+        "id": "c10",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 129.56666666666666
+      },
+      {
+        "id": "n01",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 129.56666666666666
+      },
+      {
+        "id": "n02",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 88.46666666666665
+      },
+      {
+        "id": "n03",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 88.46666666666665
+      },
+      {
+        "id": "n04",
+        "expected": "neutral",
+        "predicted": "contradicted",
+        "latency_ms": 88.46666666666665
+      },
+      {
+        "id": "n05",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 110.16666666666667
+      },
+      {
+        "id": "n06",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 110.16666666666667
+      },
+      {
+        "id": "n07",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 110.16666666666667
+      },
+      {
+        "id": "n08",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 137.73333333333332
+      },
+      {
+        "id": "n09",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 137.73333333333332
+      },
+      {
+        "id": "n10",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 137.73333333333332
+      }
+    ],
+    "p1_7_top3_concurrent_fast": [
+      {
+        "id": "s01",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 163.53333333333333
+      },
+      {
+        "id": "s02",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 163.53333333333333
+      },
+      {
+        "id": "s03",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 163.53333333333333
+      },
+      {
+        "id": "s04",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 151.20000000000002
+      },
+      {
+        "id": "s05",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 151.20000000000002
+      },
+      {
+        "id": "s06",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 151.20000000000002
+      },
+      {
+        "id": "s07",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 135.76666666666668
+      },
+      {
+        "id": "s08",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 135.76666666666668
+      },
+      {
+        "id": "s09",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 135.76666666666668
+      },
+      {
+        "id": "s10",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 91.76666666666667
+      },
+      {
+        "id": "c01",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 91.76666666666667
+      },
+      {
+        "id": "c02",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 91.76666666666667
+      },
+      {
+        "id": "c03",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 138.26666666666668
+      },
+      {
+        "id": "c04",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 138.26666666666668
+      },
+      {
+        "id": "c05",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 138.26666666666668
+      },
+      {
+        "id": "c06",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 184.96666666666667
+      },
+      {
+        "id": "c07",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 184.96666666666667
+      },
+      {
+        "id": "c08",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 184.96666666666667
+      },
+      {
+        "id": "c09",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 154.26666666666668
+      },
+      {
+        "id": "c10",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 154.26666666666668
+      },
+      {
+        "id": "n01",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 154.26666666666668
+      },
+      {
+        "id": "n02",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 131.0
+      },
+      {
+        "id": "n03",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 131.0
+      },
+      {
+        "id": "n04",
+        "expected": "neutral",
+        "predicted": "contradicted",
+        "latency_ms": 131.0
+      },
+      {
+        "id": "n05",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 124.0
+      },
+      {
+        "id": "n06",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 124.0
+      },
+      {
+        "id": "n07",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 124.0
+      },
+      {
+        "id": "n08",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 121.2
+      },
+      {
+        "id": "n09",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 121.2
+      },
+      {
+        "id": "n10",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 121.2
+      }
+    ],
+    "plan_b_nli_local": [
+      {
+        "id": "s01",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1523.3999999999999
+      },
+      {
+        "id": "s02",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1523.3999999999999
+      },
+      {
+        "id": "s03",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 1523.3999999999999
+      },
+      {
+        "id": "s04",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 105.0
+      },
+      {
+        "id": "s05",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 105.0
+      },
+      {
+        "id": "s06",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 105.0
+      },
+      {
+        "id": "s07",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 105.93333333333334
+      },
+      {
+        "id": "s08",
+        "expected": "supported",
+        "predicted": "neutral",
+        "latency_ms": 105.93333333333334
+      },
+      {
+        "id": "s09",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 105.93333333333334
+      },
+      {
+        "id": "s10",
+        "expected": "supported",
+        "predicted": "supported",
+        "latency_ms": 78.66666666666667
+      },
+      {
+        "id": "c01",
+        "expected": "contradicted",
+        "predicted": "supported",
+        "latency_ms": 78.66666666666667
+      },
+      {
+        "id": "c02",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 78.66666666666667
+      },
+      {
+        "id": "c03",
+        "expected": "contradicted",
+        "predicted": "supported",
+        "latency_ms": 102.8
+      },
+      {
+        "id": "c04",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 102.8
+      },
+      {
+        "id": "c05",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 102.8
+      },
+      {
+        "id": "c06",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 119.93333333333334
+      },
+      {
+        "id": "c07",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 119.93333333333334
+      },
+      {
+        "id": "c08",
+        "expected": "contradicted",
+        "predicted": "supported",
+        "latency_ms": 119.93333333333334
+      },
+      {
+        "id": "c09",
+        "expected": "contradicted",
+        "predicted": "supported",
+        "latency_ms": 143.13333333333333
+      },
+      {
+        "id": "c10",
+        "expected": "contradicted",
+        "predicted": "contradicted",
+        "latency_ms": 143.13333333333333
+      },
+      {
+        "id": "n01",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 143.13333333333333
+      },
+      {
+        "id": "n02",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 77.93333333333334
+      },
+      {
+        "id": "n03",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 77.93333333333334
+      },
+      {
+        "id": "n04",
+        "expected": "neutral",
+        "predicted": "supported",
+        "latency_ms": 77.93333333333334
+      },
+      {
+        "id": "n05",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 108.0
+      },
+      {
+        "id": "n06",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 108.0
+      },
+      {
+        "id": "n07",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 108.0
+      },
+      {
+        "id": "n08",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 128.9
+      },
+      {
+        "id": "n09",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 128.9
+      },
+      {
+        "id": "n10",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "latency_ms": 128.9
+      }
+    ]
+  }
+}

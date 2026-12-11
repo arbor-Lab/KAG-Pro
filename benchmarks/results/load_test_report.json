@@ -1,0 +1,714 @@
+{
+  "generated_at": "2026-12-11 09:54:16",
+  "environment": {
+    "machine": "MacBook (Apple Silicon), 单进程 uvicorn，无 gunicorn worker",
+    "python": "3.13.5 (venv)",
+    "index": "ChromaDB kagpro_education 2606 chunks（去重后重建）",
+    "embedder": "BAAI/bge-large-zh-v1.5 (CPU)",
+    "retrieval_mode": "dense_lexical + 168 手写 KG"
+  },
+  "tier1": {
+    "question": "一元二次方程的判别式是什么？",
+    "runs": [
+      {
+        "requests": 1704,
+        "errors": 0,
+        "error_rate": 0.0,
+        "qps": 56.68,
+        "p50_ms": 85.7,
+        "p95_ms": 103.4,
+        "p99_ms": 135.6,
+        "mean_ms": 88.2,
+        "max_ms": 292.9,
+        "concurrency": 5,
+        "duration_s": 30.1,
+        "rss_peak_mb": 682.1,
+        "rss_samples": 60
+      },
+      {
+        "requests": 1708,
+        "errors": 0,
+        "error_rate": 0.0,
+        "qps": 56.8,
+        "p50_ms": 180.4,
+        "p95_ms": 267.0,
+        "p99_ms": 305.0,
+        "mean_ms": 176.1,
+        "max_ms": 441.6,
+        "concurrency": 10,
+        "duration_s": 30.1,
+        "rss_peak_mb": 690.9,
+        "rss_samples": 60
+      },
+      {
+        "requests": 1928,
+        "errors": 0,
+        "error_rate": 0.0,
+        "qps": 64.11,
+        "p50_ms": 314.9,
+        "p95_ms": 429.5,
+        "p99_ms": 479.8,
+        "mean_ms": 311.9,
+        "max_ms": 539.8,
+        "concurrency": 20,
+        "duration_s": 30.1,
+        "rss_peak_mb": 674.0,
+        "rss_samples": 60
+      }
+    ],
+    "llm": "StubGenerator (KAG_LLM_STUB=1)",
+    "verify": false,
+    "note": "只压 FastAPI + BGE + ChromaDB + KG-PPR；每档 30s，请求为同一问题"
+  },
+  "tier2": {
+    "verify_false": {
+      "requests": 15,
+      "errors": 0,
+      "error_rate": 0.0,
+      "qps": 0.19,
+      "p50_ms": 13816.1,
+      "p95_ms": 19419.7,
+      "p99_ms": 22412.8,
+      "mean_ms": 13303.6,
+      "max_ms": 23161.1,
+      "verify": false,
+      "concurrency": 3,
+      "generated_requests": 15,
+      "generated_only": {
+        "p50_ms": 13816.1,
+        "p95_ms": 19419.7,
+        "mean_ms": 13303.6
+      },
+      "stages": {
+        "means_ms": {
+          "retrieval_ms": 114.3,
+          "kg_ms": 0.8,
+          "llm_ms": 11228.5,
+          "verifier_ms": 0.0
+        },
+        "share_pct": {
+          "retrieval_ms": 1.0,
+          "kg_ms": 0.0,
+          "llm_ms": 99.0,
+          "verifier_ms": 0.0
+        }
+      },
+      "records": [
+        {
+          "query": "光合作用的光反应和暗反应分别在哪里进行？",
+          "verify": false,
+          "ok": true,
+          "ms": 5669.6,
+          "timings": {
+            "analysis_ms": 1869.4,
+            "retrieval_ms": 140.4,
+            "kg_ms": 0.7,
+            "llm_ms": 3652.7,
+            "verifier_ms": 0.0,
+            "total_ms": 5663.3
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 175,
+          "generated": true
+        },
+        {
+          "query": "一元二次方程的判别式是什么？",
+          "verify": false,
+          "ok": true,
+          "ms": 13889.1,
+          "timings": {
+            "analysis_ms": 1816.8,
+            "retrieval_ms": 31.8,
+            "kg_ms": 1.5,
+            "llm_ms": 12022.1,
+            "verifier_ms": 0.0,
+            "total_ms": 13872.3
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 815,
+          "generated": true
+        },
+        {
+          "query": "牛顿第二定律的表达式和适用条件是什么？",
+          "verify": false,
+          "ok": true,
+          "ms": 14124.9,
+          "timings": {
+            "analysis_ms": 1816.9,
+            "retrieval_ms": 179.1,
+            "kg_ms": 0.6,
+            "llm_ms": 12122.9,
+            "verifier_ms": 0.0,
+            "total_ms": 14119.5
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 568,
+          "generated": true
+        },
+        {
+          "query": "鸦片战争对中国社会性质有什么影响？",
+          "verify": false,
+          "ok": true,
+          "ms": 13132.1,
+          "timings": {
+            "analysis_ms": 2059.4,
+            "retrieval_ms": 130.0,
+            "kg_ms": 0.6,
+            "llm_ms": 10938.6,
+            "verifier_ms": 0.0,
+            "total_ms": 13128.6
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 260,
+          "generated": true
+        },
+        {
+          "query": "等差数列的通项公式如何推导？",
+          "verify": false,
+          "ok": true,
+          "ms": 8177.2,
+          "timings": {
+            "analysis_ms": 1723.8,
+            "retrieval_ms": 127.6,
+            "kg_ms": 0.7,
+            "llm_ms": 6321.9,
+            "verifier_ms": 0.0,
+            "total_ms": 8174.0
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 531,
+          "generated": true
+        },
+        {
+          "query": "欧姆定律的内容是什么？",
+          "verify": false,
+          "ok": true,
+          "ms": 10186.7,
+          "timings": {
+            "analysis_ms": 1971.9,
+            "retrieval_ms": 116.1,
+            "kg_ms": 0.7,
+            "llm_ms": 8093.9,
+            "verifier_ms": 0.0,
+            "total_ms": 10182.6
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 418,
+          "generated": true
+        },
+        {
+          "query": "细胞膜的流动镶嵌模型有哪些要点？",
+          "verify": false,
+          "ok": true,
+          "ms": 14709.0,
+          "timings": {
+            "analysis_ms": 2414.1,
+            "retrieval_ms": 130.2,
+            "kg_ms": 0.7,
+            "llm_ms": 12160.9,
+            "verifier_ms": 0.0,
+            "total_ms": 14705.9
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 287,
+          "generated": true
+        },
+        {
+          "query": "勾股定理的逆定理如何判断直角三角形？",
+          "verify": false,
+          "ok": true,
+          "ms": 23161.1,
+          "timings": {
+            "analysis_ms": 1847.3,
+            "retrieval_ms": 96.1,
+            "kg_ms": 1.1,
+            "llm_ms": 21213.2,
+            "verifier_ms": 0.0,
+            "total_ms": 23157.8
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 484,
+          "generated": true
+        },
+        {
+          "query": "唐朝三省六部制的运行机制是怎样的？",
+          "verify": false,
+          "ok": true,
+          "ms": 13816.1,
+          "timings": {
+            "analysis_ms": 1988.1,
+            "retrieval_ms": 113.8,
+            "kg_ms": 0.5,
+            "llm_ms": 11709.4,
+            "verifier_ms": 0.0,
+            "total_ms": 13811.8
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 338,
+          "generated": true
+        },
+        {
+          "query": "化学反应平衡常数的物理意义是什么？",
+          "verify": false,
+          "ok": true,
+          "ms": 10486.8,
+          "timings": {
+            "analysis_ms": 2140.7,
+            "retrieval_ms": 102.6,
+            "kg_ms": 0.7,
+            "llm_ms": 8239.0,
+            "verifier_ms": 0.0,
+            "total_ms": 10483.0
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 445,
+          "generated": true
+        },
+        {
+          "query": "概率的加法公式在什么条件下成立？",
+          "verify": false,
+          "ok": true,
+          "ms": 17816.3,
+          "timings": {
+            "analysis_ms": 1336.4,
+            "retrieval_ms": 87.5,
+            "kg_ms": 1.0,
+            "llm_ms": 16388.3,
+            "verifier_ms": 0.0,
+            "total_ms": 17813.2
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 601,
+          "generated": true
+        },
+        {
+          "query": "辛亥革命的历史意义是什么？",
+          "verify": false,
+          "ok": true,
+          "ms": 11440.8,
+          "timings": {
+            "analysis_ms": 2106.3,
+            "retrieval_ms": 116.1,
+            "kg_ms": 0.8,
+            "llm_ms": 9213.9,
+            "verifier_ms": 0.0,
+            "total_ms": 11437.1
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 442,
+          "generated": true
+        },
+        {
+          "query": "DNA 复制为什么是半保留复制？",
+          "verify": false,
+          "ok": true,
+          "ms": 14267.3,
+          "timings": {
+            "analysis_ms": 2096.5,
+            "retrieval_ms": 108.4,
+            "kg_ms": 0.7,
+            "llm_ms": 12056.3,
+            "verifier_ms": 0.0,
+            "total_ms": 14262.0
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 372,
+          "generated": true
+        },
+        {
+          "query": "函数的单调性与导数的关系是什么？",
+          "verify": false,
+          "ok": true,
+          "ms": 10926.7,
+          "timings": {
+            "analysis_ms": 2130.4,
+            "retrieval_ms": 117.2,
+            "kg_ms": 0.7,
+            "llm_ms": 8675.3,
+            "verifier_ms": 0.0,
+            "total_ms": 10923.7
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 533,
+          "generated": true
+        },
+        {
+          "query": "季风气候对我国农业生产有什么影响？",
+          "verify": false,
+          "ok": true,
+          "ms": 17750.8,
+          "timings": {
+            "analysis_ms": 2010.8,
+            "retrieval_ms": 117.0,
+            "kg_ms": 0.7,
+            "llm_ms": 15618.8,
+            "verifier_ms": 0.0,
+            "total_ms": 17747.2
+          },
+          "status": 200,
+          "verdict": null,
+          "stage": "初中",
+          "answer_len": 439,
+          "generated": true
+        }
+      ]
+    },
+    "verify_true": {
+      "requests": 15,
+      "errors": 0,
+      "error_rate": 0.0,
+      "qps": 0.1,
+      "p50_ms": 21125.3,
+      "p95_ms": 54329.1,
+      "p99_ms": 69623.2,
+      "mean_ms": 27249.8,
+      "max_ms": 73446.7,
+      "verify": true,
+      "concurrency": 3,
+      "generated_requests": 15,
+      "generated_only": {
+        "p50_ms": 21125.3,
+        "p95_ms": 54329.1,
+        "mean_ms": 27249.8
+      },
+      "stages": {
+        "means_ms": {
+          "retrieval_ms": 38.5,
+          "kg_ms": 1.4,
+          "llm_ms": 19364.7,
+          "verifier_ms": 1737.4
+        },
+        "share_pct": {
+          "retrieval_ms": 0.2,
+          "kg_ms": 0.0,
+          "llm_ms": 91.6,
+          "verifier_ms": 8.2
+        }
+      },
+      "records": [
+        {
+          "query": "光合作用的光反应和暗反应分别在哪里进行？",
+          "verify": true,
+          "ok": true,
+          "ms": 11501.8,
+          "timings": {
+            "analysis_ms": 2480.1,
+            "retrieval_ms": 49.9,
+            "kg_ms": 6.2,
+            "llm_ms": 7280.6,
+            "verifier_ms": 1665.1,
+            "total_ms": 11495.8
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 218,
+          "generated": true
+        },
+        {
+          "query": "一元二次方程的判别式是什么？",
+          "verify": true,
+          "ok": true,
+          "ms": 21125.3,
+          "timings": {
+            "analysis_ms": 1963.9,
+            "retrieval_ms": 38.4,
+            "kg_ms": 1.4,
+            "llm_ms": 17341.0,
+            "verifier_ms": 1764.0,
+            "total_ms": 21108.7
+          },
+          "status": 200,
+          "verdict": "MEDIUM",
+          "stage": "初中",
+          "answer_len": 369,
+          "generated": true
+        },
+        {
+          "query": "鸦片战争对中国社会性质有什么影响？",
+          "verify": true,
+          "ok": true,
+          "ms": 21734.8,
+          "timings": {
+            "analysis_ms": 2408.2,
+            "retrieval_ms": 38.2,
+            "kg_ms": 0.8,
+            "llm_ms": 17549.4,
+            "verifier_ms": 1722.7,
+            "total_ms": 21731.7
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 357,
+          "generated": true
+        },
+        {
+          "query": "等差数列的通项公式如何推导？",
+          "verify": true,
+          "ok": true,
+          "ms": 14924.0,
+          "timings": {
+            "analysis_ms": 2499.7,
+            "retrieval_ms": 39.6,
+            "kg_ms": 0.9,
+            "llm_ms": 10962.6,
+            "verifier_ms": 1415.0,
+            "total_ms": 14917.9
+          },
+          "status": 200,
+          "verdict": "MEDIUM",
+          "stage": "初中",
+          "answer_len": 589,
+          "generated": true
+        },
+        {
+          "query": "牛顿第二定律的表达式和适用条件是什么？",
+          "verify": true,
+          "ok": true,
+          "ms": 37628.7,
+          "timings": {
+            "analysis_ms": 2482.1,
+            "retrieval_ms": 52.6,
+            "kg_ms": 0.7,
+            "llm_ms": 33563.9,
+            "verifier_ms": 1505.7,
+            "total_ms": 37624.4
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "高中",
+          "answer_len": 537,
+          "generated": true
+        },
+        {
+          "query": "欧姆定律的内容是什么？",
+          "verify": true,
+          "ok": true,
+          "ms": 15414.7,
+          "timings": {
+            "analysis_ms": 2435.1,
+            "retrieval_ms": 39.7,
+            "kg_ms": 0.9,
+            "llm_ms": 11131.9,
+            "verifier_ms": 1786.5,
+            "total_ms": 15411.7
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 412,
+          "generated": true
+        },
+        {
+          "query": "勾股定理的逆定理如何判断直角三角形？",
+          "verify": true,
+          "ok": true,
+          "ms": 20648.9,
+          "timings": {
+            "analysis_ms": 2069.1,
+            "retrieval_ms": 35.4,
+            "kg_ms": 1.2,
+            "llm_ms": 16824.6,
+            "verifier_ms": 1715.3,
+            "total_ms": 20645.5
+          },
+          "status": 200,
+          "verdict": "MEDIUM",
+          "stage": "初中",
+          "answer_len": 606,
+          "generated": true
+        },
+        {
+          "query": "唐朝三省六部制的运行机制是怎样的？",
+          "verify": true,
+          "ok": true,
+          "ms": 19480.0,
+          "timings": {
+            "analysis_ms": 2614.3,
+            "retrieval_ms": 34.2,
+            "kg_ms": 0.7,
+            "llm_ms": 15563.7,
+            "verifier_ms": 1246.5,
+            "total_ms": 19477.1
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 347,
+          "generated": true
+        },
+        {
+          "query": "细胞膜的流动镶嵌模型有哪些要点？",
+          "verify": true,
+          "ok": true,
+          "ms": 46135.9,
+          "timings": {
+            "analysis_ms": 2436.1,
+            "retrieval_ms": 42.2,
+            "kg_ms": 1.0,
+            "llm_ms": 42196.5,
+            "verifier_ms": 1455.4,
+            "total_ms": 46131.2
+          },
+          "status": 200,
+          "verdict": "MEDIUM",
+          "stage": "初中",
+          "answer_len": 441,
+          "generated": true
+        },
+        {
+          "query": "DNA 复制为什么是半保留复制？",
+          "verify": true,
+          "ok": true,
+          "ms": 21669.5,
+          "timings": {
+            "analysis_ms": 1810.6,
+            "retrieval_ms": 37.9,
+            "kg_ms": 1.0,
+            "llm_ms": 17614.3,
+            "verifier_ms": 2186.9,
+            "total_ms": 21666.1
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 379,
+          "generated": true
+        },
+        {
+          "query": "化学反应平衡常数的物理意义是什么？",
+          "verify": true,
+          "ok": true,
+          "ms": 41371.0,
+          "timings": {
+            "analysis_ms": 2417.4,
+            "retrieval_ms": 30.7,
+            "kg_ms": 1.4,
+            "llm_ms": 36769.4,
+            "verifier_ms": 2148.7,
+            "total_ms": 41367.7
+          },
+          "status": 200,
+          "verdict": "MEDIUM",
+          "stage": "初中",
+          "answer_len": 448,
+          "generated": true
+        },
+        {
+          "query": "辛亥革命的历史意义是什么？",
+          "verify": true,
+          "ok": true,
+          "ms": 17288.0,
+          "timings": {
+            "analysis_ms": 2511.8,
+            "retrieval_ms": 36.1,
+            "kg_ms": 1.0,
+            "llm_ms": 12557.6,
+            "verifier_ms": 2161.2,
+            "total_ms": 17285.1
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 403,
+          "generated": true
+        },
+        {
+          "query": "概率的加法公式在什么条件下成立？",
+          "verify": true,
+          "ok": true,
+          "ms": 73446.7,
+          "timings": {
+            "analysis_ms": 2116.3,
+            "retrieval_ms": 33.4,
+            "kg_ms": 1.1,
+            "llm_ms": 13024.0,
+            "verifier_ms": 1689.0,
+            "total_ms": 73441.5
+          },
+          "status": 200,
+          "verdict": "LOW",
+          "stage": "初中",
+          "answer_len": 405,
+          "generated": true
+        },
+        {
+          "query": "函数的单调性与导数的关系是什么？",
+          "verify": true,
+          "ok": true,
+          "ms": 17174.4,
+          "timings": {
+            "analysis_ms": 1951.3,
+            "retrieval_ms": 35.9,
+            "kg_ms": 1.0,
+            "llm_ms": 13475.0,
+            "verifier_ms": 1688.9,
+            "total_ms": 17170.9
+          },
+          "status": 200,
+          "verdict": "HIGH",
+          "stage": "初中",
+          "answer_len": 466,
+          "generated": true
+        },
+        {
+          "query": "季风气候对我国农业生产有什么影响？",
+          "verify": true,
+          "ok": true,
+          "ms": 29202.9,
+          "timings": {
+            "analysis_ms": 2639.3,
+            "retrieval_ms": 33.6,
+            "kg_ms": 1.0,
+            "llm_ms": 24615.6,
+            "verifier_ms": 1909.5,
+            "total_ms": 29199.1
+          },
+          "status": 200,
+          "verdict": "MEDIUM",
+          "stage": "初中",
+          "answer_len": 281,
+          "generated": true
+        }
+      ]
+    },
+    "note": "verify_true 已用修复判官接线的代码重跑（verifier_ms 7.74s -> 1.74s）；verify_false 沿用同一批查询、未受判官 bug 影响的历史数据。两组来自不同时段，deepseek-v4-pro 会话间延迟漂移 11-19s，E2E 差值不作结论。",
+    "delta": null
+  },
+  "notes": [
+    "Tier1 RPS 在 5→20 并发基本持平（56.7/56.8/64.1），P50 随并发线性上升：单进程 CPU 已饱和，GIL + BGE 编码是瓶颈。",
+    "Tier2 verify=true 已修复判官接线后重跑：verifier 均值 1.74s（占端到端 8.2%），此前 7.74s 是 VERIFIER_MODEL 被主 generator 顶掉、退回 deepseek-v4-pro 判官的 bug 态数据（已保留 *_pre_judge_fix.json 存档）。",
+    "Tier2 必须 QA_CACHE=0，否则缓存命中会让 llm_ms≈0。",
+    "两组 Tier2 来自不同时段，v4-pro 延迟漂移 11-19s，跨时段 E2E 差值不可比；有效结论是分段占比。",
+    "2026-12-11 重跑 Tier2 第二组时 DeepSeek 账户返回 402 Insufficient Balance，verify=false 未能同场重跑。"
+  ]
+}

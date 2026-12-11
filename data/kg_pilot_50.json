@@ -1,0 +1,6238 @@
+{
+  "entities": {
+    "math_function": {
+      "id": "math_function",
+      "name": "函数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_derivative": {
+      "id": "math_derivative",
+      "name": "导数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_limit": {
+      "id": "math_limit",
+      "name": "极限",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_monotonicity": {
+      "id": "math_monotonicity",
+      "name": "单调性",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_extreme": {
+      "id": "math_extreme",
+      "name": "极值与最值",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_integral": {
+      "id": "math_integral",
+      "name": "定积分",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_probability": {
+      "id": "math_probability",
+      "name": "概率",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_permutation": {
+      "id": "math_permutation",
+      "name": "排列组合",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_statistics": {
+      "id": "math_statistics",
+      "name": "统计",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_quadratic": {
+      "id": "math_quadratic",
+      "name": "二次函数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_chain_rule": {
+      "id": "math_chain_rule",
+      "name": "链式法则",
+      "type": "method",
+      "metadata": {}
+    },
+    "math_derivative_zero_error": {
+      "id": "math_derivative_zero_error",
+      "name": "导数零点≠极值点",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "phys_electric_field": {
+      "id": "phys_electric_field",
+      "name": "电场",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_potential": {
+      "id": "phys_potential",
+      "name": "电势与电势差",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_capacitor": {
+      "id": "phys_capacitor",
+      "name": "电容器",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_ohm_law": {
+      "id": "phys_ohm_law",
+      "name": "欧姆定律",
+      "type": "law",
+      "metadata": {}
+    },
+    "phys_electric_power": {
+      "id": "phys_electric_power",
+      "name": "电功率",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_magnetic_field": {
+      "id": "phys_magnetic_field",
+      "name": "磁场",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_ampere_force": {
+      "id": "phys_ampere_force",
+      "name": "安培力",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_lorentz_force": {
+      "id": "phys_lorentz_force",
+      "name": "洛伦兹力",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_left_hand_rule": {
+      "id": "phys_left_hand_rule",
+      "name": "左手定则",
+      "type": "method",
+      "metadata": {}
+    },
+    "phys_right_hand_rule": {
+      "id": "phys_right_hand_rule",
+      "name": "右手定则",
+      "type": "method",
+      "metadata": {}
+    },
+    "phys_hand_rule_confusion": {
+      "id": "phys_hand_rule_confusion",
+      "name": "左右手定则混淆",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "chem_equilibrium": {
+      "id": "chem_equilibrium",
+      "name": "化学平衡",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_eq_constant": {
+      "id": "chem_eq_constant",
+      "name": "平衡常数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_le_chatelier": {
+      "id": "chem_le_chatelier",
+      "name": "勒夏特列原理",
+      "type": "principle",
+      "metadata": {}
+    },
+    "chem_ionization": {
+      "id": "chem_ionization",
+      "name": "电离平衡",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_ph": {
+      "id": "chem_ph",
+      "name": "pH值",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_hydrolysis": {
+      "id": "chem_hydrolysis",
+      "name": "盐类水解",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_catalyst_error": {
+      "id": "chem_catalyst_error",
+      "name": "催化剂不改变平衡",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "phys_newton_laws": {
+      "id": "phys_newton_laws",
+      "name": "牛顿运动定律",
+      "type": "law",
+      "metadata": {}
+    },
+    "phys_mechanics": {
+      "id": "phys_mechanics",
+      "name": "力学",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_energy": {
+      "id": "phys_energy",
+      "name": "能量与功",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_circular_motion": {
+      "id": "phys_circular_motion",
+      "name": "圆周运动",
+      "type": "concept",
+      "metadata": {}
+    },
+    "phys_em_induction": {
+      "id": "phys_em_induction",
+      "name": "电磁感应",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_reaction_rate": {
+      "id": "chem_reaction_rate",
+      "name": "化学反应速率",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_organic": {
+      "id": "chem_organic",
+      "name": "有机化学",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chem_electrochemistry": {
+      "id": "chem_electrochemistry",
+      "name": "电化学",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_trigonometry": {
+      "id": "math_trigonometry",
+      "name": "三角函数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_analytic_geometry": {
+      "id": "math_analytic_geometry",
+      "name": "解析几何",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_sequence": {
+      "id": "math_sequence",
+      "name": "数列",
+      "type": "concept",
+      "metadata": {}
+    },
+    "math_probability_adv": {
+      "id": "math_probability_adv",
+      "name": "概率统计进阶",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_arithmetic": {
+      "id": "elem_arithmetic",
+      "name": "四则运算",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_fraction": {
+      "id": "elem_fraction",
+      "name": "分数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_decimal": {
+      "id": "elem_decimal",
+      "name": "小数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_simple_equation": {
+      "id": "elem_simple_equation",
+      "name": "简易方程",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_chicken_rabbit": {
+      "id": "elem_chicken_rabbit",
+      "name": "鸡兔同笼",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_sum_multiple": {
+      "id": "elem_sum_multiple",
+      "name": "和倍问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_diff_multiple": {
+      "id": "elem_diff_multiple",
+      "name": "差倍问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_pursuit": {
+      "id": "elem_pursuit",
+      "name": "追及问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_meeting": {
+      "id": "elem_meeting",
+      "name": "相遇问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_profit_loss": {
+      "id": "elem_profit_loss",
+      "name": "盈亏问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_tree_planting": {
+      "id": "elem_tree_planting",
+      "name": "植树问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_grazing": {
+      "id": "elem_grazing",
+      "name": "牛吃草问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_work": {
+      "id": "elem_work",
+      "name": "工程问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_concentration": {
+      "id": "elem_concentration",
+      "name": "浓度问题",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_assumption_method": {
+      "id": "elem_assumption_method",
+      "name": "假设法",
+      "type": "method",
+      "metadata": {}
+    },
+    "elem_equation_method": {
+      "id": "elem_equation_method",
+      "name": "方程法",
+      "type": "method",
+      "metadata": {}
+    },
+    "elem_drawing_method": {
+      "id": "elem_drawing_method",
+      "name": "画图法",
+      "type": "method",
+      "metadata": {}
+    },
+    "elem_line_diagram": {
+      "id": "elem_line_diagram",
+      "name": "线段图法",
+      "type": "method",
+      "metadata": {}
+    },
+    "elem_tree_planting_error": {
+      "id": "elem_tree_planting_error",
+      "name": "植树问题忽略两端情况",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "mid_rational_numbers": {
+      "id": "mid_rational_numbers",
+      "name": "有理数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_algebraic_expressions": {
+      "id": "mid_algebraic_expressions",
+      "name": "整式",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_linear_equations": {
+      "id": "mid_linear_equations",
+      "name": "一元一次方程",
+      "type": "concept",
+      "metadata": {
+        "evidence_chunk_ids": [
+          "6574d90b3e2a92cd984a8906b52fd7dc_55"
+        ]
+      }
+    },
+    "mid_systems_equations": {
+      "id": "mid_systems_equations",
+      "name": "二元一次方程组",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_inequalities": {
+      "id": "mid_inequalities",
+      "name": "不等式",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_quadratic_functions": {
+      "id": "mid_quadratic_functions",
+      "name": "二次函数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_congruent_triangles": {
+      "id": "mid_congruent_triangles",
+      "name": "全等三角形",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_pythagorean_theorem": {
+      "id": "mid_pythagorean_theorem",
+      "name": "勾股定理",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_parallelograms": {
+      "id": "mid_parallelograms",
+      "name": "平行四边形",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_probability": {
+      "id": "mid_probability",
+      "name": "概率初步",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_force": {
+      "id": "mid_force",
+      "name": "力",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_pressure": {
+      "id": "mid_pressure",
+      "name": "压强",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_buoyancy": {
+      "id": "mid_buoyancy",
+      "name": "浮力",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_simple_machines": {
+      "id": "mid_simple_machines",
+      "name": "简单机械",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_work_power": {
+      "id": "mid_work_power",
+      "name": "功与功率",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_internal_energy": {
+      "id": "mid_internal_energy",
+      "name": "内能",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_ohm_law": {
+      "id": "mid_ohm_law",
+      "name": "欧姆定律",
+      "type": "law",
+      "metadata": {}
+    },
+    "mid_electric_power": {
+      "id": "mid_electric_power",
+      "name": "电功率",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_chemical_change": {
+      "id": "mid_chemical_change",
+      "name": "化学变化",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_oxygen": {
+      "id": "mid_oxygen",
+      "name": "氧气",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_water": {
+      "id": "mid_water",
+      "name": "水",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_carbon": {
+      "id": "mid_carbon",
+      "name": "碳",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_metals": {
+      "id": "mid_metals",
+      "name": "金属",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_acids_bases_salts": {
+      "id": "mid_acids_bases_salts",
+      "name": "酸碱盐",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_cells": {
+      "id": "mid_cells",
+      "name": "细胞",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_photosynthesis": {
+      "id": "mid_photosynthesis",
+      "name": "光合作用",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_respiration": {
+      "id": "mid_respiration",
+      "name": "呼吸作用",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_digestion": {
+      "id": "mid_digestion",
+      "name": "消化",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_circulation": {
+      "id": "mid_circulation",
+      "name": "血液循环",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_nervous_regulation": {
+      "id": "mid_nervous_regulation",
+      "name": "神经调节",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_earth": {
+      "id": "mid_earth",
+      "name": "地球",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_climate": {
+      "id": "mid_climate",
+      "name": "气候",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_china_topography": {
+      "id": "mid_china_topography",
+      "name": "中国地形",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_china_climate": {
+      "id": "mid_china_climate",
+      "name": "中国气候",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_china_agriculture": {
+      "id": "mid_china_agriculture",
+      "name": "中国农业",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_xia_shang_zhou": {
+      "id": "mid_xia_shang_zhou",
+      "name": "夏商周",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_qin_han": {
+      "id": "mid_qin_han",
+      "name": "秦汉",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_sui_tang": {
+      "id": "mid_sui_tang",
+      "name": "隋唐",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_song_yuan": {
+      "id": "mid_song_yuan",
+      "name": "宋元",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_ming_qing": {
+      "id": "mid_ming_qing",
+      "name": "明清",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_modern_history": {
+      "id": "mid_modern_history",
+      "name": "近代史",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_morality": {
+      "id": "mid_morality",
+      "name": "道德",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_rule_of_law": {
+      "id": "mid_rule_of_law",
+      "name": "法治",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_national_conditions": {
+      "id": "mid_national_conditions",
+      "name": "国情",
+      "type": "concept",
+      "metadata": {}
+    },
+    "mid_reform_opening": {
+      "id": "mid_reform_opening",
+      "name": "改革开放",
+      "type": "concept",
+      "metadata": {
+        "evidence_chunk_ids": [
+          "1c772b3dd1a6c31a6dc257e9e9d7312d_2616"
+        ]
+      }
+    },
+    "elem_pinyin": {
+      "id": "elem_pinyin",
+      "name": "拼音",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_literacy": {
+      "id": "elem_literacy",
+      "name": "识字",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_reading": {
+      "id": "elem_reading",
+      "name": "阅读",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_writing": {
+      "id": "elem_writing",
+      "name": "写作",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_ancient_poetry": {
+      "id": "elem_ancient_poetry",
+      "name": "古诗词",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_alphabet": {
+      "id": "elem_alphabet",
+      "name": "字母",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_vocabulary": {
+      "id": "elem_vocabulary",
+      "name": "单词",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_dialogue": {
+      "id": "elem_dialogue",
+      "name": "对话",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_english_reading": {
+      "id": "elem_english_reading",
+      "name": "阅读",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_biology": {
+      "id": "elem_biology",
+      "name": "生物",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_physics": {
+      "id": "elem_physics",
+      "name": "物理",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_chemistry": {
+      "id": "elem_chemistry",
+      "name": "化学",
+      "type": "concept",
+      "metadata": {}
+    },
+    "elem_geography": {
+      "id": "elem_geography",
+      "name": "地理",
+      "type": "concept",
+      "metadata": {}
+    },
+    "high_economy": {
+      "id": "high_economy",
+      "name": "经济生活",
+      "type": "concept",
+      "metadata": {}
+    },
+    "high_politics": {
+      "id": "high_politics",
+      "name": "政治生活",
+      "type": "concept",
+      "metadata": {}
+    },
+    "high_culture": {
+      "id": "high_culture",
+      "name": "文化生活",
+      "type": "concept",
+      "metadata": {}
+    },
+    "high_philosophy": {
+      "id": "high_philosophy",
+      "name": "生活与哲学",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_rhetoric": {
+      "id": "chn_rhetoric",
+      "name": "修辞手法",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_metaphor": {
+      "id": "chn_metaphor",
+      "name": "比喻",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_personification": {
+      "id": "chn_personification",
+      "name": "拟人",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_ancient_poetry": {
+      "id": "chn_ancient_poetry",
+      "name": "古诗词",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_classical_chinese": {
+      "id": "chn_classical_chinese",
+      "name": "文言文",
+      "type": "concept",
+      "metadata": {
+        "evidence_chunk_ids": [
+          "e6e40d3a4039274474172d57b928e100_271"
+        ]
+      }
+    },
+    "chn_writing": {
+      "id": "chn_writing",
+      "name": "写作",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_argumentative": {
+      "id": "chn_argumentative",
+      "name": "议论文",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_narrative": {
+      "id": "chn_narrative",
+      "name": "记叙文",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_pinyin": {
+      "id": "chn_pinyin",
+      "name": "拼音",
+      "type": "concept",
+      "metadata": {}
+    },
+    "chn_metaphor_mistake": {
+      "id": "chn_metaphor_mistake",
+      "name": "比喻与拟人混淆",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "eng_grammar": {
+      "id": "eng_grammar",
+      "name": "英语语法",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_tense": {
+      "id": "eng_tense",
+      "name": "时态",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_present_tense": {
+      "id": "eng_present_tense",
+      "name": "一般现在时",
+      "type": "concept",
+      "metadata": {
+        "evidence_chunk_ids": [
+          "e13f5b50124fe33fcbe7fb9689492d79_390",
+          "c0f65d8e5234609f0a080427e1a7ad0c_375"
+        ]
+      }
+    },
+    "eng_past_tense": {
+      "id": "eng_past_tense",
+      "name": "一般过去时",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_future_tense": {
+      "id": "eng_future_tense",
+      "name": "一般将来时",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_present_perfect": {
+      "id": "eng_present_perfect",
+      "name": "现在完成时",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_vocabulary": {
+      "id": "eng_vocabulary",
+      "name": "词汇",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_plural": {
+      "id": "eng_plural",
+      "name": "名词复数",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_irregular_verb": {
+      "id": "eng_irregular_verb",
+      "name": "不规则动词",
+      "type": "concept",
+      "metadata": {}
+    },
+    "eng_tense_confusion": {
+      "id": "eng_tense_confusion",
+      "name": "时态混用",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "bio_cell": {
+      "id": "bio_cell",
+      "name": "细胞结构",
+      "type": "concept",
+      "metadata": {}
+    },
+    "bio_photosynthesis": {
+      "id": "bio_photosynthesis",
+      "name": "光合作用",
+      "type": "concept",
+      "metadata": {
+        "evidence_chunk_ids": [
+          "3d1ca7ab55c7d08f8c3a6625b54431ae_1965"
+        ]
+      }
+    },
+    "bio_respiration": {
+      "id": "bio_respiration",
+      "name": "呼吸作用",
+      "type": "concept",
+      "metadata": {
+        "evidence_chunk_ids": [
+          "3d1ca7ab55c7d08f8c3a6625b54431ae_1965"
+        ]
+      }
+    },
+    "bio_genetics": {
+      "id": "bio_genetics",
+      "name": "遗传与变异",
+      "type": "concept",
+      "metadata": {}
+    },
+    "bio_dna": {
+      "id": "bio_dna",
+      "name": "DNA",
+      "type": "concept",
+      "metadata": {}
+    },
+    "bio_mitosis": {
+      "id": "bio_mitosis",
+      "name": "有丝分裂",
+      "type": "concept",
+      "metadata": {}
+    },
+    "bio_ecosystem": {
+      "id": "bio_ecosystem",
+      "name": "生态系统",
+      "type": "concept",
+      "metadata": {}
+    },
+    "bio_food_chain": {
+      "id": "bio_food_chain",
+      "name": "食物链",
+      "type": "concept",
+      "metadata": {}
+    },
+    "bio_cell_organelle_error": {
+      "id": "bio_cell_organelle_error",
+      "name": "细胞器功能混淆",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "geo_earth_motion": {
+      "id": "geo_earth_motion",
+      "name": "地球运动",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_rotation": {
+      "id": "geo_rotation",
+      "name": "地球自转",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_revolution": {
+      "id": "geo_revolution",
+      "name": "地球公转",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_climate": {
+      "id": "geo_climate",
+      "name": "气候类型",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_monsoon": {
+      "id": "geo_monsoon",
+      "name": "季风气候",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_landform": {
+      "id": "geo_landform",
+      "name": "地形地貌",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_river": {
+      "id": "geo_river",
+      "name": "河流水系",
+      "type": "concept",
+      "metadata": {}
+    },
+    "geo_rotation_revolution_error": {
+      "id": "geo_rotation_revolution_error",
+      "name": "自转公转混淆",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "his_ancient_china": {
+      "id": "his_ancient_china",
+      "name": "中国古代史",
+      "type": "concept",
+      "metadata": {}
+    },
+    "his_qin_unification": {
+      "id": "his_qin_unification",
+      "name": "秦朝统一",
+      "type": "concept",
+      "metadata": {}
+    },
+    "his_modern_china": {
+      "id": "his_modern_china",
+      "name": "中国近代史",
+      "type": "concept",
+      "metadata": {}
+    },
+    "his_xinhai_revolution": {
+      "id": "his_xinhai_revolution",
+      "name": "辛亥革命",
+      "type": "concept",
+      "metadata": {}
+    },
+    "his_sima_qian": {
+      "id": "his_sima_qian",
+      "name": "司马迁",
+      "type": "concept",
+      "metadata": {}
+    },
+    "his_shiji": {
+      "id": "his_shiji",
+      "name": "史记",
+      "type": "concept",
+      "metadata": {}
+    },
+    "his_historical_materials": {
+      "id": "his_historical_materials",
+      "name": "史料实证",
+      "type": "method",
+      "metadata": {}
+    },
+    "his_dynasty_sequence_error": {
+      "id": "his_dynasty_sequence_error",
+      "name": "朝代顺序混淆",
+      "type": "common_mistake",
+      "metadata": {}
+    },
+    "auto_0169": {
+      "id": "auto_0169",
+      "name": "低温冷藏",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0170": {
+      "id": "auto_0170",
+      "name": "微生物生长",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0171": {
+      "id": "auto_0171",
+      "name": "低温可灭菌",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0172": {
+      "id": "auto_0172",
+      "name": "耐冷细菌",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0173": {
+      "id": "auto_0173",
+      "name": "食物变质",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0174": {
+      "id": "auto_0174",
+      "name": "彻底加热",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0175": {
+      "id": "auto_0175",
+      "name": "杀灭细菌",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "ecb52b9effef77db27458edc322e53de_898"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0176": {
+      "id": "auto_0176",
+      "name": "金属活动性顺序",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0177": {
+      "id": "auto_0177",
+      "name": "金属与盐溶液的置换反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0178": {
+      "id": "auto_0178",
+      "name": "铁与硫酸铜反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0179": {
+      "id": "auto_0179",
+      "name": "铜与硝酸银反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0180": {
+      "id": "auto_0180",
+      "name": "任何金属都能置换盐溶液中的金属",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0181": {
+      "id": "auto_0181",
+      "name": "钾钙钠",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0182": {
+      "id": "auto_0182",
+      "name": "与水优先反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2fe5244191af3c0de36a88d2446fe5a1_2070"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0183": {
+      "id": "auto_0183",
+      "name": "只看问题不看全文",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "b49665b51ea160c52e36c0f7ed727615_420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0184": {
+      "id": "auto_0184",
+      "name": "阅读理解",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "b49665b51ea160c52e36c0f7ed727615_420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0185": {
+      "id": "auto_0185",
+      "name": "把想法当成答案",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "b49665b51ea160c52e36c0f7ed727615_420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0186": {
+      "id": "auto_0186",
+      "name": "通读全文",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "b49665b51ea160c52e36c0f7ed727615_420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0187": {
+      "id": "auto_0187",
+      "name": "短文为主",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "b49665b51ea160c52e36c0f7ed727615_420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0188": {
+      "id": "auto_0188",
+      "name": "经常发生的动作",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "e13f5b50124fe33fcbe7fb9689492d79_390"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0189": {
+      "id": "auto_0189",
+      "name": "一直存在的状态",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "e13f5b50124fe33fcbe7fb9689492d79_390"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0190": {
+      "id": "auto_0190",
+      "name": "客观真理",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "e13f5b50124fe33fcbe7fb9689492d79_390"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0191": {
+      "id": "auto_0191",
+      "name": "公民权利",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "12f717284d83b969ac2b6eafab20451f_2607"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0192": {
+      "id": "auto_0192",
+      "name": "公民义务",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "12f717284d83b969ac2b6eafab20451f_2607"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0193": {
+      "id": "auto_0193",
+      "name": "宪法",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "12f717284d83b969ac2b6eafab20451f_2607"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0194": {
+      "id": "auto_0194",
+      "name": "法律",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "12f717284d83b969ac2b6eafab20451f_2607"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0195": {
+      "id": "auto_0195",
+      "name": "权利与义务可互相替代",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "12f717284d83b969ac2b6eafab20451f_2607"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0196": {
+      "id": "auto_0196",
+      "name": "太阳系组成",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0197": {
+      "id": "auto_0197",
+      "name": "八颗行星",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0198": {
+      "id": "auto_0198",
+      "name": "类地行星",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0199": {
+      "id": "auto_0199",
+      "name": "类木行星",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0200": {
+      "id": "auto_0200",
+      "name": "地球存在生命的自身条件",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0201": {
+      "id": "auto_0201",
+      "name": "日地距离适中",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0202": {
+      "id": "auto_0202",
+      "name": "适中的体积和质量",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "c6e65f3725bda594242fa615988da5b3_1241"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0203": {
+      "id": "auto_0203",
+      "name": "新民主主义革命",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0204": {
+      "id": "auto_0204",
+      "name": "新民主主义革命总路线",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0205": {
+      "id": "auto_0205",
+      "name": "革命对象",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0206": {
+      "id": "auto_0206",
+      "name": "革命动力",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0207": {
+      "id": "auto_0207",
+      "name": "革命领导者",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0208": {
+      "id": "auto_0208",
+      "name": "民族资产阶级",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0209": {
+      "id": "auto_0209",
+      "name": "充当革命领导者",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "7c7cc5ae335132851d2e6e3587fecbb9_1411"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0210": {
+      "id": "auto_0210",
+      "name": "整式的加减",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "4ea978a00fadb6c1c6582a5e76919de7_2334"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0211": {
+      "id": "auto_0211",
+      "name": "去括号",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "4ea978a00fadb6c1c6582a5e76919de7_2334"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0212": {
+      "id": "auto_0212",
+      "name": "合并同类项",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "4ea978a00fadb6c1c6582a5e76919de7_2334",
+          "6574d90b3e2a92cd984a8906b52fd7dc_55"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0213": {
+      "id": "auto_0213",
+      "name": "括号前是负号时各项符号未改变",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "4ea978a00fadb6c1c6582a5e76919de7_2334"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0214": {
+      "id": "auto_0214",
+      "name": "合并时改变字母和字母的指数",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "4ea978a00fadb6c1c6582a5e76919de7_2334"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0215": {
+      "id": "auto_0215",
+      "name": "杂交育种",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "29cdfcc4fc424aede622b595481331f1_1040"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0216": {
+      "id": "auto_0216",
+      "name": "亲本杂交",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "29cdfcc4fc424aede622b595481331f1_1040"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0217": {
+      "id": "auto_0217",
+      "name": "自交",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "29cdfcc4fc424aede622b595481331f1_1040"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0218": {
+      "id": "auto_0218",
+      "name": "双隐性性状",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "29cdfcc4fc424aede622b595481331f1_1040"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0219": {
+      "id": "auto_0219",
+      "name": "纯合子",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "29cdfcc4fc424aede622b595481331f1_1040"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0220": {
+      "id": "auto_0220",
+      "name": "性状分离",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "29cdfcc4fc424aede622b595481331f1_1040"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0221": {
+      "id": "auto_0221",
+      "name": "盖斯定律",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2a57bc5acda3a76d7282f6a1b72c9236_1184"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0222": {
+      "id": "auto_0222",
+      "name": "反应焓变的计算",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2a57bc5acda3a76d7282f6a1b72c9236_1184"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0223": {
+      "id": "auto_0223",
+      "name": "热化学方程式",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "2a57bc5acda3a76d7282f6a1b72c9236_1184",
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0224": {
+      "id": "auto_0224",
+      "name": "的地得用法区分",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "272f801499671d7d3b8a00e6edd10e33_216"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0225": {
+      "id": "auto_0225",
+      "name": "词性辨析",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "272f801499671d7d3b8a00e6edd10e33_216"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0226": {
+      "id": "auto_0226",
+      "name": "在再用法区分",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "272f801499671d7d3b8a00e6edd10e33_216"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0227": {
+      "id": "auto_0227",
+      "name": "语境理解",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "272f801499671d7d3b8a00e6edd10e33_216"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0228": {
+      "id": "auto_0228",
+      "name": "be动词",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "c0f65d8e5234609f0a080427e1a7ad0c_375"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0229": {
+      "id": "auto_0229",
+      "name": "am",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "c0f65d8e5234609f0a080427e1a7ad0c_375"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0230": {
+      "id": "auto_0230",
+      "name": "is",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "c0f65d8e5234609f0a080427e1a7ad0c_375"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0231": {
+      "id": "auto_0231",
+      "name": "are",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "c0f65d8e5234609f0a080427e1a7ad0c_375"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0232": {
+      "id": "auto_0232",
+      "name": "主语",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "c0f65d8e5234609f0a080427e1a7ad0c_375"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0233": {
+      "id": "auto_0233",
+      "name": "对内改革",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "1c772b3dd1a6c31a6dc257e9e9d7312d_2616"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0234": {
+      "id": "auto_0234",
+      "name": "对外开放",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "1c772b3dd1a6c31a6dc257e9e9d7312d_2616"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0235": {
+      "id": "auto_0235",
+      "name": "家庭联产承包责任制",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "1c772b3dd1a6c31a6dc257e9e9d7312d_2616"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0236": {
+      "id": "auto_0236",
+      "name": "经济特区",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "1c772b3dd1a6c31a6dc257e9e9d7312d_2616"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0237": {
+      "id": "auto_0237",
+      "name": "社会主义市场经济体制",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "1c772b3dd1a6c31a6dc257e9e9d7312d_2616"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0238": {
+      "id": "auto_0238",
+      "name": "水资源可利用量",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "7708dfa73369aec23002e6f6263fb6a3_1328"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0239": {
+      "id": "auto_0239",
+      "name": "水资源保障程度",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "7708dfa73369aec23002e6f6263fb6a3_1328"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0240": {
+      "id": "auto_0240",
+      "name": "用水量",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "7708dfa73369aec23002e6f6263fb6a3_1328"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0241": {
+      "id": "auto_0241",
+      "name": "资源型缺水",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "7708dfa73369aec23002e6f6263fb6a3_1328"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0242": {
+      "id": "auto_0242",
+      "name": "节水",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "7708dfa73369aec23002e6f6263fb6a3_1328"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0243": {
+      "id": "auto_0243",
+      "name": "调水",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "7708dfa73369aec23002e6f6263fb6a3_1328"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0244": {
+      "id": "auto_0244",
+      "name": "军机处",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "505a2aafbd0fd591a2f5c631f2a1568f_2261",
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0245": {
+      "id": "auto_0245",
+      "name": "君主专制",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "505a2aafbd0fd591a2f5c631f2a1568f_2261",
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0246": {
+      "id": "auto_0246",
+      "name": "文字狱",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "505a2aafbd0fd591a2f5c631f2a1568f_2261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0247": {
+      "id": "auto_0247",
+      "name": "思想控制",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "505a2aafbd0fd591a2f5c631f2a1568f_2261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0248": {
+      "id": "auto_0248",
+      "name": "康乾盛世",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "505a2aafbd0fd591a2f5c631f2a1568f_2261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0249": {
+      "id": "auto_0249",
+      "name": "扇形统计图",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "e426c63d5f6d74731e994c546f8a53b6_670"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0250": {
+      "id": "auto_0250",
+      "name": "圆心角",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "e426c63d5f6d74731e994c546f8a53b6_670"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0251": {
+      "id": "auto_0251",
+      "name": "百分比",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "e426c63d5f6d74731e994c546f8a53b6_670"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0252": {
+      "id": "auto_0252",
+      "name": "圆心角度数",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "e426c63d5f6d74731e994c546f8a53b6_670"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0253": {
+      "id": "auto_0253",
+      "name": "条形统计图",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "e426c63d5f6d74731e994c546f8a53b6_670"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0254": {
+      "id": "auto_0254",
+      "name": "不能直接看出具体数量",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "e426c63d5f6d74731e994c546f8a53b6_670"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0255": {
+      "id": "auto_0255",
+      "name": "平抛运动速度偏角",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0256": {
+      "id": "auto_0256",
+      "name": "平抛运动位移偏角",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0257": {
+      "id": "auto_0257",
+      "name": "速度偏角与位移偏角相等",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0258": {
+      "id": "auto_0258",
+      "name": "平抛运动飞行时间",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0259": {
+      "id": "auto_0259",
+      "name": "飞行时间随水平初速度增大而增大",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0260": {
+      "id": "auto_0260",
+      "name": "竖直高度",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0261": {
+      "id": "auto_0261",
+      "name": "平抛运动",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0262": {
+      "id": "auto_0262",
+      "name": "运动的独立性",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "5c84c2054c1bbdf51dc89493e417ecbd_1696"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0263": {
+      "id": "auto_0263",
+      "name": "酶的高效性",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0264": {
+      "id": "auto_0264",
+      "name": "酶的催化效率",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0265": {
+      "id": "auto_0265",
+      "name": "酶的专一性",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0266": {
+      "id": "auto_0266",
+      "name": "锁钥模型",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0267": {
+      "id": "auto_0267",
+      "name": "温度",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0268": {
+      "id": "auto_0268",
+      "name": "酶活性",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0269": {
+      "id": "auto_0269",
+      "name": "pH",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0270": {
+      "id": "auto_0270",
+      "name": "低温",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0271": {
+      "id": "auto_0271",
+      "name": "低温破坏酶空间结构",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e0ee82cc4a32cd90dc1ddb178d93f420_973"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0272": {
+      "id": "auto_0272",
+      "name": "漂白粉有效成分",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "62eb8c44b3b06707f0fe069dc2235410_1155"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0273": {
+      "id": "auto_0273",
+      "name": "次氯酸钙与氯化钙混合物",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "62eb8c44b3b06707f0fe069dc2235410_1155"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0274": {
+      "id": "auto_0274",
+      "name": "次氯酸",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "62eb8c44b3b06707f0fe069dc2235410_1155"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0275": {
+      "id": "auto_0275",
+      "name": "次氯酸钙",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "62eb8c44b3b06707f0fe069dc2235410_1155"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0276": {
+      "id": "auto_0276",
+      "name": "漂白粉",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "62eb8c44b3b06707f0fe069dc2235410_1155"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0277": {
+      "id": "auto_0277",
+      "name": "词语的理解",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "991934481a16afd418d0517ebe9078a7_218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0278": {
+      "id": "auto_0278",
+      "name": "词语的运用",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "991934481a16afd418d0517ebe9078a7_218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0279": {
+      "id": "auto_0279",
+      "name": "词语的理解与运用",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "991934481a16afd418d0517ebe9078a7_218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0280": {
+      "id": "auto_0280",
+      "name": "red",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0281": {
+      "id": "auto_0281",
+      "name": "yellow",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0282": {
+      "id": "auto_0282",
+      "name": "orange",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0283": {
+      "id": "auto_0283",
+      "name": "green",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0284": {
+      "id": "auto_0284",
+      "name": "blue",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0285": {
+      "id": "auto_0285",
+      "name": "purple",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0286": {
+      "id": "auto_0286",
+      "name": "三原色",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "8ae444ddf4483d4a7771d76a141051d5_335"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0287": {
+      "id": "auto_0287",
+      "name": "恩格尔系数",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "a7bffce8d01d7fd3c10034eef30835d5_2618"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0288": {
+      "id": "auto_0288",
+      "name": "食品支出金额",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "a7bffce8d01d7fd3c10034eef30835d5_2618"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0289": {
+      "id": "auto_0289",
+      "name": "消费总支出金额",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "a7bffce8d01d7fd3c10034eef30835d5_2618"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0290": {
+      "id": "auto_0290",
+      "name": "生活水平",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "a7bffce8d01d7fd3c10034eef30835d5_2618"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0291": {
+      "id": "auto_0291",
+      "name": "发展性消费",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "a7bffce8d01d7fd3c10034eef30835d5_2618"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0292": {
+      "id": "auto_0292",
+      "name": "中东地理位置",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0293": {
+      "id": "auto_0293",
+      "name": "三洲五海之地",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0294": {
+      "id": "auto_0294",
+      "name": "苏伊士运河",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0295": {
+      "id": "auto_0295",
+      "name": "红海",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0296": {
+      "id": "auto_0296",
+      "name": "土耳其海峡",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0297": {
+      "id": "auto_0297",
+      "name": "黑海",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0298": {
+      "id": "auto_0298",
+      "name": "霍尔木兹海峡",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0299": {
+      "id": "auto_0299",
+      "name": "波斯湾石油外运",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0300": {
+      "id": "auto_0300",
+      "name": "埃及",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0301": {
+      "id": "auto_0301",
+      "name": "地跨两大洲",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "8def8ee239519bf29196a5c8848f5516_2174"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0302": {
+      "id": "auto_0302",
+      "name": "皇权集中",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0303": {
+      "id": "auto_0303",
+      "name": "废除丞相",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0304": {
+      "id": "auto_0304",
+      "name": "内阁制",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0305": {
+      "id": "auto_0305",
+      "name": "内阁",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0306": {
+      "id": "auto_0306",
+      "name": "秘书班子",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0307": {
+      "id": "auto_0307",
+      "name": "君主专制巅峰",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0308": {
+      "id": "auto_0308",
+      "name": "八股取士",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0309": {
+      "id": "auto_0309",
+      "name": "思想禁锢",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "ccfc9e4384f9714d3171128fbf1b8400_1356"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0310": {
+      "id": "auto_0310",
+      "name": "平均数",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "33f326d5dd872a905f1c3f566f12ba52_2386"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0311": {
+      "id": "auto_0311",
+      "name": "中位数",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "33f326d5dd872a905f1c3f566f12ba52_2386"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0312": {
+      "id": "auto_0312",
+      "name": "平均数与中等水平混淆",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "33f326d5dd872a905f1c3f566f12ba52_2386"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0313": {
+      "id": "auto_0313",
+      "name": "极端值",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "33f326d5dd872a905f1c3f566f12ba52_2386"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0314": {
+      "id": "auto_0314",
+      "name": "集中趋势",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "33f326d5dd872a905f1c3f566f12ba52_2386"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0315": {
+      "id": "auto_0315",
+      "name": "闭合电路",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0316": {
+      "id": "auto_0316",
+      "name": "外电路",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0317": {
+      "id": "auto_0317",
+      "name": "内电路",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0318": {
+      "id": "auto_0318",
+      "name": "内电阻",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0319": {
+      "id": "auto_0319",
+      "name": "电动势",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0320": {
+      "id": "auto_0320",
+      "name": "闭合电路欧姆定律",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0321": {
+      "id": "auto_0321",
+      "name": "路端电压",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "6557c75a19d7c4f82b6f1495893bd695_1769"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0322": {
+      "id": "auto_0322",
+      "name": "传染病流行三环节",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "52b24bc9e9cc2c460bddfaad53ce9880_2013"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0323": {
+      "id": "auto_0323",
+      "name": "传染病的预防",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "52b24bc9e9cc2c460bddfaad53ce9880_2013"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0324": {
+      "id": "auto_0324",
+      "name": "控制传染源",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "52b24bc9e9cc2c460bddfaad53ce9880_2013"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0325": {
+      "id": "auto_0325",
+      "name": "切断传播途径",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "52b24bc9e9cc2c460bddfaad53ce9880_2013"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0326": {
+      "id": "auto_0326",
+      "name": "保护易感人群",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "52b24bc9e9cc2c460bddfaad53ce9880_2013"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0327": {
+      "id": "auto_0327",
+      "name": "预防接种",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "52b24bc9e9cc2c460bddfaad53ce9880_2013"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0328": {
+      "id": "auto_0328",
+      "name": "加热条件",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0329": {
+      "id": "auto_0329",
+      "name": "误认为加热反应必为吸热反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0330": {
+      "id": "auto_0330",
+      "name": "反应热判断依据",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0331": {
+      "id": "auto_0331",
+      "name": "反应物与生成物总能量相对高低",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0332": {
+      "id": "auto_0332",
+      "name": "物质聚集状态",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0333": {
+      "id": "auto_0333",
+      "name": "计量数与ΔH比例关系",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0334": {
+      "id": "auto_0334",
+      "name": "反应热差异",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "b667ca30adf9fcfa8a9407b8a9a8b686_1185"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0335": {
+      "id": "auto_0335",
+      "name": "亮观点",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "3d8c9b2fede8b865a8e6f4aca76a28e3_302"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0336": {
+      "id": "auto_0336",
+      "name": "讲理由",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "3d8c9b2fede8b865a8e6f4aca76a28e3_302"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0337": {
+      "id": "auto_0337",
+      "name": "抓住对方的话追问",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "3d8c9b2fede8b865a8e6f4aca76a28e3_302"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0338": {
+      "id": "auto_0338",
+      "name": "辩论的机智",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "3d8c9b2fede8b865a8e6f4aca76a28e3_302"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0339": {
+      "id": "auto_0339",
+      "name": "演讲的诚恳",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "3d8c9b2fede8b865a8e6f4aca76a28e3_302"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0340": {
+      "id": "auto_0340",
+      "name": "整十数字",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "f4a16429d2d1afce492c9893d27f8b33_341"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0341": {
+      "id": "auto_0341",
+      "name": "twenty",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "f4a16429d2d1afce492c9893d27f8b33_341"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0342": {
+      "id": "auto_0342",
+      "name": "thirty",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "f4a16429d2d1afce492c9893d27f8b33_341"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0343": {
+      "id": "auto_0343",
+      "name": "forty",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "f4a16429d2d1afce492c9893d27f8b33_341"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0344": {
+      "id": "auto_0344",
+      "name": "几十几的构成",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "f4a16429d2d1afce492c9893d27f8b33_341"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0345": {
+      "id": "auto_0345",
+      "name": "fourty",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "f4a16429d2d1afce492c9893d27f8b33_341"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0346": {
+      "id": "auto_0346",
+      "name": "文化继承",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "8342cece8366d4e957350b2301aa86f9_1895"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0347": {
+      "id": "auto_0347",
+      "name": "文化发展",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "8342cece8366d4e957350b2301aa86f9_1895"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0348": {
+      "id": "auto_0348",
+      "name": "取其精华去其糟粕",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "8342cece8366d4e957350b2301aa86f9_1895"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0349": {
+      "id": "auto_0349",
+      "name": "推陈出新",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "8342cece8366d4e957350b2301aa86f9_1895"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0350": {
+      "id": "auto_0350",
+      "name": "太阳直射点移动",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0351": {
+      "id": "auto_0351",
+      "name": "气压带风带季节移动",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0352": {
+      "id": "auto_0352",
+      "name": "地中海气候",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0353": {
+      "id": "auto_0353",
+      "name": "热带草原气候",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0354": {
+      "id": "auto_0354",
+      "name": "副热带高气压带",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0355": {
+      "id": "auto_0355",
+      "name": "炎热干燥",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0356": {
+      "id": "auto_0356",
+      "name": "盛行西风带",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0357": {
+      "id": "auto_0357",
+      "name": "温和多雨",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "d7c48828b01a849dbb195fa3cad6c694_1261"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0358": {
+      "id": "auto_0358",
+      "name": "皇帝制度",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0359": {
+      "id": "auto_0359",
+      "name": "皇权至高无上",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0360": {
+      "id": "auto_0360",
+      "name": "三公九卿制",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0361": {
+      "id": "auto_0361",
+      "name": "三公互不统属",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0362": {
+      "id": "auto_0362",
+      "name": "郡县制",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0363": {
+      "id": "auto_0363",
+      "name": "郡守县令由中央任免",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0364": {
+      "id": "auto_0364",
+      "name": "铲除武装割据",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0365": {
+      "id": "auto_0365",
+      "name": "统一度量衡货币",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0366": {
+      "id": "auto_0366",
+      "name": "巩固中央集权",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "6e3c84c4e4884d581b4d8e48f79ed18b_1346"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0367": {
+      "id": "auto_0367",
+      "name": "余弦函数图像",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0368": {
+      "id": "auto_0368",
+      "name": "解三角不等式",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0369": {
+      "id": "auto_0369",
+      "name": "偶次根式被开方数非负",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0370": {
+      "id": "auto_0370",
+      "name": "求含根号三角函数的定义域",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0371": {
+      "id": "auto_0371",
+      "name": "二倍角公式",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0372": {
+      "id": "auto_0372",
+      "name": "化简三角函数",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0373": {
+      "id": "auto_0373",
+      "name": "奇偶性定义",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0374": {
+      "id": "auto_0374",
+      "name": "判断三角函数奇偶性",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0375": {
+      "id": "auto_0375",
+      "name": "正弦函数周期公式",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0376": {
+      "id": "auto_0376",
+      "name": "求三角函数最小正周期",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "8eceeb687e1cf10fd95de1d8416c87d3_1531"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0377": {
+      "id": "auto_0377",
+      "name": "全反射",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "b1b70e09597aabd308795be9b60b10ea_1797"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0378": {
+      "id": "auto_0378",
+      "name": "临界角",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "b1b70e09597aabd308795be9b60b10ea_1797"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0379": {
+      "id": "auto_0379",
+      "name": "折射定律",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "b1b70e09597aabd308795be9b60b10ea_1797"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0380": {
+      "id": "auto_0380",
+      "name": "全反射条件",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "b1b70e09597aabd308795be9b60b10ea_1797"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0381": {
+      "id": "auto_0381",
+      "name": "光密介质射向光疏介质",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "b1b70e09597aabd308795be9b60b10ea_1797"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0382": {
+      "id": "auto_0382",
+      "name": "入射角大于等于临界角",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "b1b70e09597aabd308795be9b60b10ea_1797"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0383": {
+      "id": "auto_0383",
+      "name": "分解有机物释放能量",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "3d1ca7ab55c7d08f8c3a6625b54431ae_1965"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0384": {
+      "id": "auto_0384",
+      "name": "呼吸运动",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "3d1ca7ab55c7d08f8c3a6625b54431ae_1965"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0385": {
+      "id": "auto_0385",
+      "name": "混淆呼吸作用与呼吸运动",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "3d1ca7ab55c7d08f8c3a6625b54431ae_1965"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0386": {
+      "id": "auto_0386",
+      "name": "认为植物白天只进行光合作用",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "3d1ca7ab55c7d08f8c3a6625b54431ae_1965"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0387": {
+      "id": "auto_0387",
+      "name": "不饱和度",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "44a881a5574f9d51731ec0351835ef00_1218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0388": {
+      "id": "auto_0388",
+      "name": "同分异构体推断",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "44a881a5574f9d51731ec0351835ef00_1218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0389": {
+      "id": "auto_0389",
+      "name": "羟基醛",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "44a881a5574f9d51731ec0351835ef00_1218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0390": {
+      "id": "auto_0390",
+      "name": "银镜反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "44a881a5574f9d51731ec0351835ef00_1218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0391": {
+      "id": "auto_0391",
+      "name": "钠反应",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "44a881a5574f9d51731ec0351835ef00_1218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0392": {
+      "id": "auto_0392",
+      "name": "同分异构现象",
+      "type": "concept",
+      "metadata": {
+        "subject": "chemistry",
+        "evidence_chunk_ids": [
+          "44a881a5574f9d51731ec0351835ef00_1218"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0393": {
+      "id": "auto_0393",
+      "name": "现代汉语",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "e6e40d3a4039274474172d57b928e100_271"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0394": {
+      "id": "auto_0394",
+      "name": "句子短",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "e6e40d3a4039274474172d57b928e100_271"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0395": {
+      "id": "auto_0395",
+      "name": "用字精炼",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "e6e40d3a4039274474172d57b928e100_271"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0396": {
+      "id": "auto_0396",
+      "name": "文言文启蒙",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "e6e40d3a4039274474172d57b928e100_271"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0397": {
+      "id": "auto_0397",
+      "name": "短小文言句子",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "e6e40d3a4039274474172d57b928e100_271"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0398": {
+      "id": "auto_0398",
+      "name": "特殊疑问句",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0399": {
+      "id": "auto_0399",
+      "name": "疑问词",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0400": {
+      "id": "auto_0400",
+      "name": "what",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0401": {
+      "id": "auto_0401",
+      "name": "询问事物",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0402": {
+      "id": "auto_0402",
+      "name": "when",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0403": {
+      "id": "auto_0403",
+      "name": "询问时间",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0404": {
+      "id": "auto_0404",
+      "name": "where",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0405": {
+      "id": "auto_0405",
+      "name": "询问地点",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0406": {
+      "id": "auto_0406",
+      "name": "howmany",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0407": {
+      "id": "auto_0407",
+      "name": "可数名词",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "a910413ad6c87d7e4f742c66f3689400_412"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0408": {
+      "id": "auto_0408",
+      "name": "物质",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "278543697904a18f2cb312d8ecf6ca46_1908"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0409": {
+      "id": "auto_0409",
+      "name": "客观实在",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "278543697904a18f2cb312d8ecf6ca46_1908"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0410": {
+      "id": "auto_0410",
+      "name": "客观性",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "278543697904a18f2cb312d8ecf6ca46_1908"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0411": {
+      "id": "auto_0411",
+      "name": "可知性",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "278543697904a18f2cb312d8ecf6ca46_1908"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0412": {
+      "id": "auto_0412",
+      "name": "物质形态",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "278543697904a18f2cb312d8ecf6ca46_1908"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0413": {
+      "id": "auto_0413",
+      "name": "天体系统",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0414": {
+      "id": "auto_0414",
+      "name": "地月系",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0415": {
+      "id": "auto_0415",
+      "name": "太阳系",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0416": {
+      "id": "auto_0416",
+      "name": "银河系",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0417": {
+      "id": "auto_0417",
+      "name": "总星系",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0418": {
+      "id": "auto_0418",
+      "name": "光年",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0419": {
+      "id": "auto_0419",
+      "name": "时间单位",
+      "type": "concept",
+      "metadata": {
+        "subject": "geography",
+        "evidence_chunk_ids": [
+          "788be8000a811444d807c69eed77d1c9_1239"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0420": {
+      "id": "auto_0420",
+      "name": "九一八事变",
+      "type": "event",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0421": {
+      "id": "auto_0421",
+      "name": "抗日战争",
+      "type": "event",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0422": {
+      "id": "auto_0422",
+      "name": "七七事变",
+      "type": "event",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0423": {
+      "id": "auto_0423",
+      "name": "全国性抗战",
+      "type": "event",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0424": {
+      "id": "auto_0424",
+      "name": "国共合作",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0425": {
+      "id": "auto_0425",
+      "name": "抗日民族统一战线",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0426": {
+      "id": "auto_0426",
+      "name": "正面战场",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0427": {
+      "id": "auto_0427",
+      "name": "敌后战场",
+      "type": "concept",
+      "metadata": {
+        "subject": "history",
+        "evidence_chunk_ids": [
+          "2e77cccd3f292a07cdfbb5f21d7b400c_1420"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0428": {
+      "id": "auto_0428",
+      "name": "移项",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "6574d90b3e2a92cd984a8906b52fd7dc_55"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0429": {
+      "id": "auto_0429",
+      "name": "系数化为1",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "6574d90b3e2a92cd984a8906b52fd7dc_55"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0430": {
+      "id": "auto_0430",
+      "name": "方程的解",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "6574d90b3e2a92cd984a8906b52fd7dc_55"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0431": {
+      "id": "auto_0431",
+      "name": "检验",
+      "type": "concept",
+      "metadata": {
+        "subject": "math",
+        "evidence_chunk_ids": [
+          "6574d90b3e2a92cd984a8906b52fd7dc_55"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0432": {
+      "id": "auto_0432",
+      "name": "超重",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "d340f6f7e689fdf0b19477289940c332_1687"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0433": {
+      "id": "auto_0433",
+      "name": "失重",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "d340f6f7e689fdf0b19477289940c332_1687"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0434": {
+      "id": "auto_0434",
+      "name": "牛顿第二定律",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "d340f6f7e689fdf0b19477289940c332_1687"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0435": {
+      "id": "auto_0435",
+      "name": "重力增大",
+      "type": "concept",
+      "metadata": {
+        "subject": "physics",
+        "evidence_chunk_ids": [
+          "d340f6f7e689fdf0b19477289940c332_1687"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0436": {
+      "id": "auto_0436",
+      "name": "分离定律",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e1aaa057dde15da9f529711018d292d3_1004"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0437": {
+      "id": "auto_0437",
+      "name": "萨顿假说",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e1aaa057dde15da9f529711018d292d3_1004"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0438": {
+      "id": "auto_0438",
+      "name": "自由组合定律",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e1aaa057dde15da9f529711018d292d3_1004"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0439": {
+      "id": "auto_0439",
+      "name": "减数分裂",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e1aaa057dde15da9f529711018d292d3_1004"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0440": {
+      "id": "auto_0440",
+      "name": "摩尔根果蝇杂交实验",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e1aaa057dde15da9f529711018d292d3_1004"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0441": {
+      "id": "auto_0441",
+      "name": "伴性遗传",
+      "type": "concept",
+      "metadata": {
+        "subject": "biology",
+        "evidence_chunk_ids": [
+          "e1aaa057dde15da9f529711018d292d3_1004"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0442": {
+      "id": "auto_0442",
+      "name": "课外阅读",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "9f98ce77fd599893cccb38b471a105ae_308"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0443": {
+      "id": "auto_0443",
+      "name": "主动阅读",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "9f98ce77fd599893cccb38b471a105ae_308"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0444": {
+      "id": "auto_0444",
+      "name": "思考与感受",
+      "type": "concept",
+      "metadata": {
+        "subject": "chinese",
+        "evidence_chunk_ids": [
+          "9f98ce77fd599893cccb38b471a105ae_308"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0445": {
+      "id": "auto_0445",
+      "name": "身体部位词汇",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0446": {
+      "id": "auto_0446",
+      "name": "head",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0447": {
+      "id": "auto_0447",
+      "name": "shoulder",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0448": {
+      "id": "auto_0448",
+      "name": "knee",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0449": {
+      "id": "auto_0449",
+      "name": "toe",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0450": {
+      "id": "auto_0450",
+      "name": "foot",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0451": {
+      "id": "auto_0451",
+      "name": "feet",
+      "type": "concept",
+      "metadata": {
+        "subject": "english",
+        "evidence_chunk_ids": [
+          "185764e439587fb382d599971b6954b8_366"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0452": {
+      "id": "auto_0452",
+      "name": "基层群众自治",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0453": {
+      "id": "auto_0453",
+      "name": "村委会和居委会是基层政府",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0454": {
+      "id": "auto_0454",
+      "name": "基层自治不受法律约束",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0455": {
+      "id": "auto_0455",
+      "name": "村委会和居委会",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0456": {
+      "id": "auto_0456",
+      "name": "基层政府",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0457": {
+      "id": "auto_0457",
+      "name": "党的领导",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    },
+    "auto_0458": {
+      "id": "auto_0458",
+      "name": "依法自治",
+      "type": "concept",
+      "metadata": {
+        "subject": "general",
+        "evidence_chunk_ids": [
+          "b0b212a50466893b0296f7bbbaff199f_1873"
+        ],
+        "source": "llm_structured_extract"
+      }
+    }
+  },
+  "relations": [
+    {
+      "source": "math_function",
+      "relation": "prerequisite",
+      "target": "math_derivative"
+    },
+    {
+      "source": "math_limit",
+      "relation": "prerequisite",
+      "target": "math_derivative"
+    },
+    {
+      "source": "math_derivative",
+      "relation": "contains",
+      "target": "math_monotonicity"
+    },
+    {
+      "source": "math_derivative",
+      "relation": "contains",
+      "target": "math_extreme"
+    },
+    {
+      "source": "math_derivative",
+      "relation": "contains",
+      "target": "math_chain_rule"
+    },
+    {
+      "source": "math_derivative",
+      "relation": "common_mistake",
+      "target": "math_derivative_zero_error"
+    },
+    {
+      "source": "math_quadratic",
+      "relation": "related_to",
+      "target": "math_extreme"
+    },
+    {
+      "source": "math_function",
+      "relation": "contains",
+      "target": "math_quadratic"
+    },
+    {
+      "source": "math_derivative",
+      "relation": "prerequisite",
+      "target": "math_integral"
+    },
+    {
+      "source": "math_permutation",
+      "relation": "prerequisite",
+      "target": "math_probability"
+    },
+    {
+      "source": "phys_electric_field",
+      "relation": "contains",
+      "target": "phys_potential"
+    },
+    {
+      "source": "phys_electric_field",
+      "relation": "related_to",
+      "target": "phys_capacitor"
+    },
+    {
+      "source": "phys_potential",
+      "relation": "prerequisite",
+      "target": "phys_ohm_law"
+    },
+    {
+      "source": "phys_ohm_law",
+      "relation": "contains",
+      "target": "phys_electric_power"
+    },
+    {
+      "source": "phys_magnetic_field",
+      "relation": "contains",
+      "target": "phys_ampere_force"
+    },
+    {
+      "source": "phys_magnetic_field",
+      "relation": "contains",
+      "target": "phys_lorentz_force"
+    },
+    {
+      "source": "phys_ampere_force",
+      "relation": "related_to",
+      "target": "phys_left_hand_rule"
+    },
+    {
+      "source": "phys_lorentz_force",
+      "relation": "related_to",
+      "target": "phys_right_hand_rule"
+    },
+    {
+      "source": "phys_left_hand_rule",
+      "relation": "common_mistake",
+      "target": "phys_hand_rule_confusion"
+    },
+    {
+      "source": "phys_right_hand_rule",
+      "relation": "common_mistake",
+      "target": "phys_hand_rule_confusion"
+    },
+    {
+      "source": "chem_equilibrium",
+      "relation": "contains",
+      "target": "chem_eq_constant"
+    },
+    {
+      "source": "chem_equilibrium",
+      "relation": "contains",
+      "target": "chem_le_chatelier"
+    },
+    {
+      "source": "chem_le_chatelier",
+      "relation": "common_mistake",
+      "target": "chem_catalyst_error"
+    },
+    {
+      "source": "chem_equilibrium",
+      "relation": "related_to",
+      "target": "chem_ionization"
+    },
+    {
+      "source": "chem_ionization",
+      "relation": "contains",
+      "target": "chem_ph"
+    },
+    {
+      "source": "chem_ionization",
+      "relation": "contains",
+      "target": "chem_hydrolysis"
+    },
+    {
+      "source": "phys_mechanics",
+      "relation": "contains",
+      "target": "phys_newton_laws"
+    },
+    {
+      "source": "phys_mechanics",
+      "relation": "contains",
+      "target": "phys_circular_motion"
+    },
+    {
+      "source": "phys_mechanics",
+      "relation": "contains",
+      "target": "phys_energy"
+    },
+    {
+      "source": "phys_newton_laws",
+      "relation": "related_to",
+      "target": "phys_ampere_force"
+    },
+    {
+      "source": "phys_magnetic_field",
+      "relation": "contains",
+      "target": "phys_em_induction"
+    },
+    {
+      "source": "chem_reaction_rate",
+      "relation": "related_to",
+      "target": "chem_equilibrium"
+    },
+    {
+      "source": "chem_equilibrium",
+      "relation": "related_to",
+      "target": "chem_electrochemistry"
+    },
+    {
+      "source": "math_trigonometry",
+      "relation": "prerequisite",
+      "target": "math_analytic_geometry"
+    },
+    {
+      "source": "math_sequence",
+      "relation": "related_to",
+      "target": "math_derivative"
+    },
+    {
+      "source": "math_permutation",
+      "relation": "prerequisite",
+      "target": "math_probability_adv"
+    },
+    {
+      "source": "math_probability_adv",
+      "relation": "contains",
+      "target": "math_statistics"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_chicken_rabbit"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_sum_multiple"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_diff_multiple"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_profit_loss"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_tree_planting"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_pursuit"
+    },
+    {
+      "source": "elem_decimal",
+      "relation": "related_to",
+      "target": "elem_fraction"
+    },
+    {
+      "source": "elem_fraction",
+      "relation": "prerequisite",
+      "target": "elem_work"
+    },
+    {
+      "source": "elem_fraction",
+      "relation": "prerequisite",
+      "target": "elem_concentration"
+    },
+    {
+      "source": "elem_simple_equation",
+      "relation": "prerequisite",
+      "target": "elem_chicken_rabbit"
+    },
+    {
+      "source": "elem_simple_equation",
+      "relation": "prerequisite",
+      "target": "elem_grazing"
+    },
+    {
+      "source": "elem_pursuit",
+      "relation": "related_to",
+      "target": "elem_meeting"
+    },
+    {
+      "source": "elem_chicken_rabbit",
+      "relation": "contains",
+      "target": "elem_assumption_method"
+    },
+    {
+      "source": "elem_chicken_rabbit",
+      "relation": "contains",
+      "target": "elem_equation_method"
+    },
+    {
+      "source": "elem_grazing",
+      "relation": "contains",
+      "target": "elem_assumption_method"
+    },
+    {
+      "source": "elem_sum_multiple",
+      "relation": "contains",
+      "target": "elem_line_diagram"
+    },
+    {
+      "source": "elem_diff_multiple",
+      "relation": "contains",
+      "target": "elem_line_diagram"
+    },
+    {
+      "source": "elem_profit_loss",
+      "relation": "contains",
+      "target": "elem_drawing_method"
+    },
+    {
+      "source": "elem_tree_planting",
+      "relation": "common_mistake",
+      "target": "elem_tree_planting_error"
+    },
+    {
+      "source": "mid_rational_numbers",
+      "relation": "prerequisite",
+      "target": "mid_algebraic_expressions"
+    },
+    {
+      "source": "mid_algebraic_expressions",
+      "relation": "prerequisite",
+      "target": "mid_linear_equations"
+    },
+    {
+      "source": "mid_linear_equations",
+      "relation": "prerequisite",
+      "target": "mid_systems_equations"
+    },
+    {
+      "source": "mid_algebraic_expressions",
+      "relation": "prerequisite",
+      "target": "mid_quadratic_functions"
+    },
+    {
+      "source": "mid_congruent_triangles",
+      "relation": "prerequisite",
+      "target": "mid_parallelograms"
+    },
+    {
+      "source": "mid_pythagorean_theorem",
+      "relation": "related_to",
+      "target": "mid_congruent_triangles"
+    },
+    {
+      "source": "mid_force",
+      "relation": "prerequisite",
+      "target": "mid_pressure"
+    },
+    {
+      "source": "mid_pressure",
+      "relation": "prerequisite",
+      "target": "mid_buoyancy"
+    },
+    {
+      "source": "mid_force",
+      "relation": "prerequisite",
+      "target": "mid_simple_machines"
+    },
+    {
+      "source": "mid_simple_machines",
+      "relation": "prerequisite",
+      "target": "mid_work_power"
+    },
+    {
+      "source": "mid_internal_energy",
+      "relation": "related_to",
+      "target": "mid_work_power"
+    },
+    {
+      "source": "mid_ohm_law",
+      "relation": "contains",
+      "target": "mid_electric_power"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "prerequisite",
+      "target": "mid_oxygen"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "prerequisite",
+      "target": "mid_water"
+    },
+    {
+      "source": "mid_carbon",
+      "relation": "related_to",
+      "target": "mid_oxygen"
+    },
+    {
+      "source": "mid_metals",
+      "relation": "related_to",
+      "target": "mid_acids_bases_salts"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "mid_photosynthesis"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "mid_respiration"
+    },
+    {
+      "source": "mid_digestion",
+      "relation": "related_to",
+      "target": "mid_circulation"
+    },
+    {
+      "source": "mid_nervous_regulation",
+      "relation": "related_to",
+      "target": "mid_circulation"
+    },
+    {
+      "source": "mid_earth",
+      "relation": "prerequisite",
+      "target": "mid_climate"
+    },
+    {
+      "source": "mid_china_topography",
+      "relation": "related_to",
+      "target": "mid_china_climate"
+    },
+    {
+      "source": "mid_china_climate",
+      "relation": "prerequisite",
+      "target": "mid_china_agriculture"
+    },
+    {
+      "source": "mid_xia_shang_zhou",
+      "relation": "prerequisite",
+      "target": "mid_qin_han"
+    },
+    {
+      "source": "mid_qin_han",
+      "relation": "prerequisite",
+      "target": "mid_sui_tang"
+    },
+    {
+      "source": "mid_sui_tang",
+      "relation": "prerequisite",
+      "target": "mid_song_yuan"
+    },
+    {
+      "source": "mid_song_yuan",
+      "relation": "prerequisite",
+      "target": "mid_ming_qing"
+    },
+    {
+      "source": "mid_ming_qing",
+      "relation": "prerequisite",
+      "target": "mid_modern_history"
+    },
+    {
+      "source": "mid_morality",
+      "relation": "related_to",
+      "target": "mid_rule_of_law"
+    },
+    {
+      "source": "mid_national_conditions",
+      "relation": "prerequisite",
+      "target": "mid_reform_opening"
+    },
+    {
+      "source": "elem_pinyin",
+      "relation": "prerequisite",
+      "target": "elem_literacy"
+    },
+    {
+      "source": "elem_literacy",
+      "relation": "prerequisite",
+      "target": "elem_reading"
+    },
+    {
+      "source": "elem_reading",
+      "relation": "prerequisite",
+      "target": "elem_writing"
+    },
+    {
+      "source": "elem_ancient_poetry",
+      "relation": "related_to",
+      "target": "elem_reading"
+    },
+    {
+      "source": "elem_alphabet",
+      "relation": "prerequisite",
+      "target": "elem_vocabulary"
+    },
+    {
+      "source": "elem_vocabulary",
+      "relation": "prerequisite",
+      "target": "elem_dialogue"
+    },
+    {
+      "source": "elem_dialogue",
+      "relation": "prerequisite",
+      "target": "elem_english_reading"
+    },
+    {
+      "source": "high_economy",
+      "relation": "related_to",
+      "target": "high_politics"
+    },
+    {
+      "source": "high_culture",
+      "relation": "related_to",
+      "target": "high_philosophy"
+    },
+    {
+      "source": "chn_rhetoric",
+      "relation": "contains",
+      "target": "chn_metaphor"
+    },
+    {
+      "source": "chn_rhetoric",
+      "relation": "contains",
+      "target": "chn_personification"
+    },
+    {
+      "source": "chn_rhetoric",
+      "relation": "common_mistake",
+      "target": "chn_metaphor_mistake"
+    },
+    {
+      "source": "chn_pinyin",
+      "relation": "prerequisite",
+      "target": "chn_ancient_poetry"
+    },
+    {
+      "source": "chn_ancient_poetry",
+      "relation": "prerequisite",
+      "target": "chn_classical_chinese"
+    },
+    {
+      "source": "chn_writing",
+      "relation": "contains",
+      "target": "chn_argumentative"
+    },
+    {
+      "source": "chn_writing",
+      "relation": "contains",
+      "target": "chn_narrative"
+    },
+    {
+      "source": "chn_classical_chinese",
+      "relation": "related_to",
+      "target": "chn_writing"
+    },
+    {
+      "source": "eng_grammar",
+      "relation": "contains",
+      "target": "eng_tense"
+    },
+    {
+      "source": "eng_tense",
+      "relation": "contains",
+      "target": "eng_present_tense"
+    },
+    {
+      "source": "eng_tense",
+      "relation": "contains",
+      "target": "eng_past_tense"
+    },
+    {
+      "source": "eng_tense",
+      "relation": "contains",
+      "target": "eng_future_tense"
+    },
+    {
+      "source": "eng_present_tense",
+      "relation": "prerequisite",
+      "target": "eng_present_perfect"
+    },
+    {
+      "source": "eng_past_tense",
+      "relation": "prerequisite",
+      "target": "eng_present_perfect"
+    },
+    {
+      "source": "eng_vocabulary",
+      "relation": "prerequisite",
+      "target": "eng_grammar"
+    },
+    {
+      "source": "eng_plural",
+      "relation": "contains",
+      "target": "eng_irregular_verb"
+    },
+    {
+      "source": "eng_tense",
+      "relation": "common_mistake",
+      "target": "eng_tense_confusion"
+    },
+    {
+      "source": "bio_cell",
+      "relation": "contains",
+      "target": "bio_dna"
+    },
+    {
+      "source": "bio_cell",
+      "relation": "contains",
+      "target": "bio_mitosis"
+    },
+    {
+      "source": "bio_photosynthesis",
+      "relation": "prerequisite",
+      "target": "bio_respiration"
+    },
+    {
+      "source": "bio_cell",
+      "relation": "prerequisite",
+      "target": "bio_genetics"
+    },
+    {
+      "source": "bio_dna",
+      "relation": "contains",
+      "target": "bio_genetics"
+    },
+    {
+      "source": "bio_ecosystem",
+      "relation": "contains",
+      "target": "bio_food_chain"
+    },
+    {
+      "source": "bio_cell",
+      "relation": "common_mistake",
+      "target": "bio_cell_organelle_error"
+    },
+    {
+      "source": "geo_earth_motion",
+      "relation": "contains",
+      "target": "geo_rotation"
+    },
+    {
+      "source": "geo_earth_motion",
+      "relation": "contains",
+      "target": "geo_revolution"
+    },
+    {
+      "source": "geo_rotation",
+      "relation": "common_mistake",
+      "target": "geo_rotation_revolution_error"
+    },
+    {
+      "source": "geo_rotation",
+      "relation": "prerequisite",
+      "target": "geo_climate"
+    },
+    {
+      "source": "geo_climate",
+      "relation": "contains",
+      "target": "geo_monsoon"
+    },
+    {
+      "source": "geo_landform",
+      "relation": "related_to",
+      "target": "geo_river"
+    },
+    {
+      "source": "his_ancient_china",
+      "relation": "contains",
+      "target": "his_qin_unification"
+    },
+    {
+      "source": "his_ancient_china",
+      "relation": "contains",
+      "target": "his_shiji"
+    },
+    {
+      "source": "his_shiji",
+      "relation": "related_to",
+      "target": "his_sima_qian"
+    },
+    {
+      "source": "his_modern_china",
+      "relation": "contains",
+      "target": "his_xinhai_revolution"
+    },
+    {
+      "source": "his_ancient_china",
+      "relation": "prerequisite",
+      "target": "his_modern_china"
+    },
+    {
+      "source": "his_ancient_china",
+      "relation": "common_mistake",
+      "target": "his_dynasty_sequence_error"
+    },
+    {
+      "source": "his_historical_materials",
+      "relation": "related_to",
+      "target": "his_ancient_china"
+    },
+    {
+      "source": "auto_0169",
+      "relation": "related_to",
+      "target": "auto_0170"
+    },
+    {
+      "source": "auto_0169",
+      "relation": "common_mistake",
+      "target": "auto_0171"
+    },
+    {
+      "source": "auto_0172",
+      "relation": "related_to",
+      "target": "auto_0173"
+    },
+    {
+      "source": "auto_0174",
+      "relation": "related_to",
+      "target": "auto_0175"
+    },
+    {
+      "source": "auto_0176",
+      "relation": "prerequisite",
+      "target": "auto_0177"
+    },
+    {
+      "source": "auto_0177",
+      "relation": "contains",
+      "target": "auto_0178"
+    },
+    {
+      "source": "auto_0177",
+      "relation": "contains",
+      "target": "auto_0179"
+    },
+    {
+      "source": "auto_0177",
+      "relation": "common_mistake",
+      "target": "auto_0180"
+    },
+    {
+      "source": "auto_0181",
+      "relation": "related_to",
+      "target": "auto_0182"
+    },
+    {
+      "source": "auto_0183",
+      "relation": "common_mistake",
+      "target": "auto_0184"
+    },
+    {
+      "source": "auto_0185",
+      "relation": "common_mistake",
+      "target": "auto_0184"
+    },
+    {
+      "source": "auto_0186",
+      "relation": "prerequisite",
+      "target": "auto_0184"
+    },
+    {
+      "source": "auto_0187",
+      "relation": "related_to",
+      "target": "auto_0184"
+    },
+    {
+      "source": "eng_present_tense",
+      "relation": "contains",
+      "target": "auto_0188"
+    },
+    {
+      "source": "eng_present_tense",
+      "relation": "contains",
+      "target": "auto_0189"
+    },
+    {
+      "source": "eng_present_tense",
+      "relation": "contains",
+      "target": "auto_0190"
+    },
+    {
+      "source": "auto_0191",
+      "relation": "related_to",
+      "target": "auto_0192"
+    },
+    {
+      "source": "auto_0193",
+      "relation": "prerequisite",
+      "target": "auto_0191"
+    },
+    {
+      "source": "auto_0194",
+      "relation": "prerequisite",
+      "target": "auto_0192"
+    },
+    {
+      "source": "auto_0191",
+      "relation": "common_mistake",
+      "target": "auto_0195"
+    },
+    {
+      "source": "auto_0196",
+      "relation": "contains",
+      "target": "auto_0197"
+    },
+    {
+      "source": "auto_0197",
+      "relation": "contains",
+      "target": "auto_0198"
+    },
+    {
+      "source": "auto_0197",
+      "relation": "contains",
+      "target": "auto_0199"
+    },
+    {
+      "source": "auto_0200",
+      "relation": "contains",
+      "target": "auto_0201"
+    },
+    {
+      "source": "auto_0200",
+      "relation": "contains",
+      "target": "auto_0202"
+    },
+    {
+      "source": "auto_0203",
+      "relation": "contains",
+      "target": "auto_0204"
+    },
+    {
+      "source": "auto_0204",
+      "relation": "contains",
+      "target": "auto_0205"
+    },
+    {
+      "source": "auto_0204",
+      "relation": "contains",
+      "target": "auto_0206"
+    },
+    {
+      "source": "auto_0204",
+      "relation": "contains",
+      "target": "auto_0207"
+    },
+    {
+      "source": "auto_0208",
+      "relation": "common_mistake",
+      "target": "auto_0209"
+    },
+    {
+      "source": "auto_0210",
+      "relation": "contains",
+      "target": "auto_0211"
+    },
+    {
+      "source": "auto_0210",
+      "relation": "contains",
+      "target": "auto_0212"
+    },
+    {
+      "source": "auto_0211",
+      "relation": "prerequisite",
+      "target": "auto_0212"
+    },
+    {
+      "source": "auto_0211",
+      "relation": "common_mistake",
+      "target": "auto_0213"
+    },
+    {
+      "source": "auto_0212",
+      "relation": "common_mistake",
+      "target": "auto_0214"
+    },
+    {
+      "source": "auto_0215",
+      "relation": "contains",
+      "target": "auto_0216"
+    },
+    {
+      "source": "auto_0215",
+      "relation": "contains",
+      "target": "auto_0217"
+    },
+    {
+      "source": "auto_0218",
+      "relation": "related_to",
+      "target": "auto_0219"
+    },
+    {
+      "source": "auto_0219",
+      "relation": "related_to",
+      "target": "auto_0220"
+    },
+    {
+      "source": "auto_0221",
+      "relation": "prerequisite",
+      "target": "auto_0222"
+    },
+    {
+      "source": "auto_0223",
+      "relation": "prerequisite",
+      "target": "auto_0221"
+    },
+    {
+      "source": "auto_0224",
+      "relation": "related_to",
+      "target": "auto_0225"
+    },
+    {
+      "source": "auto_0226",
+      "relation": "related_to",
+      "target": "auto_0227"
+    },
+    {
+      "source": "auto_0228",
+      "relation": "contains",
+      "target": "auto_0229"
+    },
+    {
+      "source": "auto_0228",
+      "relation": "contains",
+      "target": "auto_0230"
+    },
+    {
+      "source": "auto_0228",
+      "relation": "contains",
+      "target": "auto_0231"
+    },
+    {
+      "source": "auto_0232",
+      "relation": "prerequisite",
+      "target": "auto_0228"
+    },
+    {
+      "source": "auto_0228",
+      "relation": "related_to",
+      "target": "eng_present_tense"
+    },
+    {
+      "source": "mid_reform_opening",
+      "relation": "contains",
+      "target": "auto_0233"
+    },
+    {
+      "source": "mid_reform_opening",
+      "relation": "contains",
+      "target": "auto_0234"
+    },
+    {
+      "source": "auto_0233",
+      "relation": "contains",
+      "target": "auto_0235"
+    },
+    {
+      "source": "auto_0234",
+      "relation": "contains",
+      "target": "auto_0236"
+    },
+    {
+      "source": "mid_reform_opening",
+      "relation": "related_to",
+      "target": "auto_0237"
+    },
+    {
+      "source": "auto_0238",
+      "relation": "prerequisite",
+      "target": "auto_0239"
+    },
+    {
+      "source": "auto_0240",
+      "relation": "prerequisite",
+      "target": "auto_0239"
+    },
+    {
+      "source": "auto_0239",
+      "relation": "related_to",
+      "target": "auto_0241"
+    },
+    {
+      "source": "auto_0241",
+      "relation": "related_to",
+      "target": "auto_0242"
+    },
+    {
+      "source": "auto_0241",
+      "relation": "related_to",
+      "target": "auto_0243"
+    },
+    {
+      "source": "auto_0244",
+      "relation": "related_to",
+      "target": "auto_0245"
+    },
+    {
+      "source": "auto_0246",
+      "relation": "related_to",
+      "target": "auto_0247"
+    },
+    {
+      "source": "auto_0244",
+      "relation": "related_to",
+      "target": "auto_0248"
+    },
+    {
+      "source": "auto_0249",
+      "relation": "contains",
+      "target": "auto_0250"
+    },
+    {
+      "source": "auto_0249",
+      "relation": "contains",
+      "target": "auto_0251"
+    },
+    {
+      "source": "auto_0252",
+      "relation": "related_to",
+      "target": "auto_0251"
+    },
+    {
+      "source": "auto_0249",
+      "relation": "related_to",
+      "target": "auto_0253"
+    },
+    {
+      "source": "auto_0249",
+      "relation": "common_mistake",
+      "target": "auto_0254"
+    },
+    {
+      "source": "auto_0255",
+      "relation": "related_to",
+      "target": "auto_0256"
+    },
+    {
+      "source": "auto_0255",
+      "relation": "common_mistake",
+      "target": "auto_0257"
+    },
+    {
+      "source": "auto_0258",
+      "relation": "common_mistake",
+      "target": "auto_0259"
+    },
+    {
+      "source": "auto_0258",
+      "relation": "related_to",
+      "target": "auto_0260"
+    },
+    {
+      "source": "auto_0261",
+      "relation": "contains",
+      "target": "auto_0262"
+    },
+    {
+      "source": "auto_0263",
+      "relation": "contains",
+      "target": "auto_0264"
+    },
+    {
+      "source": "auto_0265",
+      "relation": "related_to",
+      "target": "auto_0266"
+    },
+    {
+      "source": "auto_0267",
+      "relation": "related_to",
+      "target": "auto_0268"
+    },
+    {
+      "source": "auto_0269",
+      "relation": "related_to",
+      "target": "auto_0268"
+    },
+    {
+      "source": "auto_0270",
+      "relation": "common_mistake",
+      "target": "auto_0271"
+    },
+    {
+      "source": "auto_0272",
+      "relation": "common_mistake",
+      "target": "auto_0273"
+    },
+    {
+      "source": "auto_0272",
+      "relation": "common_mistake",
+      "target": "auto_0274"
+    },
+    {
+      "source": "auto_0275",
+      "relation": "related_to",
+      "target": "auto_0274"
+    },
+    {
+      "source": "auto_0276",
+      "relation": "contains",
+      "target": "auto_0275"
+    },
+    {
+      "source": "auto_0277",
+      "relation": "prerequisite",
+      "target": "auto_0278"
+    },
+    {
+      "source": "auto_0279",
+      "relation": "contains",
+      "target": "auto_0277"
+    },
+    {
+      "source": "auto_0279",
+      "relation": "contains",
+      "target": "auto_0278"
+    },
+    {
+      "source": "auto_0280",
+      "relation": "related_to",
+      "target": "auto_0281"
+    },
+    {
+      "source": "auto_0280",
+      "relation": "related_to",
+      "target": "auto_0282"
+    },
+    {
+      "source": "auto_0281",
+      "relation": "related_to",
+      "target": "auto_0283"
+    },
+    {
+      "source": "auto_0284",
+      "relation": "related_to",
+      "target": "auto_0285"
+    },
+    {
+      "source": "auto_0286",
+      "relation": "contains",
+      "target": "auto_0280"
+    },
+    {
+      "source": "auto_0287",
+      "relation": "contains",
+      "target": "auto_0288"
+    },
+    {
+      "source": "auto_0287",
+      "relation": "contains",
+      "target": "auto_0289"
+    },
+    {
+      "source": "auto_0287",
+      "relation": "related_to",
+      "target": "auto_0290"
+    },
+    {
+      "source": "auto_0287",
+      "relation": "related_to",
+      "target": "auto_0291"
+    },
+    {
+      "source": "auto_0292",
+      "relation": "contains",
+      "target": "auto_0293"
+    },
+    {
+      "source": "auto_0294",
+      "relation": "related_to",
+      "target": "auto_0295"
+    },
+    {
+      "source": "auto_0296",
+      "relation": "related_to",
+      "target": "auto_0297"
+    },
+    {
+      "source": "auto_0298",
+      "relation": "related_to",
+      "target": "auto_0299"
+    },
+    {
+      "source": "auto_0300",
+      "relation": "related_to",
+      "target": "auto_0301"
+    },
+    {
+      "source": "auto_0245",
+      "relation": "contains",
+      "target": "auto_0302"
+    },
+    {
+      "source": "auto_0303",
+      "relation": "prerequisite",
+      "target": "auto_0304"
+    },
+    {
+      "source": "auto_0305",
+      "relation": "related_to",
+      "target": "auto_0306"
+    },
+    {
+      "source": "auto_0244",
+      "relation": "related_to",
+      "target": "auto_0307"
+    },
+    {
+      "source": "auto_0308",
+      "relation": "related_to",
+      "target": "auto_0309"
+    },
+    {
+      "source": "auto_0310",
+      "relation": "related_to",
+      "target": "auto_0311"
+    },
+    {
+      "source": "auto_0310",
+      "relation": "common_mistake",
+      "target": "auto_0312"
+    },
+    {
+      "source": "auto_0313",
+      "relation": "related_to",
+      "target": "auto_0310"
+    },
+    {
+      "source": "auto_0311",
+      "relation": "related_to",
+      "target": "auto_0314"
+    },
+    {
+      "source": "auto_0315",
+      "relation": "contains",
+      "target": "auto_0316"
+    },
+    {
+      "source": "auto_0315",
+      "relation": "contains",
+      "target": "auto_0317"
+    },
+    {
+      "source": "auto_0317",
+      "relation": "contains",
+      "target": "auto_0318"
+    },
+    {
+      "source": "auto_0319",
+      "relation": "prerequisite",
+      "target": "auto_0320"
+    },
+    {
+      "source": "auto_0320",
+      "relation": "related_to",
+      "target": "auto_0321"
+    },
+    {
+      "source": "auto_0322",
+      "relation": "prerequisite",
+      "target": "auto_0323"
+    },
+    {
+      "source": "auto_0323",
+      "relation": "contains",
+      "target": "auto_0324"
+    },
+    {
+      "source": "auto_0323",
+      "relation": "contains",
+      "target": "auto_0325"
+    },
+    {
+      "source": "auto_0323",
+      "relation": "contains",
+      "target": "auto_0326"
+    },
+    {
+      "source": "auto_0327",
+      "relation": "related_to",
+      "target": "auto_0326"
+    },
+    {
+      "source": "auto_0328",
+      "relation": "common_mistake",
+      "target": "auto_0329"
+    },
+    {
+      "source": "auto_0330",
+      "relation": "related_to",
+      "target": "auto_0331"
+    },
+    {
+      "source": "auto_0223",
+      "relation": "contains",
+      "target": "auto_0332"
+    },
+    {
+      "source": "auto_0223",
+      "relation": "contains",
+      "target": "auto_0333"
+    },
+    {
+      "source": "auto_0332",
+      "relation": "related_to",
+      "target": "auto_0334"
+    },
+    {
+      "source": "auto_0335",
+      "relation": "contains",
+      "target": "auto_0336"
+    },
+    {
+      "source": "auto_0337",
+      "relation": "related_to",
+      "target": "auto_0338"
+    },
+    {
+      "source": "auto_0335",
+      "relation": "related_to",
+      "target": "auto_0339"
+    },
+    {
+      "source": "auto_0340",
+      "relation": "contains",
+      "target": "auto_0341"
+    },
+    {
+      "source": "auto_0340",
+      "relation": "contains",
+      "target": "auto_0342"
+    },
+    {
+      "source": "auto_0340",
+      "relation": "contains",
+      "target": "auto_0343"
+    },
+    {
+      "source": "auto_0344",
+      "relation": "prerequisite",
+      "target": "auto_0340"
+    },
+    {
+      "source": "auto_0343",
+      "relation": "common_mistake",
+      "target": "auto_0345"
+    },
+    {
+      "source": "auto_0346",
+      "relation": "prerequisite",
+      "target": "auto_0347"
+    },
+    {
+      "source": "auto_0347",
+      "relation": "related_to",
+      "target": "auto_0346"
+    },
+    {
+      "source": "auto_0346",
+      "relation": "contains",
+      "target": "auto_0348"
+    },
+    {
+      "source": "auto_0347",
+      "relation": "contains",
+      "target": "auto_0349"
+    },
+    {
+      "source": "auto_0350",
+      "relation": "prerequisite",
+      "target": "auto_0351"
+    },
+    {
+      "source": "auto_0351",
+      "relation": "related_to",
+      "target": "auto_0352"
+    },
+    {
+      "source": "auto_0351",
+      "relation": "related_to",
+      "target": "auto_0353"
+    },
+    {
+      "source": "auto_0354",
+      "relation": "related_to",
+      "target": "auto_0355"
+    },
+    {
+      "source": "auto_0356",
+      "relation": "related_to",
+      "target": "auto_0357"
+    },
+    {
+      "source": "auto_0358",
+      "relation": "contains",
+      "target": "auto_0359"
+    },
+    {
+      "source": "auto_0360",
+      "relation": "contains",
+      "target": "auto_0361"
+    },
+    {
+      "source": "auto_0362",
+      "relation": "contains",
+      "target": "auto_0363"
+    },
+    {
+      "source": "auto_0362",
+      "relation": "related_to",
+      "target": "auto_0364"
+    },
+    {
+      "source": "auto_0365",
+      "relation": "related_to",
+      "target": "auto_0366"
+    },
+    {
+      "source": "auto_0367",
+      "relation": "prerequisite",
+      "target": "auto_0368"
+    },
+    {
+      "source": "auto_0369",
+      "relation": "prerequisite",
+      "target": "auto_0370"
+    },
+    {
+      "source": "auto_0371",
+      "relation": "prerequisite",
+      "target": "auto_0372"
+    },
+    {
+      "source": "auto_0373",
+      "relation": "prerequisite",
+      "target": "auto_0374"
+    },
+    {
+      "source": "auto_0375",
+      "relation": "prerequisite",
+      "target": "auto_0376"
+    },
+    {
+      "source": "auto_0377",
+      "relation": "prerequisite",
+      "target": "auto_0378"
+    },
+    {
+      "source": "auto_0378",
+      "relation": "related_to",
+      "target": "auto_0379"
+    },
+    {
+      "source": "auto_0377",
+      "relation": "contains",
+      "target": "auto_0380"
+    },
+    {
+      "source": "auto_0380",
+      "relation": "contains",
+      "target": "auto_0381"
+    },
+    {
+      "source": "auto_0380",
+      "relation": "contains",
+      "target": "auto_0382"
+    },
+    {
+      "source": "bio_respiration",
+      "relation": "contains",
+      "target": "auto_0383"
+    },
+    {
+      "source": "auto_0384",
+      "relation": "related_to",
+      "target": "bio_respiration"
+    },
+    {
+      "source": "bio_respiration",
+      "relation": "common_mistake",
+      "target": "auto_0385"
+    },
+    {
+      "source": "bio_photosynthesis",
+      "relation": "related_to",
+      "target": "bio_respiration"
+    },
+    {
+      "source": "bio_respiration",
+      "relation": "common_mistake",
+      "target": "auto_0386"
+    },
+    {
+      "source": "auto_0387",
+      "relation": "prerequisite",
+      "target": "auto_0388"
+    },
+    {
+      "source": "auto_0389",
+      "relation": "related_to",
+      "target": "auto_0390"
+    },
+    {
+      "source": "auto_0389",
+      "relation": "related_to",
+      "target": "auto_0391"
+    },
+    {
+      "source": "auto_0392",
+      "relation": "contains",
+      "target": "auto_0389"
+    },
+    {
+      "source": "chn_classical_chinese",
+      "relation": "related_to",
+      "target": "auto_0393"
+    },
+    {
+      "source": "chn_classical_chinese",
+      "relation": "contains",
+      "target": "auto_0394"
+    },
+    {
+      "source": "chn_classical_chinese",
+      "relation": "contains",
+      "target": "auto_0395"
+    },
+    {
+      "source": "auto_0396",
+      "relation": "contains",
+      "target": "auto_0397"
+    },
+    {
+      "source": "auto_0398",
+      "relation": "contains",
+      "target": "auto_0399"
+    },
+    {
+      "source": "auto_0400",
+      "relation": "related_to",
+      "target": "auto_0401"
+    },
+    {
+      "source": "auto_0402",
+      "relation": "related_to",
+      "target": "auto_0403"
+    },
+    {
+      "source": "auto_0404",
+      "relation": "related_to",
+      "target": "auto_0405"
+    },
+    {
+      "source": "auto_0406",
+      "relation": "related_to",
+      "target": "auto_0407"
+    },
+    {
+      "source": "auto_0408",
+      "relation": "contains",
+      "target": "auto_0409"
+    },
+    {
+      "source": "auto_0408",
+      "relation": "contains",
+      "target": "auto_0410"
+    },
+    {
+      "source": "auto_0408",
+      "relation": "contains",
+      "target": "auto_0411"
+    },
+    {
+      "source": "auto_0408",
+      "relation": "related_to",
+      "target": "auto_0412"
+    },
+    {
+      "source": "auto_0408",
+      "relation": "common_mistake",
+      "target": "auto_0412"
+    },
+    {
+      "source": "auto_0413",
+      "relation": "contains",
+      "target": "auto_0414"
+    },
+    {
+      "source": "auto_0414",
+      "relation": "contains",
+      "target": "auto_0415"
+    },
+    {
+      "source": "auto_0415",
+      "relation": "contains",
+      "target": "auto_0416"
+    },
+    {
+      "source": "auto_0416",
+      "relation": "contains",
+      "target": "auto_0417"
+    },
+    {
+      "source": "auto_0418",
+      "relation": "common_mistake",
+      "target": "auto_0419"
+    },
+    {
+      "source": "auto_0420",
+      "relation": "prerequisite",
+      "target": "auto_0421"
+    },
+    {
+      "source": "auto_0422",
+      "relation": "prerequisite",
+      "target": "auto_0423"
+    },
+    {
+      "source": "auto_0424",
+      "relation": "prerequisite",
+      "target": "auto_0425"
+    },
+    {
+      "source": "auto_0421",
+      "relation": "contains",
+      "target": "auto_0426"
+    },
+    {
+      "source": "auto_0421",
+      "relation": "contains",
+      "target": "auto_0427"
+    },
+    {
+      "source": "auto_0428",
+      "relation": "prerequisite",
+      "target": "auto_0429"
+    },
+    {
+      "source": "auto_0212",
+      "relation": "prerequisite",
+      "target": "auto_0429"
+    },
+    {
+      "source": "auto_0429",
+      "relation": "related_to",
+      "target": "mid_linear_equations"
+    },
+    {
+      "source": "auto_0430",
+      "relation": "related_to",
+      "target": "auto_0431"
+    },
+    {
+      "source": "auto_0432",
+      "relation": "related_to",
+      "target": "auto_0433"
+    },
+    {
+      "source": "auto_0434",
+      "relation": "prerequisite",
+      "target": "auto_0432"
+    },
+    {
+      "source": "auto_0434",
+      "relation": "prerequisite",
+      "target": "auto_0433"
+    },
+    {
+      "source": "auto_0432",
+      "relation": "common_mistake",
+      "target": "auto_0435"
+    },
+    {
+      "source": "auto_0436",
+      "relation": "prerequisite",
+      "target": "auto_0437"
+    },
+    {
+      "source": "auto_0438",
+      "relation": "prerequisite",
+      "target": "auto_0437"
+    },
+    {
+      "source": "auto_0439",
+      "relation": "prerequisite",
+      "target": "auto_0437"
+    },
+    {
+      "source": "auto_0437",
+      "relation": "prerequisite",
+      "target": "auto_0440"
+    },
+    {
+      "source": "auto_0440",
+      "relation": "related_to",
+      "target": "auto_0441"
+    },
+    {
+      "source": "auto_0442",
+      "relation": "contains",
+      "target": "auto_0443"
+    },
+    {
+      "source": "auto_0442",
+      "relation": "contains",
+      "target": "auto_0444"
+    },
+    {
+      "source": "auto_0445",
+      "relation": "contains",
+      "target": "auto_0446"
+    },
+    {
+      "source": "auto_0445",
+      "relation": "contains",
+      "target": "auto_0447"
+    },
+    {
+      "source": "auto_0445",
+      "relation": "contains",
+      "target": "auto_0448"
+    },
+    {
+      "source": "auto_0445",
+      "relation": "contains",
+      "target": "auto_0449"
+    },
+    {
+      "source": "auto_0450",
+      "relation": "related_to",
+      "target": "auto_0451"
+    },
+    {
+      "source": "auto_0452",
+      "relation": "common_mistake",
+      "target": "auto_0453"
+    },
+    {
+      "source": "auto_0452",
+      "relation": "common_mistake",
+      "target": "auto_0454"
+    },
+    {
+      "source": "auto_0455",
+      "relation": "related_to",
+      "target": "auto_0456"
+    },
+    {
+      "source": "auto_0452",
+      "relation": "prerequisite",
+      "target": "auto_0457"
+    },
+    {
+      "source": "auto_0452",
+      "relation": "prerequisite",
+      "target": "auto_0458"
+    }
+  ]
+}

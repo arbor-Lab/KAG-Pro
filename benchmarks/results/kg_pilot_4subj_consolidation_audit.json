@@ -1,0 +1,849 @@
+{
+  "input": {
+    "path": "data/kg_pilot_4subj.json",
+    "stats": {
+      "entities": 5082,
+      "relations": 4972,
+      "components": 729,
+      "largest_component": 2350,
+      "isolated_nodes": 6,
+      "avg_degree": 1.859
+    },
+    "exact_name_collapsed": 9
+  },
+  "thresholds": {
+    "0.85": {
+      "stats": {
+        "entities": 4988,
+        "relations": 4944,
+        "components": 697,
+        "largest_component": 2367,
+        "isolated_nodes": 6,
+        "avg_degree": 1.88
+      },
+      "clusters_merged": 83,
+      "entities_collapsed": 94,
+      "cluster_size_histogram": {
+        "2": 75,
+        "3": 5,
+        "4": 3
+      },
+      "edge_stats": {
+        "dropped_self_loops": 10,
+        "dropped_duplicate_edges": 18
+      },
+      "guard_blocked_pairs": 851,
+      "sampled_merges": [
+        {
+          "canonical": "光电子最大初动能",
+          "members": [
+            "光电子的最大初动能"
+          ],
+          "max_similarity": 0.9855,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "电流定义式",
+          "members": [
+            "电流的定义式"
+          ],
+          "max_similarity": 0.9844,
+          "subject": "physics",
+          "mention_count": 3
+        },
+        {
+          "canonical": "函数单调性",
+          "members": [
+            "函数的单调性",
+            "幂函数单调性"
+          ],
+          "max_similarity": 0.9709,
+          "subject": "math",
+          "mention_count": 8
+        },
+        {
+          "canonical": "基因的选择性表达",
+          "members": [
+            "基因选择性表达"
+          ],
+          "max_similarity": 0.9685,
+          "subject": "biology",
+          "mention_count": 5
+        },
+        {
+          "canonical": "电流方向",
+          "members": [
+            "电流的方向"
+          ],
+          "max_similarity": 0.9671,
+          "subject": "physics",
+          "mention_count": 6
+        },
+        {
+          "canonical": "速度位移关系",
+          "members": [
+            "速度-位移关系"
+          ],
+          "max_similarity": 0.9607,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "两个集合的容斥公式",
+          "members": [
+            "两集合容斥公式"
+          ],
+          "max_similarity": 0.9524,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "长方体体积公式",
+          "members": [
+            "长方体的体积公式"
+          ],
+          "max_similarity": 0.951,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "整式乘法",
+          "members": [
+            "整式的乘法"
+          ],
+          "max_similarity": 0.9463,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "圆半径",
+          "members": [
+            "圆的半径"
+          ],
+          "max_similarity": 0.9304,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "声音传播",
+          "members": [
+            "声音的传播"
+          ],
+          "max_similarity": 0.9248,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "向量模",
+          "members": [
+            "向量的模"
+          ],
+          "max_similarity": 0.9169,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "特异性免疫",
+          "members": [
+            "非特异性免疫"
+          ],
+          "max_similarity": 0.9116,
+          "subject": "biology",
+          "mention_count": 8
+        },
+        {
+          "canonical": "减法数字谜",
+          "members": [
+            "加减法数字谜"
+          ],
+          "max_similarity": 0.8905,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "纯电阻电路",
+          "members": [
+            "非纯电阻电路"
+          ],
+          "max_similarity": 0.8801,
+          "subject": "physics",
+          "mention_count": 7
+        },
+        {
+          "canonical": "两性氧化物",
+          "members": [
+            "两性氢氧化物"
+          ],
+          "max_similarity": 0.8797,
+          "subject": "chemistry",
+          "mention_count": 2
+        },
+        {
+          "canonical": "比例的基本性质",
+          "members": [
+            "比的基本性质"
+          ],
+          "max_similarity": 0.8789,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "碳完全燃烧",
+          "members": [
+            "碳不完全燃烧"
+          ],
+          "max_similarity": 0.876,
+          "subject": "chemistry",
+          "mention_count": 2
+        },
+        {
+          "canonical": "光合作用",
+          "members": [
+            "光合作用"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 17
+        },
+        {
+          "canonical": "呼吸作用",
+          "members": [
+            "呼吸作用"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 11
+        }
+      ],
+      "output_path": "data/kg_pilot_4subj_merged_085.json"
+    },
+    "0.88": {
+      "stats": {
+        "entities": 4999,
+        "relations": 4947,
+        "components": 699,
+        "largest_component": 2374,
+        "isolated_nodes": 6,
+        "avg_degree": 1.878
+      },
+      "clusters_merged": 74,
+      "entities_collapsed": 83,
+      "cluster_size_histogram": {
+        "2": 68,
+        "3": 3,
+        "4": 3
+      },
+      "edge_stats": {
+        "dropped_self_loops": 9,
+        "dropped_duplicate_edges": 16
+      },
+      "guard_blocked_pairs": 441,
+      "sampled_merges": [
+        {
+          "canonical": "椭圆标准方程",
+          "members": [
+            "椭圆的标准方程"
+          ],
+          "max_similarity": 0.9845,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "电流定义式",
+          "members": [
+            "电流的定义式"
+          ],
+          "max_similarity": 0.9844,
+          "subject": "physics",
+          "mention_count": 3
+        },
+        {
+          "canonical": "基因自由组合定律",
+          "members": [
+            "基因的自由组合定律"
+          ],
+          "max_similarity": 0.9839,
+          "subject": "biology",
+          "mention_count": 2
+        },
+        {
+          "canonical": "基因分离定律",
+          "members": [
+            "基因的分离定律"
+          ],
+          "max_similarity": 0.9831,
+          "subject": "biology",
+          "mention_count": 3
+        },
+        {
+          "canonical": "密码子简并性",
+          "members": [
+            "密码子的简并性"
+          ],
+          "max_similarity": 0.9802,
+          "subject": "biology",
+          "mention_count": 2
+        },
+        {
+          "canonical": "求周长时误用面积公式",
+          "members": [
+            "求周长时错用面积公式"
+          ],
+          "max_similarity": 0.9762,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "二次根式化简",
+          "members": [
+            "二次根式的化简"
+          ],
+          "max_similarity": 0.9711,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "乘除负数时忘记改变不等号方向",
+          "members": [
+            "除以负数时忘记改变不等号方向"
+          ],
+          "max_similarity": 0.9676,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "速度位移关系",
+          "members": [
+            "速度-位移关系"
+          ],
+          "max_similarity": 0.9607,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "溶液酸碱性",
+          "members": [
+            "水溶液酸碱性"
+          ],
+          "max_similarity": 0.9448,
+          "subject": "chemistry",
+          "mention_count": 2
+        },
+        {
+          "canonical": "铁与稀酸反应",
+          "members": [
+            "铁与酸反应",
+            "铁与稀盐酸反应",
+            "铁与稀硫酸反应"
+          ],
+          "max_similarity": 0.9439,
+          "subject": "chemistry",
+          "mention_count": 6
+        },
+        {
+          "canonical": "磁通量变化",
+          "members": [
+            "磁通量的变化率",
+            "磁通量变化率"
+          ],
+          "max_similarity": 0.9391,
+          "subject": "physics",
+          "mention_count": 5
+        },
+        {
+          "canonical": "与面积单位混淆",
+          "members": [
+            "与表面积单位混淆"
+          ],
+          "max_similarity": 0.9313,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "圆半径",
+          "members": [
+            "圆的半径"
+          ],
+          "max_similarity": 0.9304,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "parent",
+          "members": [
+            "parents"
+          ],
+          "max_similarity": 0.9167,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "光沿直线传播",
+          "members": [
+            "光的直线传播"
+          ],
+          "max_similarity": 0.9145,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "纯电阻电路",
+          "members": [
+            "非纯电阻电路"
+          ],
+          "max_similarity": 0.8801,
+          "subject": "physics",
+          "mention_count": 7
+        },
+        {
+          "canonical": "二次函数",
+          "members": [
+            "二次函数"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 4
+        },
+        {
+          "canonical": "阅读",
+          "members": [
+            "阅读"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 0
+        },
+        {
+          "canonical": "拼音",
+          "members": [
+            "拼音"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 0
+        }
+      ],
+      "output_path": "data/kg_pilot_4subj_merged_088.json"
+    },
+    "0.9": {
+      "stats": {
+        "entities": 5008,
+        "relations": 4949,
+        "components": 704,
+        "largest_component": 2345,
+        "isolated_nodes": 6,
+        "avg_degree": 1.875
+      },
+      "clusters_merged": 66,
+      "entities_collapsed": 74,
+      "cluster_size_histogram": {
+        "2": 60,
+        "3": 4,
+        "4": 2
+      },
+      "edge_stats": {
+        "dropped_self_loops": 8,
+        "dropped_duplicate_edges": 15
+      },
+      "guard_blocked_pairs": 247,
+      "sampled_merges": [
+        {
+          "canonical": "基因自由组合定律",
+          "members": [
+            "基因的自由组合定律"
+          ],
+          "max_similarity": 0.9839,
+          "subject": "biology",
+          "mention_count": 2
+        },
+        {
+          "canonical": "基因分离定律",
+          "members": [
+            "基因的分离定律"
+          ],
+          "max_similarity": 0.9831,
+          "subject": "biology",
+          "mention_count": 3
+        },
+        {
+          "canonical": "一次函数图像",
+          "members": [
+            "一次函数的图像",
+            "一次函数图象"
+          ],
+          "max_similarity": 0.9821,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "二次根式化简",
+          "members": [
+            "二次根式的化简"
+          ],
+          "max_similarity": 0.9711,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "电流方向",
+          "members": [
+            "电流的方向"
+          ],
+          "max_similarity": 0.9671,
+          "subject": "physics",
+          "mention_count": 6
+        },
+        {
+          "canonical": "溶质质量计算",
+          "members": [
+            "溶质质量计算式"
+          ],
+          "max_similarity": 0.9667,
+          "subject": "chemistry",
+          "mention_count": 2
+        },
+        {
+          "canonical": "两点间距离公式",
+          "members": [
+            "两点间的距离公式"
+          ],
+          "max_similarity": 0.9653,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "星期几推算",
+          "members": [
+            "星期几的推算"
+          ],
+          "max_similarity": 0.9637,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "匀速直线运动",
+          "members": [
+            "匀变速直线运动",
+            "匀加速直线运动",
+            "匀减速直线运动"
+          ],
+          "max_similarity": 0.9511,
+          "subject": "physics",
+          "mention_count": 12
+        },
+        {
+          "canonical": "用并集符号连接多个区间",
+          "members": [
+            "用并集符号连接多个单调区间"
+          ],
+          "max_similarity": 0.9496,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "整式乘法",
+          "members": [
+            "整式的乘法"
+          ],
+          "max_similarity": 0.9463,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "两端都栽的植树问题",
+          "members": [
+            "两端都不栽的植树问题"
+          ],
+          "max_similarity": 0.9341,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "声音传播",
+          "members": [
+            "声音的传播"
+          ],
+          "max_similarity": 0.9248,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "把光线与镜面的夹角当作入射角",
+          "members": [
+            "把光线与镜面的夹角当作反射角"
+          ],
+          "max_similarity": 0.9155,
+          "subject": "physics",
+          "mention_count": 2
+        },
+        {
+          "canonical": "最外层总数",
+          "members": [
+            "最外层总人数"
+          ],
+          "max_similarity": 0.915,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "整倍数和倍问题",
+          "members": [
+            "非整倍数和倍问题"
+          ],
+          "max_similarity": 0.9117,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "氯气与金属反应",
+          "members": [
+            "氯气与非金属反应"
+          ],
+          "max_similarity": 0.9093,
+          "subject": "chemistry",
+          "mention_count": 2
+        },
+        {
+          "canonical": "拼音",
+          "members": [
+            "拼音"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 0
+        },
+        {
+          "canonical": "呼吸作用",
+          "members": [
+            "呼吸作用"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 11
+        },
+        {
+          "canonical": "电功率",
+          "members": [
+            "电功率"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 2
+        }
+      ],
+      "output_path": "data/kg_pilot_4subj_merged_09.json"
+    },
+    "0.92": {
+      "stats": {
+        "entities": 5019,
+        "relations": 4956,
+        "components": 709,
+        "largest_component": 2347,
+        "isolated_nodes": 6,
+        "avg_degree": 1.874
+      },
+      "clusters_merged": 57,
+      "entities_collapsed": 63,
+      "cluster_size_histogram": {
+        "2": 52,
+        "3": 4,
+        "4": 1
+      },
+      "edge_stats": {
+        "dropped_self_loops": 3,
+        "dropped_duplicate_edges": 13
+      },
+      "guard_blocked_pairs": 122,
+      "sampled_merges": [
+        {
+          "canonical": "正弦二倍角公式",
+          "members": [
+            "正弦的二倍角公式"
+          ],
+          "max_similarity": 0.9866,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "电流定义式",
+          "members": [
+            "电流的定义式"
+          ],
+          "max_similarity": 0.9844,
+          "subject": "physics",
+          "mention_count": 3
+        },
+        {
+          "canonical": "一次函数图像",
+          "members": [
+            "一次函数的图像",
+            "一次函数图象"
+          ],
+          "max_similarity": 0.9821,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "小数大小比较",
+          "members": [
+            "数的大小比较",
+            "小数的大小比较"
+          ],
+          "max_similarity": 0.9764,
+          "subject": "math",
+          "mention_count": 4
+        },
+        {
+          "canonical": "溶质质量分数",
+          "members": [
+            "溶质的质量分数"
+          ],
+          "max_similarity": 0.9755,
+          "subject": "chemistry",
+          "mention_count": 5
+        },
+        {
+          "canonical": "电流方向",
+          "members": [
+            "电流的方向"
+          ],
+          "max_similarity": 0.9671,
+          "subject": "physics",
+          "mention_count": 6
+        },
+        {
+          "canonical": "两点间距离公式",
+          "members": [
+            "两点间的距离公式"
+          ],
+          "max_similarity": 0.9653,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "细胞全能性",
+          "members": [
+            "细胞的全能性"
+          ],
+          "max_similarity": 0.9649,
+          "subject": "biology",
+          "mention_count": 3
+        },
+        {
+          "canonical": "匀速直线运动",
+          "members": [
+            "匀变速直线运动",
+            "匀加速直线运动",
+            "匀减速直线运动"
+          ],
+          "max_similarity": 0.9511,
+          "subject": "physics",
+          "mention_count": 12
+        },
+        {
+          "canonical": "长方体体积公式",
+          "members": [
+            "长方体的体积公式"
+          ],
+          "max_similarity": 0.951,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "整式乘法",
+          "members": [
+            "整式的乘法"
+          ],
+          "max_similarity": 0.9463,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "圆的面积公式",
+          "members": [
+            "圆面积公式"
+          ],
+          "max_similarity": 0.9449,
+          "subject": "math",
+          "mention_count": 3
+        },
+        {
+          "canonical": "溶液酸碱性",
+          "members": [
+            "水溶液酸碱性"
+          ],
+          "max_similarity": 0.9448,
+          "subject": "chemistry",
+          "mention_count": 2
+        },
+        {
+          "canonical": "铁与稀酸反应",
+          "members": [
+            "铁与稀盐酸反应",
+            "铁与稀硫酸反应"
+          ],
+          "max_similarity": 0.9439,
+          "subject": "chemistry",
+          "mention_count": 5
+        },
+        {
+          "canonical": "log_aMN=log_aM·log_aN",
+          "members": [
+            "log_aM+N=log_aM+log_aN"
+          ],
+          "max_similarity": 0.9415,
+          "subject": "math",
+          "mention_count": 2
+        },
+        {
+          "canonical": "磁通量变化",
+          "members": [
+            "磁通量的变化率",
+            "磁通量变化率"
+          ],
+          "max_similarity": 0.9391,
+          "subject": "physics",
+          "mention_count": 5
+        },
+        {
+          "canonical": "同分母分数加减法",
+          "members": [
+            "同分母分数减法"
+          ],
+          "max_similarity": 0.938,
+          "subject": "math",
+          "mention_count": 5
+        },
+        {
+          "canonical": "拼音",
+          "members": [
+            "拼音"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 0
+        },
+        {
+          "canonical": "阅读",
+          "members": [
+            "阅读"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 0
+        },
+        {
+          "canonical": "呼吸作用",
+          "members": [
+            "呼吸作用"
+          ],
+          "max_similarity": 0.0,
+          "subject": null,
+          "mention_count": 11
+        }
+      ],
+      "output_path": "data/kg_pilot_4subj_merged_092.json"
+    }
+  }
+}

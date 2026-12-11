@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-11T08:27:06.812034",
+  "dataset": "data/kt/as_32m.csv",
+  "dataset_note": "ASSISTments 2009 Skill Builder subset streamed from pyBKT mirror (as.csv); first attempts only",
+  "students": 2779,
+  "interactions": 194360,
+  "skills": 45,
+  "eval_protocol": "next-interaction prediction, t>=1 only (DKT has no t=0 output); all three models scored on the exact same interactions",
+  "split": {
+    "train_students": 2223,
+    "test_students": 556,
+    "overlap": 0
+  },
+  "models": {
+    "bkt_default": {
+      "n": 40813,
+      "auc": 0.7391,
+      "acc": 0.7269,
+      "brier": 0.1876
+    },
+    "bkt_em": {
+      "n": 40813,
+      "auc": 0.7393,
+      "acc": 0.7454,
+      "brier": 0.1816,
+      "p_init": 0.6093594290461055,
+      "p_learn": 0.045884656956340086,
+      "p_guess": 0.3909785894126127,
+      "p_slip": 0.1467405363998731,
+      "fit_seconds": 3.52
+    },
+    "dkt": {
+      "n": 40813,
+      "auc": 0.7715,
+      "acc": 0.6795,
+      "brier": 0.2373,
+      "train_seconds": 148.9,
+      "infer_seconds": 0.45,
+      "train_students": 2223,
+      "epochs": 20,
+      "hidden": 32
+    }
+  },
+  "total_seconds": 153.64
+}
