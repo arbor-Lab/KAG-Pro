@@ -127,15 +127,24 @@ class DeepKnowledgeTracer:
     """Deep Knowledge Tracing (DKT) — LSTM-based neural model.
 
     Based on: Piech et al., "Deep Knowledge Tracing", NIPS 2015.
+    Uses masked ``BCEWithLogitsLoss`` (supervising strictly on the observed next skill)
+    and optional post-hoc Temperature Scaling fitted on a held-out validation split.
     """
 
-    def __init__(self, hidden_size: int = 32, learning_rate: float = 0.01):
+    def __init__(
+        self,
+        hidden_size: int = 32,
+        learning_rate: float = 0.01,
+        temperature: float = 1.0,
+    ):
         self.hidden_size = hidden_size
         self.lr = learning_rate
+        self.temperature: float = float(temperature)
         self._model = None
-        self._skill_map: dict = {}
+        self._skill_map: dict[str, int] = {}
         self._next_id = 0
         self._trained = False
+        self.train_history: list[dict] = []
 
     def _skill_id(self, name: str) -> int:
         if name not in self._skill_map:
@@ -147,12 +156,163 @@ class DeepKnowledgeTracer:
     def num_skills(self) -> int:
         return max(1, self._next_id)
 
-    def fit(self, sequences: list, epochs: int = 20):
-        """Train on student interaction sequences."""
+    @staticmethod
+    def _build_dkt_model(input_size: int, hidden_size: int, n_skills: int):
+        import torch.nn as nn
+        from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
+
+        class DKTModel(nn.Module):
+            def __init__(self, input_sz: int, hidden_sz: int, n_sk: int):
+                super().__init__()
+                self.lstm = nn.LSTM(input_sz, hidden_sz, batch_first=True)
+                self.fc = nn.Linear(hidden_sz, n_sk)
+
+            def forward(self, x):
+                out, _ = self.lstm(x)  # (B, T, H)
+                return self.fc(out)    # (B, T, n_skills) raw logits
+
+            def forward_logits(self, x):
+                return self.forward(x)
+
+            def forward_packed(self, x_padded, lengths):
+                packed = pack_padded_sequence(
+                    x_padded, lengths.cpu(), batch_first=True, enforce_sorted=False
+                )
+                packed_out, _ = self.lstm(packed)
+                out, _ = pad_packed_sequence(
+                    packed_out, batch_first=True, total_length=x_padded.size(1)
+                )
+                return self.fc(out)
+
+        return DKTModel(input_size, hidden_size, n_skills)
+
+    def _encode_steps(self, steps: list[tuple[str, bool | int]]):
+        """Encode ``[(skill, correct), ...]`` into a ``(T, 2 * n_skills)`` float32 tensor."""
+        import torch
+
+        n_skills = self.num_skills
+        input_size = n_skills * 2
+        t_len = len(steps)
+        x_seq = torch.zeros((t_len, input_size), dtype=torch.float32)
+        if t_len == 0:
+            return x_seq
+        sids = torch.tensor(
+            [self._skill_map.get(skill, 0) for skill, _ in steps], dtype=torch.long
+        )
+        corrs = torch.tensor(
+            [float(bool(corr)) for _, corr in steps], dtype=torch.float32
+        )
+        idx = torch.arange(t_len, dtype=torch.long)
+        x_seq[idx, sids] = 1.0
+        x_seq[idx, n_skills + sids] = corrs
+        return x_seq
+
+    def _prepare_masked_examples(self, sequences: list, *, allow_new_skills: bool) -> list[tuple]:
+        """Build ``(x_seq, target_sids, target_y, valid_mask)`` tensors for masked supervision."""
+        import torch
+
+        prepared = []
+        for seq in sequences:
+            if len(seq) < 2:
+                continue
+            if allow_new_skills:
+                for skill, _ in seq:
+                    self._skill_id(skill)
+            x_seq = self._encode_steps(seq[:-1])
+            target_sids = []
+            target_y = []
+            valid_mask = []
+            for next_skill, next_correct in seq[1:]:
+                sid = self._skill_map.get(next_skill)
+                if sid is None:
+                    target_sids.append(0)
+                    target_y.append(0.0)
+                    valid_mask.append(False)
+                else:
+                    target_sids.append(sid)
+                    target_y.append(float(bool(next_correct)))
+                    valid_mask.append(True)
+            if any(valid_mask):
+                prepared.append(
+                    (
+                        x_seq,
+                        torch.tensor(target_sids, dtype=torch.long),
+                        torch.tensor(target_y, dtype=torch.float32),
+                        torch.tensor(valid_mask, dtype=torch.bool),
+                    )
+                )
+        return prepared
+
+    def _masked_batch_loss(self, batch: list[tuple], loss_fn):
+        import torch
+        from torch.nn.utils.rnn import pad_sequence
+
+        xs, sids_list, ys_list, masks_list = zip(*batch)
+        lengths = torch.tensor([x.size(0) for x in xs], dtype=torch.long)
+        if len(batch) == 1:
+            logits = self._model.forward_logits(xs[0].unsqueeze(0)).squeeze(0)
+            selected = logits[torch.arange(sids_list[0].size(0)), sids_list[0]]
+            valid = masks_list[0]
+            return loss_fn(selected[valid], ys_list[0][valid])
+
+        x_pad = pad_sequence(xs, batch_first=True, padding_value=0.0)
+        sids_pad = pad_sequence(sids_list, batch_first=True, padding_value=0)
+        ys_pad = pad_sequence(ys_list, batch_first=True, padding_value=0.0)
+        masks_pad = pad_sequence(masks_list, batch_first=True, padding_value=False)
+
+        logits = self._model.forward_packed(x_pad, lengths)
+        selected = logits.gather(dim=2, index=sids_pad.unsqueeze(-1)).squeeze(-1)
+        return loss_fn(selected[masks_pad], ys_pad[masks_pad])
+
+    def _eval_masked_nll(self, examples: list[tuple]) -> float:
         import torch
         import torch.nn as nn
 
-        # Build all skill IDs
+        if not examples or self._model is None:
+            return 0.0
+        self._model.eval()
+        loss_fn = nn.BCEWithLogitsLoss(reduction="sum")
+        total_loss = 0.0
+        total_n = 0
+        with torch.no_grad():
+            for start in range(0, len(examples), 64):
+                batch = examples[start : start + 64]
+                xs, sids_list, ys_list, masks_list = zip(*batch)
+                lengths = torch.tensor([x.size(0) for x in xs], dtype=torch.long)
+                from torch.nn.utils.rnn import pad_sequence
+
+                x_pad = pad_sequence(xs, batch_first=True, padding_value=0.0)
+                sids_pad = pad_sequence(sids_list, batch_first=True, padding_value=0)
+                ys_pad = pad_sequence(ys_list, batch_first=True, padding_value=0.0)
+                masks_pad = pad_sequence(masks_list, batch_first=True, padding_value=False)
+                logits = self._model.forward_packed(x_pad, lengths)
+                selected = logits.gather(dim=2, index=sids_pad.unsqueeze(-1)).squeeze(-1)
+                total_loss += float(loss_fn(selected[masks_pad], ys_pad[masks_pad]).item())
+                total_n += int(masks_pad.sum().item())
+        return total_loss / max(total_n, 1)
+
+    def fit(
+        self,
+        sequences: list,
+        epochs: int = 20,
+        *,
+        batch_size: int = 32,
+        seed: int = 42,
+        val_sequences: list | None = None,
+        patience: int | None = None,
+        grad_clip: float = 5.0,
+    ) -> dict:
+        """Train on student interaction sequences using masked BCEWithLogitsLoss."""
+        import copy
+        import random
+
+        import torch
+        import torch.nn as nn
+
+        torch.manual_seed(seed)
+        rng = random.Random(seed)
+
+        # Build complete skill vocabulary first so input_size is fixed before tensor encoding
         for seq in sequences:
             for skill, _ in seq:
                 self._skill_id(skill)
@@ -160,82 +320,181 @@ class DeepKnowledgeTracer:
         n_skills = self.num_skills
         input_size = n_skills * 2
 
-        class DKTModel(nn.Module):
-            def __init__(self, input_sz, hidden_sz, n_sk):
-                super().__init__()
-                self.lstm = nn.LSTM(input_sz, hidden_sz, batch_first=True)
-                self.fc = nn.Linear(hidden_sz, n_sk)
+        examples = self._prepare_masked_examples(sequences, allow_new_skills=False)
+        if not examples:
+            return {"epochs_run": 0, "best_val_loss": None}
 
-            def forward(self, x):
-                out, _ = self.lstm(x)     # (B, T, H)
-                return torch.sigmoid(self.fc(out))  # (B, T, n_skills)
+        val_examples = (
+            self._prepare_masked_examples(val_sequences, allow_new_skills=False)
+            if val_sequences
+            else []
+        )
 
-        self._model = DKTModel(input_size, self.hidden_size, n_skills)
+        self._model = self._build_dkt_model(input_size, self.hidden_size, n_skills)
+        self.temperature = 1.0
+        self.train_history = []
         opt = torch.optim.Adam(self._model.parameters(), lr=self.lr)
-        loss_fn = nn.BCELoss()
+        loss_fn = nn.BCEWithLogitsLoss()
 
-        # Prepare training data
-        X_batches, y_batches = [], []
-        for seq in sequences:
-            if len(seq) < 2:
-                continue
-            x_seq, y_seq = [], []
-            for i in range(len(seq) - 1):
-                skill, correct = seq[i]
-                sid = self._skill_id(skill)
-                in_vec = [0.0] * input_size
-                in_vec[sid] = 1.0
-                in_vec[n_skills + sid] = float(correct)
-                x_seq.append(in_vec)
-                # Target: next skill's correctness
-                next_skill, next_correct = seq[i + 1]
-                next_sid = self._skill_id(next_skill)
-                tgt = [0.0] * n_skills
-                tgt[next_sid] = float(next_correct)
-                y_seq.append(tgt)
-            if x_seq:
-                X_batches.append(torch.tensor(x_seq, dtype=torch.float32))
-                y_batches.append(torch.tensor(y_seq, dtype=torch.float32))
+        eff_batch_size = max(1, batch_size)
+        best_val_loss: float | None = None
+        best_state = None
+        stale_epochs = 0
+        epochs_run = 0
 
-        if not X_batches:
-            return
+        for epoch in range(epochs):
+            self._model.train()
+            order = list(range(len(examples)))
+            rng.shuffle(order)
 
-        self._model.train()
-        for _epoch in range(epochs):
-            total_loss = 0.0
-            for X, y in zip(X_batches, y_batches):
-                Xb = X.unsqueeze(0)
-                yb = y.unsqueeze(0)
+            epoch_loss = 0.0
+            n_batches = 0
+            for start in range(0, len(order), eff_batch_size):
+                batch = [examples[i] for i in order[start : start + eff_batch_size]]
                 opt.zero_grad()
-                preds = self._model(Xb)
-                loss = loss_fn(preds.squeeze(0), yb.squeeze(0))
+                loss = self._masked_batch_loss(batch, loss_fn)
                 loss.backward()
+                if grad_clip and grad_clip > 0:
+                    torch.nn.utils.clip_grad_norm_(self._model.parameters(), grad_clip)
                 opt.step()
-                total_loss += loss.item()
+                epoch_loss += float(loss.item())
+                n_batches += 1
 
+            epochs_run = epoch + 1
+            mean_train_loss = epoch_loss / max(n_batches, 1)
+            entry: dict[str, float | int] = {
+                "epoch": epochs_run,
+                "train_loss": round(mean_train_loss, 5),
+            }
+
+            if val_examples:
+                val_loss = self._eval_masked_nll(val_examples)
+                entry["val_loss"] = round(val_loss, 5)
+                if best_val_loss is None or val_loss < best_val_loss - 1e-5:
+                    best_val_loss = val_loss
+                    best_state = copy.deepcopy(self._model.state_dict())
+                    stale_epochs = 0
+                else:
+                    stale_epochs += 1
+                    if patience is not None and stale_epochs >= patience:
+                        self.train_history.append(entry)
+                        break
+
+            self.train_history.append(entry)
+
+        if best_state is not None:
+            self._model.load_state_dict(best_state)
+
+        self._model.eval()
         self._trained = True
+        return {
+            "epochs_run": epochs_run,
+            "best_val_loss": round(best_val_loss, 5) if best_val_loss is not None else None,
+        }
+
+    def predict_logits_sequence(self, sequence: list[tuple[str, bool]]) -> list[tuple[str, float]]:
+        """Teacher-forced raw logits: for each step t >= 1, raw logit for ``sequence[t]``."""
+        if not self.is_trained or len(sequence) < 2:
+            return []
+        import torch
+
+        self._model.eval()
+        x_tensor = self._encode_steps(sequence[:-1]).unsqueeze(0)
+        with torch.no_grad():
+            logits = self._model.forward_logits(x_tensor)[0]
+        out: list[tuple[str, float]] = []
+        for t in range(1, len(sequence)):
+            next_skill = sequence[t][0]
+            target_sid = self._skill_map.get(next_skill)
+            if target_sid is None:
+                continue
+            out.append((next_skill, float(logits[t - 1, target_sid].item())))
+        return out
+
+    def fit_temperature(self, val_sequences: list) -> dict:
+        """Fit scalar Temperature Scaling ``T in [0.1, 10.0]`` minimizing NLL on validation sequences."""
+        import math
+
+        import torch
+        import torch.nn as nn
+
+        if not self.is_trained:
+            raise RuntimeError("DeepKnowledgeTracer must be trained before fitting temperature.")
+
+        self._model.eval()
+        val_logits: list[float] = []
+        val_labels: list[float] = []
+        with torch.no_grad():
+            for seq in val_sequences:
+                if len(seq) < 2:
+                    continue
+                x_tensor = self._encode_steps(seq[:-1]).unsqueeze(0)
+                logits = self._model.forward_logits(x_tensor)[0]
+                for t in range(1, len(seq)):
+                    next_skill, next_correct = seq[t]
+                    target_sid = self._skill_map.get(next_skill)
+                    if target_sid is None:
+                        continue
+                    val_logits.append(float(logits[t - 1, target_sid].item()))
+                    val_labels.append(float(bool(next_correct)))
+
+        if not val_logits:
+            self.temperature = 1.0
+            return {"temperature": 1.0, "val_n": 0, "nll_before": None, "nll_after": None}
+
+        logits_t = torch.tensor(val_logits, dtype=torch.float32)
+        labels_t = torch.tensor(val_labels, dtype=torch.float32)
+        loss_fn = nn.BCEWithLogitsLoss()
+
+        nll_before = float(loss_fn(logits_t, labels_t).item())
+        min_log_t = math.log(0.1)
+        max_log_t = math.log(10.0)
+        log_temp = torch.zeros(1, dtype=torch.float32, requires_grad=True)
+
+        optimizer = torch.optim.LBFGS(
+            [log_temp], lr=0.1, max_iter=50, line_search_fn="strong_wolfe"
+        )
+
+        def closure():
+            optimizer.zero_grad()
+            clamped_log_t = log_temp.clamp(min=min_log_t, max=max_log_t)
+            loss = loss_fn(logits_t / torch.exp(clamped_log_t), labels_t)
+            loss.backward()
+            return loss
+
+        optimizer.step(closure)
+
+        with torch.no_grad():
+            candidate_t = float(torch.exp(log_temp.clamp(min=min_log_t, max=max_log_t)).item())
+            if not math.isfinite(candidate_t):
+                candidate_t = 1.0
+            nll_after = float(loss_fn(logits_t / candidate_t, labels_t).item())
+            if not math.isfinite(nll_after) or nll_after > nll_before:
+                candidate_t = 1.0
+                nll_after = nll_before
+
+        self.temperature = candidate_t
+        return {
+            "temperature": round(self.temperature, 6),
+            "val_n": len(val_labels),
+            "nll_before": round(nll_before, 6),
+            "nll_after": round(nll_after, 6),
+        }
 
     def predict(self, skill_name: str, history: list) -> float:
-        """Predict P(correct) for skill given interaction history."""
+        """Predict calibrated P(correct) for skill given interaction history."""
         if not self._trained or not history:
             return 0.5
         import torch
+
         self._model.eval()
-        n_skills = self.num_skills
-        x_seq = []
-        for sk, corr in history:
-            sid = self._skill_map.get(sk, 0)
-            vec = [0.0] * (n_skills * 2)
-            vec[sid] = 1.0
-            vec[n_skills + sid] = float(corr)
-            x_seq.append(vec)
-        if not x_seq:
-            return 0.5
-        X = torch.tensor(x_seq, dtype=torch.float32).unsqueeze(0)
+        x_tensor = self._encode_steps(history).unsqueeze(0)
         with torch.no_grad():
-            preds = self._model(X)
+            logits = self._model.forward_logits(x_tensor)
             target_sid = self._skill_map.get(skill_name, 0)
-            return float(preds[0, -1, target_sid].item())
+            logit = logits[0, -1, target_sid]
+            temp = max(float(self.temperature), 1e-6)
+            return float(torch.sigmoid(logit / temp).item())
 
     def get_all_predictions(self, skill_names: list, history: list) -> dict:
         return {sk: self.predict(sk, history) for sk in skill_names}
@@ -250,38 +509,26 @@ class DeepKnowledgeTracer:
         return self._skill_map
 
     def predict_sequence(self, sequence: list[tuple[str, bool]]) -> list[tuple[str, float]]:
-        """Teacher-forced predictions: for each step t, P(correct at t+1) for the next skill.
+        """Teacher-forced calibrated predictions: for each step t, P(correct at t+1) for the next skill.
 
         Returns `(next_skill, prob)` for every t in [0, len-2]. One forward pass per sequence —
         used by the offline benchmark and cheap enough for serving.
         """
-        if not self.is_trained or len(sequence) < 2:
-            return []
-        import torch
+        import math
 
-        self._model.eval()
-        n_skills = self.num_skills
-        x_seq = []
-        for skill, correct in sequence[:-1]:
-            sid = self._skill_map.get(skill, 0)
-            vec = [0.0] * (n_skills * 2)
-            vec[sid] = 1.0
-            vec[n_skills + sid] = float(correct)
-            x_seq.append(vec)
-        X = torch.tensor(x_seq, dtype=torch.float32).unsqueeze(0)
-        with torch.no_grad():
-            preds = self._model(X)[0]
-        out = []
-        for t in range(1, len(sequence)):
-            next_skill = sequence[t][0]
-            target_sid = self._skill_map.get(next_skill)
-            if target_sid is None:
-                continue
-            out.append((next_skill, float(preds[t - 1, target_sid].item())))
+        raw_pairs = self.predict_logits_sequence(sequence)
+        if not raw_pairs:
+            return []
+        temp = max(float(self.temperature), 1e-6)
+        out: list[tuple[str, float]] = []
+        for next_skill, logit in raw_pairs:
+            scaled = max(min(logit / temp, 60.0), -60.0)
+            prob = 1.0 / (1.0 + math.exp(-scaled))
+            out.append((next_skill, float(prob)))
         return out
 
     def save(self, model_path: str, map_path: str) -> None:
-        """Persist LSTM weights plus the skill-id map (JSON)."""
+        """Persist LSTM weights, temperature scaling scalar, and skill-id map (JSON)."""
         import json
         from pathlib import Path
 
@@ -293,6 +540,7 @@ class DeepKnowledgeTracer:
                 "state_dict": self._model.state_dict() if self._model is not None else None,
                 "hidden_size": self.hidden_size,
                 "skill_map": self._skill_map,
+                "temperature": float(self.temperature),
             },
             model_path,
         )
@@ -300,26 +548,16 @@ class DeepKnowledgeTracer:
 
     def load(self, model_path: str) -> "DeepKnowledgeTracer":
         import torch
-        import torch.nn as nn
 
         payload = torch.load(model_path, map_location="cpu", weights_only=False)
         self.hidden_size = payload["hidden_size"]
         self._skill_map = payload["skill_map"]
+        self.temperature = float(payload.get("temperature", 1.0))
         self._next_id = max(self._skill_map.values()) + 1 if self._skill_map else 0
         n_skills = self.num_skills
         input_size = n_skills * 2
 
-        class DKTModel(nn.Module):
-            def __init__(self, input_sz, hidden_sz, n_sk):
-                super().__init__()
-                self.lstm = nn.LSTM(input_sz, hidden_sz, batch_first=True)
-                self.fc = nn.Linear(hidden_sz, n_sk)
-
-            def forward(self, x):
-                out, _ = self.lstm(x)
-                return torch.sigmoid(self.fc(out))
-
-        model = DKTModel(input_size, self.hidden_size, n_skills)
+        model = self._build_dkt_model(input_size, self.hidden_size, n_skills)
         model.load_state_dict(payload["state_dict"])
         model.eval()
         self._model = model
