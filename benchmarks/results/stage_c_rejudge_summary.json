@@ -1,0 +1,297 @@
+{
+  "n_records": 480,
+  "n_cross_judged": 0,
+  "cross_judge_models": [],
+  "bootstrap_config": {
+    "n_bootstrap": 10000,
+    "seed": 42
+  },
+  "variants": {
+    "pure_llm": {
+      "n_total": 120,
+      "n_answerable": 100,
+      "n_unanswerable": 20,
+      "mean_pred_len": 204.71,
+      "median_pred_len": 179.0,
+      "mean_length_ratio": 61.1977,
+      "verbosity": {
+        "answerable": {
+          "mean_pred_len": 204.71,
+          "median_pred_len": 179.0,
+          "mean_length_ratio": 61.1977
+        },
+        "unanswerable": {
+          "mean_pred_len": 697.6,
+          "median_pred_len": 622.5,
+          "mean_length_ratio": 139.52
+        },
+        "all": {
+          "mean_pred_len": 286.86,
+          "median_pred_len": 209.0,
+          "mean_length_ratio": 74.2514
+        }
+      },
+      "deepseek_judge": {
+        "n_answerable": 100,
+        "n_unanswerable": 20,
+        "mean_score": 0.995,
+        "strict_pass_rate": 0.99,
+        "refusal_rate": 0.6,
+        "judge_only_refusal_rate": 0.6,
+        "answerable_label_counts": {
+          "正确": 99,
+          "部分正确": 1,
+          "错误": 0,
+          "拒答": 0
+        },
+        "unanswerable_label_counts": {
+          "正确": 5,
+          "部分正确": 0,
+          "错误": 3,
+          "拒答": 12
+        }
+      },
+      "cross_judge": null
+    },
+    "naive_rag": {
+      "n_total": 120,
+      "n_answerable": 100,
+      "n_unanswerable": 20,
+      "mean_pred_len": 372.86,
+      "median_pred_len": 374.5,
+      "mean_length_ratio": 116.0698,
+      "verbosity": {
+        "answerable": {
+          "mean_pred_len": 372.86,
+          "median_pred_len": 374.5,
+          "mean_length_ratio": 116.0698
+        },
+        "unanswerable": {
+          "mean_pred_len": 437.25,
+          "median_pred_len": 409.0,
+          "mean_length_ratio": 87.45
+        },
+        "all": {
+          "mean_pred_len": 383.59,
+          "median_pred_len": 379.0,
+          "mean_length_ratio": 111.2998
+        }
+      },
+      "deepseek_judge": {
+        "n_answerable": 100,
+        "n_unanswerable": 20,
+        "mean_score": 0.97,
+        "strict_pass_rate": 0.96,
+        "refusal_rate": 1.0,
+        "judge_only_refusal_rate": 1.0,
+        "answerable_label_counts": {
+          "正确": 96,
+          "部分正确": 2,
+          "错误": 0,
+          "拒答": 2
+        },
+        "unanswerable_label_counts": {
+          "正确": 0,
+          "部分正确": 0,
+          "错误": 0,
+          "拒答": 20
+        }
+      },
+      "cross_judge": null
+    },
+    "rag_kg_ppr": {
+      "n_total": 120,
+      "n_answerable": 100,
+      "n_unanswerable": 20,
+      "mean_pred_len": 370.76,
+      "median_pred_len": 378.0,
+      "mean_length_ratio": 108.5615,
+      "verbosity": {
+        "answerable": {
+          "mean_pred_len": 370.76,
+          "median_pred_len": 378.0,
+          "mean_length_ratio": 108.5615
+        },
+        "unanswerable": {
+          "mean_pred_len": 395.05,
+          "median_pred_len": 411.0,
+          "mean_length_ratio": 79.01
+        },
+        "all": {
+          "mean_pred_len": 374.81,
+          "median_pred_len": 386.5,
+          "mean_length_ratio": 103.6363
+        }
+      },
+      "deepseek_judge": {
+        "n_answerable": 100,
+        "n_unanswerable": 20,
+        "mean_score": 0.955,
+        "strict_pass_rate": 0.94,
+        "refusal_rate": 0.95,
+        "judge_only_refusal_rate": 0.95,
+        "answerable_label_counts": {
+          "正确": 94,
+          "部分正确": 3,
+          "错误": 0,
+          "拒答": 3
+        },
+        "unanswerable_label_counts": {
+          "正确": 1,
+          "部分正确": 0,
+          "错误": 0,
+          "拒答": 19
+        }
+      },
+      "cross_judge": null
+    },
+    "kag_pro_full": {
+      "n_total": 120,
+      "n_answerable": 100,
+      "n_unanswerable": 20,
+      "mean_pred_len": 371.12,
+      "median_pred_len": 353.0,
+      "mean_length_ratio": 111.1872,
+      "verbosity": {
+        "answerable": {
+          "mean_pred_len": 371.12,
+          "median_pred_len": 353.0,
+          "mean_length_ratio": 111.1872
+        },
+        "unanswerable": {
+          "mean_pred_len": 399.15,
+          "median_pred_len": 389.0,
+          "mean_length_ratio": 79.83
+        },
+        "all": {
+          "mean_pred_len": 375.79,
+          "median_pred_len": 367.0,
+          "mean_length_ratio": 105.961
+        }
+      },
+      "deepseek_judge": {
+        "n_answerable": 100,
+        "n_unanswerable": 20,
+        "mean_score": 0.97,
+        "strict_pass_rate": 0.95,
+        "refusal_rate": 1.0,
+        "judge_only_refusal_rate": 1.0,
+        "answerable_label_counts": {
+          "正确": 95,
+          "部分正确": 4,
+          "错误": 0,
+          "拒答": 1
+        },
+        "unanswerable_label_counts": {
+          "正确": 0,
+          "部分正确": 0,
+          "错误": 0,
+          "拒答": 20
+        }
+      },
+      "cross_judge": null
+    }
+  },
+  "paired_tests": {
+    "deepseek_judge": {
+      "kag_pro_full_vs_pure_llm": {
+        "variant_a": "kag_pro_full",
+        "variant_b": "pure_llm",
+        "n_pairs": 100,
+        "mean_score_a": 0.97,
+        "mean_score_b": 0.995,
+        "strict_pass_rate_a": 0.95,
+        "strict_pass_rate_b": 0.99,
+        "mcnemar": {
+          "method": "exact_binomial",
+          "a_both_pass": 95,
+          "b_a_pass_b_fail": 0,
+          "c_a_fail_b_pass": 4,
+          "d_both_fail": 1,
+          "n_discordant": 4,
+          "statistic": 0.0,
+          "p_value": 0.125
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.058781721355,
+          "n_nonzero": 4
+        },
+        "bootstrap_95ci": {
+          "mean_diff": -0.025,
+          "ci_low": -0.055,
+          "ci_high": -0.005,
+          "n_bootstrap": 10000,
+          "seed": 42
+        },
+        "cohens_d": -0.191485
+      },
+      "kag_pro_full_vs_naive_rag": {
+        "variant_a": "kag_pro_full",
+        "variant_b": "naive_rag",
+        "n_pairs": 100,
+        "mean_score_a": 0.97,
+        "mean_score_b": 0.97,
+        "strict_pass_rate_a": 0.95,
+        "strict_pass_rate_b": 0.96,
+        "mcnemar": {
+          "method": "exact_binomial",
+          "a_both_pass": 94,
+          "b_a_pass_b_fail": 1,
+          "c_a_fail_b_pass": 2,
+          "d_both_fail": 3,
+          "n_discordant": 3,
+          "statistic": 1.0,
+          "p_value": 1.0
+        },
+        "wilcoxon": {
+          "statistic": 3.0,
+          "p_value": 1.0,
+          "n_nonzero": 3
+        },
+        "bootstrap_95ci": {
+          "mean_diff": 0.0,
+          "ci_low": -0.02,
+          "ci_high": 0.025,
+          "n_bootstrap": 10000,
+          "seed": 42
+        },
+        "cohens_d": 0.0
+      },
+      "naive_rag_vs_pure_llm": {
+        "variant_a": "naive_rag",
+        "variant_b": "pure_llm",
+        "n_pairs": 100,
+        "mean_score_a": 0.97,
+        "mean_score_b": 0.995,
+        "strict_pass_rate_a": 0.96,
+        "strict_pass_rate_b": 0.99,
+        "mcnemar": {
+          "method": "exact_binomial",
+          "a_both_pass": 96,
+          "b_a_pass_b_fail": 0,
+          "c_a_fail_b_pass": 3,
+          "d_both_fail": 1,
+          "n_discordant": 3,
+          "statistic": 0.0,
+          "p_value": 0.25
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.10247043486,
+          "n_nonzero": 3
+        },
+        "bootstrap_95ci": {
+          "mean_diff": -0.025,
+          "ci_low": -0.06,
+          "ci_high": 0.0,
+          "n_bootstrap": 10000,
+          "seed": 42
+        },
+        "cohens_d": -0.168184
+      }
+    },
+    "cross_judge": null
+  },
+  "inter_judge_agreement": null
+}
