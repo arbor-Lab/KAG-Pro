@@ -49,3 +49,7 @@ data/kg_pilot_guardcheck.json
 benchmarks/results/*.jsonl
 # Knowledge-tracing dataset (31MB) and checkpoints: regenerate with scripts/train_kt_models.py
 data/kt/
+
+# Frontend build & dependencies
+frontend/web/node_modules/
+frontend/dist/

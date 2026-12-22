@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -32,9 +33,21 @@ from kag_pro.utils.config import get_config
 app = FastAPI(title="KAG-Pro Chat", version="2.0")
 
 # Static assets (KaTeX for LaTeX math rendering, etc.)
-_static_dir = Path(__file__).resolve().parent / "static"
+_frontend_dir = Path(__file__).resolve().parent
+DIST_DIR = _frontend_dir / "dist"
+UPLOADS_DIR = _frontend_dir / "uploads"
+
+_ALLOWED_IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
+_IMAGE_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+_static_dir = _frontend_dir / "static"
 if _static_dir.is_dir():
     app.mount("/static", StaticFiles(directory=str(_static_dir)), name="static")
+
+# Built React SPA assets (mounted when frontend/dist/assets exists)
+_dist_assets_dir = DIST_DIR / "assets"
+if _dist_assets_dir.is_dir():
+    app.mount("/assets", StaticFiles(directory=str(_dist_assets_dir)), name="frontend-assets")
 
 
 # === Singleton accessors ===
@@ -199,6 +212,68 @@ class VisualQueryRequest(BaseModel):
 class SimilarImageResponse(BaseModel):
     """相似图像搜索结果。"""
     images: list[dict] = []  # 包含 image_path, score, metadata
+
+
+class SearchImagesByTextRequest(BaseModel):
+    """按文本查询相似教材/上传配图的请求模型。"""
+    query: str
+    subject: str = ""
+    top_k: int = 3
+    min_score: float = 0.28
+
+
+def _find_uploaded_image(image_id: str) -> Path | None:
+    """Safely locate an uploaded image in UPLOADS_DIR by validated image_id."""
+    if not _IMAGE_ID_PATTERN.fullmatch(image_id):
+        return None
+    if not UPLOADS_DIR.is_dir():
+        return None
+    uploads_root = UPLOADS_DIR.resolve()
+    for ext in _ALLOWED_IMAGE_EXTENSIONS:
+        candidate = (UPLOADS_DIR / f"{image_id}{ext}").resolve()
+        try:
+            candidate.relative_to(uploads_root)
+        except ValueError:
+            continue
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _tokenize_search_text(text: str) -> set[str]:
+    """Extract normalized alphanumeric tokens and CJK bigrams for lightweight scoring."""
+    normalized = (text or "").lower().strip()
+    if not normalized:
+        return set()
+    tokens: set[str] = set()
+    for word in re.findall(r"[a-z0-9]+", normalized):
+        if len(word) >= 2:
+            tokens.add(word)
+    for run in re.findall(r"[\u4e00-\u9fff]+", normalized):
+        if len(run) == 1:
+            tokens.add(run)
+        else:
+            for i in range(len(run) - 1):
+                tokens.add(run[i : i + 2])
+    return tokens
+
+
+def _score_text_match(query: str, subject: str, doc_text: str, doc_subject: str = "") -> float:
+    """Compute lightweight [0, 1] keyword overlap score between query and image metadata."""
+    q_tokens = _tokenize_search_text(query)
+    d_tokens = _tokenize_search_text(doc_text)
+    if not q_tokens or not d_tokens:
+        return 0.0
+    overlap = len(q_tokens & d_tokens)
+    if overlap == 0:
+        return 0.0
+    # Coverage of query concepts, mildly tempered by doc density
+    recall = overlap / len(q_tokens)
+    precision = overlap / len(d_tokens)
+    score = 0.75 * recall + 0.25 * precision
+    if subject and doc_subject and subject.strip() in doc_subject:
+        score = min(1.0, score + 0.1)
+    return round(min(1.0, score), 4)
 
 
 class QueryResponse(BaseModel):
@@ -372,73 +447,85 @@ def _try_diagnose(
 
 @app.post("/api/upload-image")
 async def upload_image(
-    file: Annotated[UploadFile, File(description="要上传的图像文件（PNG/JPG/JPEG）")],
+    file: Annotated[UploadFile, File(description="要上传的图像文件（PNG/JPG/JPEG/WEBP）")],
     description: Annotated[str, Form(description="图像描述")] = "",
     metadata_json: Annotated[str | None, Form(description="元数据 JSON 字符串")] = None,
 ):
     """
     上传图像到知识库，支持后续的多模态检索和视觉问答。
 
-    支持的格式：PNG, JPG, JPEG
+    支持的格式：PNG, JPG, JPEG, WEBP
     最大文件大小：10MB
 
-    Returns:
-        - success: 上传是否成功
-        - image_id: 图像 ID
-        - message: 状态消息
-        - analysis: 可选的图像分析结果（如果启用了视觉模型）
+    当 CLIP 多模态管线不可用时，依然允许安全落盘并返回 image_id，
+    确保 VQA 与拍题识别在纯视觉 API 环境下正常工作。
     """
     try:
-        pipeline = get_multimodal_pipeline()
-
-        if pipeline is None:
-            raise HTTPException(
-                status_code=503,
-                detail="Multimodal support not available. Install with: pip install kag-pro[multimodal]",
-            )
-
         # 验证文件类型
-        if not file.filename or not file.filename.lower().endswith(('.png', '.jpg', '.jpeg')):
-            raise HTTPException(status_code=400, detail="Invalid file type. Only PNG/JPG/JPEG allowed")
+        if not file.filename or not file.filename.lower().endswith(_ALLOWED_IMAGE_EXTENSIONS):
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid file type. Only PNG/JPG/JPEG/WEBP allowed",
+            )
 
         # 检查文件大小（最大 10MB）——先读取内容再校验，兼容新版 Starlette
         content = await file.read()
         if len(content) > 10 * 1024 * 1024:
             raise HTTPException(status_code=400, detail="File too large. Max size: 10MB")
 
-        # 保存上传的图像（统一存至 frontend/uploads，uuid 文件名避免冲突）
-        uploads_dir = Path(__file__).resolve().parent / "uploads"
-        uploads_dir.mkdir(exist_ok=True)
+        # 保存上传的图像（统一存至 UPLOADS_DIR，uuid 文件名避免冲突）
+        UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
         suffix = Path(file.filename or "image").suffix.lower() or ".png"
         image_id = uuid.uuid4().hex
-        image_path = uploads_dir / f"{image_id}{suffix}"
+        image_path = UPLOADS_DIR / f"{image_id}{suffix}"
         with open(image_path, "wb") as f:
             f.write(content)
 
         # 解析元数据
-        metadata = {}
+        metadata: dict = {}
         if metadata_json:
             try:
-                metadata = json.loads(metadata_json)
+                parsed_meta = json.loads(metadata_json)
+                if isinstance(parsed_meta, dict):
+                    metadata = parsed_meta
             except json.JSONDecodeError:
                 pass
 
-        # 上传到多模态管线
-        image_id = pipeline.upload_image(
-            image_path=str(image_path),
-            description=description,
-            metadata=metadata,
+        # 写入轻量元数据 sidecar（供主动配图关键词检索与展示使用）
+        sidecar = {
+            "image_id": image_id,
+            "filename": Path(file.filename).name,
+            "stored_filename": image_path.name,
+            "description": description,
+            "metadata": metadata,
+            "created_at": datetime.now(UTC).isoformat(),
+        }
+        sidecar_path = UPLOADS_DIR / f"{image_id}.meta.json"
+        sidecar_path.write_text(
+            json.dumps(sidecar, ensure_ascii=False, indent=2),
+            encoding="utf-8",
         )
 
-        # 可选：自动分析图像内容
+        # 可选：若 CLIP 多模态管线可用则同步索引与分析；不可用时不阻断上传
         analysis = None
-        try:
-            analysis_result = pipeline.analyze_image(str(image_path))
-            if "error" not in analysis_result:
-                analysis = analysis_result
-        except Exception as e:
-            print(f"Image analysis skipped: {e}")
+        pipeline = get_multimodal_pipeline()
+        if pipeline is not None:
+            try:
+                pipeline.upload_image(
+                    image_path=str(image_path),
+                    description=description,
+                    metadata=metadata,
+                )
+            except Exception as e:
+                print(f"Multimodal image indexing skipped: {e}")
+
+            try:
+                analysis_result = pipeline.analyze_image(str(image_path))
+                if isinstance(analysis_result, dict) and "error" not in analysis_result:
+                    analysis = analysis_result
+            except Exception as e:
+                print(f"Image analysis skipped: {e}")
 
         return ImageUploadResponse(
             success=True,
@@ -477,12 +564,10 @@ def visual_question_answering(req: VisualQueryRequest):
                 detail="Multimodal support not available",
             )
 
-        # 查找图像路径（uuid 文件名，扩展名可能为 .png/.jpg/.jpeg）
-        uploads_dir = Path(__file__).resolve().parent / "uploads"
-        matches = list(uploads_dir.glob(f"{req.image_id}.*"))
-        if not matches:
+        # 查找图像路径（uuid 文件名，扩展名可能为 .png/.jpg/.jpeg/.webp）
+        image_path = _find_uploaded_image(req.image_id)
+        if image_path is None:
             raise HTTPException(status_code=404, detail=f"Image not found: {req.image_id}")
-        image_path = matches[0]
 
         # 拍题闭环：识别 → 教材检索 + KG → 生成 → 事实校验（→ 学生作答时再诊断）
         result = pipeline.solve_from_image(
@@ -554,12 +639,10 @@ def search_similar_images(req: VisualQueryRequest):
                 detail="Multimodal support not available",
             )
 
-        # 查找图像路径（uuid 文件名，扩展名可能为 .png/.jpg/.jpeg）
-        uploads_dir = Path(__file__).resolve().parent / "uploads"
-        matches = list(uploads_dir.glob(f"{req.image_id}.*"))
-        if not matches:
+        # 查找图像路径（uuid 文件名，扩展名可能为 .png/.jpg/.jpeg/.webp）
+        image_path = _find_uploaded_image(req.image_id)
+        if image_path is None:
             raise HTTPException(status_code=404, detail=f"Image not found: {req.image_id}")
-        image_path = matches[0]
 
         # 搜索相似图像
         similar = pipeline.search_similar_images(
@@ -579,17 +662,16 @@ def search_similar_images(req: VisualQueryRequest):
 def list_uploaded_images():
     """列出所有已上传的图像。"""
     try:
-        uploads_dir = Path(__file__).resolve().parent / "uploads"
-
-        if not uploads_dir.exists():
+        if not UPLOADS_DIR.exists():
             return {"images": []}
 
         images = []
-        for file in uploads_dir.iterdir():
-            if file.suffix.lower() in ['.png', '.jpg', '.jpeg']:
+        for file in UPLOADS_DIR.iterdir():
+            if file.suffix.lower() in _ALLOWED_IMAGE_EXTENSIONS:
                 images.append({
                     "id": file.stem,
                     "filename": file.name,
+                    "url": f"/api/images/{file.stem}/file",
                     "size": file.stat().st_size,
                     "created_at": file.stat().st_ctime,
                     "modified_at": file.stat().st_mtime,
@@ -599,6 +681,118 @@ def list_uploaded_images():
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e)) from e
+
+
+@app.get("/api/images/{image_id}/file")
+def get_uploaded_image_file(image_id: str):
+    """安全返回已上传图片文件（严格校验 image_id 与 uploads 目录边界）。"""
+    if not _IMAGE_ID_PATTERN.fullmatch(image_id):
+        raise HTTPException(status_code=400, detail="Invalid image_id")
+    image_path = _find_uploaded_image(image_id)
+    if image_path is None:
+        raise HTTPException(status_code=404, detail=f"Image not found: {image_id}")
+    return FileResponse(str(image_path))
+
+
+@app.post("/api/search-images-by-text")
+def search_images_by_text(req: SearchImagesByTextRequest):
+    """按文本查询高相关度配图（用于 AI 回答后的主动配图展示）。
+
+    无匹配、未初始化或异常时均静默返回 {"images": []}（HTTP 200），
+    绝不抛 500/503 或强行附加低相关度图片。
+    """
+    query = (req.query or "").strip()
+    if not query:
+        return {"images": []}
+
+    top_k = max(1, min(req.top_k, 10))
+    min_score = max(0.0, min(req.min_score, 1.0))
+
+    try:
+        results: list[dict] = []
+
+        # 1. 优先尝试已初始化的多模态 CLIP 向量库（不触发冷启动下载）
+        if _multimodal_pipeline is not None:
+            try:
+                vector_store = getattr(_multimodal_pipeline, "vector_store", None)
+                embedder = getattr(_multimodal_pipeline, "embedder", None)
+                if (
+                    vector_store is not None
+                    and embedder is not None
+                    and hasattr(embedder, "embed_text")
+                    and hasattr(vector_store, "search_images")
+                ):
+                    text_emb = embedder.embed_text(query)
+                    raw_hits = vector_store.search_images(text_emb, top_k=top_k) or []
+                    for hit in raw_hits:
+                        score = float(hit.get("score", 0.0) or 0.0)
+                        if score < min_score:
+                            continue
+                        meta = hit.get("metadata") or {}
+                        img_path = str(hit.get("image_path") or meta.get("image_path") or "")
+                        img_id = str(hit.get("id") or (Path(img_path).stem if img_path else ""))
+                        if not img_id or _find_uploaded_image(img_id) is None:
+                            continue
+                        results.append({
+                            "image_id": img_id,
+                            "url": f"/api/images/{img_id}/file",
+                            "caption": str(
+                                meta.get("caption")
+                                or meta.get("description")
+                                or hit.get("description")
+                                or Path(img_path).name
+                            ),
+                            "source": str(meta.get("source") or meta.get("subject") or "教材图库"),
+                            "score": round(score, 4),
+                        })
+            except Exception:
+                results = []
+
+        # 2. 回退：扫描 UPLOADS_DIR/*.meta.json 做轻量中英文关键词打分
+        if not results and UPLOADS_DIR.is_dir():
+            for meta_file in UPLOADS_DIR.glob("*.meta.json"):
+                try:
+                    raw = json.loads(meta_file.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(raw, dict):
+                    continue
+                img_id = str(raw.get("image_id") or meta_file.name.replace(".meta.json", ""))
+                if not _IMAGE_ID_PATTERN.fullmatch(img_id):
+                    continue
+                if _find_uploaded_image(img_id) is None:
+                    continue
+
+                meta = raw.get("metadata") if isinstance(raw.get("metadata"), dict) else {}
+                description = str(raw.get("description") or "")
+                filename = str(raw.get("filename") or "")
+                caption = str(meta.get("caption") or meta.get("title") or description or filename)
+                source = str(meta.get("source") or meta.get("subject") or "已上传图库")
+                keywords = meta.get("keywords") or meta.get("tags") or []
+                kw_text = " ".join(str(k) for k in keywords) if isinstance(keywords, list) else str(keywords)
+
+                doc_text = " ".join(
+                    part for part in (description, caption, source, filename, kw_text) if part
+                )
+                score = _score_text_match(
+                    query=query,
+                    subject=req.subject,
+                    doc_text=doc_text,
+                    doc_subject=str(meta.get("subject") or ""),
+                )
+                if score >= min_score:
+                    results.append({
+                        "image_id": img_id,
+                        "url": f"/api/images/{img_id}/file",
+                        "caption": caption,
+                        "source": source,
+                        "score": score,
+                    })
+
+        results.sort(key=lambda item: item["score"], reverse=True)
+        return {"images": results[:top_k]}
+    except Exception:
+        return {"images": []}
 
 
 # === Query endpoints ===
@@ -848,12 +1042,11 @@ def photo_problem(req: VisualQueryRequest):
                 detail="视觉理解不可用，请检查视觉模型配置（VISION_MODEL / OPENAI_API_KEY）",
             )
 
-        uploads_dir = Path(__file__).resolve().parent / "uploads"
-        matches = list(uploads_dir.glob(f"{req.image_id}.*"))
-        if not matches:
+        image_path = _find_uploaded_image(req.image_id)
+        if image_path is None:
             raise HTTPException(status_code=404, detail=f"Image not found: {req.image_id}")
 
-        problem = pipeline.extract_problem(str(matches[0]))
+        problem = pipeline.extract_problem(str(image_path))
         return {"success": True, "problem": problem}
     except HTTPException:
         raise
@@ -952,9 +1145,46 @@ def health_probe():
     return {"status": "ok"}
 
 
+def _resolve_index_file() -> Path:
+    """Return built React SPA index.html when present, else legacy frontend/index.html."""
+    dist_index = DIST_DIR / "index.html"
+    if dist_index.is_file():
+        return dist_index
+    return _frontend_dir / "index.html"
+
+
 @app.get("/")
 def index():
-    return FileResponse(str(Path(__file__).resolve().parent / "index.html"))
+    return FileResponse(str(_resolve_index_file()))
+
+
+@app.get("/{full_path:path}")
+def spa_fallback(full_path: str):
+    """Serve built SPA files and client-side routes when frontend/dist exists."""
+    if (
+        full_path == "api"
+        or full_path.startswith("api/")
+        or full_path == "static"
+        or full_path.startswith("static/")
+        or full_path == "health"
+    ):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    dist_index = DIST_DIR / "index.html"
+    if not dist_index.is_file():
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    dist_root = DIST_DIR.resolve()
+    candidate = (DIST_DIR / full_path).resolve()
+    try:
+        candidate.relative_to(dist_root)
+    except ValueError as err:
+        raise HTTPException(status_code=404, detail="Not Found") from err
+
+    if candidate.is_file():
+        return FileResponse(str(candidate))
+
+    return FileResponse(str(dist_index))
 
 
 if __name__ == "__main__":
