@@ -1,0 +1,6596 @@
+{
+  "timestamp": "2026-12-22T21:33:03.410778",
+  "dataset": "benchmarks/datasets/k12_hard_multihop.jsonl",
+  "total_items": 60,
+  "evaluated_answerable": 45,
+  "evaluated_unanswerable": 15,
+  "top_k": 5,
+  "eval_ks": [
+    5,
+    10
+  ],
+  "candidate_k": 20,
+  "vector_store_chunks": 2606,
+  "bm25_build_ms": 1034.6,
+  "cold_cache_isolated": true,
+  "default_kg": {
+    "entities": 168,
+    "relations": 132
+  },
+  "kg_merged": {
+    "path": "data/kg_pilot_4subj_merged_088.json",
+    "entities": 4999,
+    "relations": 4947
+  },
+  "bootstrap_config": {
+    "n_bootstrap": 10000,
+    "seed": 42
+  },
+  "variants": {
+    "dense_only": {
+      "variant": "dense_only",
+      "overall": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "bridge_trigger_rate": 0.0,
+        "avg_latency_ms": 151.476,
+        "p50_latency_ms": 104.178,
+        "p95_latency_ms": 119.293,
+        "answerable_p50_latency_ms": 104.457,
+        "answerable_p95_latency_ms": 120.629,
+        "all_hop@5": 0.5556,
+        "partial@5": 0.7778,
+        "single_hop_recall@5": 0.9556,
+        "single_hop_mrr@5": 0.8537,
+        "single_hop_ndcg@5": 0.8669,
+        "all_hop@10": 0.6889,
+        "partial@10": 0.863,
+        "single_hop_recall@10": 1.0,
+        "single_hop_mrr@10": 0.8606,
+        "single_hop_ndcg@10": 0.8724
+      },
+      "by_category": {
+        "prerequisite_chain": {
+          "n": 15,
+          "all_hop@5": 0.6,
+          "partial@5": 0.7667,
+          "all_hop@10": 0.6667,
+          "partial@10": 0.8333
+        },
+        "cross_concept_synthesis": {
+          "n": 15,
+          "all_hop@5": 0.4667,
+          "partial@5": 0.7444,
+          "all_hop@10": 0.5333,
+          "partial@10": 0.8111
+        },
+        "confusable_distractor": {
+          "n": 15,
+          "all_hop@5": 0.6,
+          "partial@5": 0.8222,
+          "all_hop@10": 0.8667,
+          "partial@10": 0.9444
+        }
+      },
+      "near_boundary_separation": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "answerable_top1_mean": 0.6651,
+        "answerable_top1_median": 0.657,
+        "unanswerable_top1_mean": 0.5437,
+        "unanswerable_top1_median": 0.5241,
+        "mean_score_gap": 0.1214,
+        "auroc": 0.8919
+      },
+      "per_item": [
+        {
+          "id": "mh_pre_01",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 2851.316,
+          "top1_score": 0.5507,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_02",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 102.081,
+          "top1_score": 0.5882,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_03",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 105.509,
+          "top1_score": 0.5264,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_04",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 105.512,
+          "top1_score": 0.6178,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_05",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 101.223,
+          "top1_score": 0.5177,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_06",
+          "category": "prerequisite_chain",
+          "subject": "英语",
+          "latency_ms": 102.274,
+          "top1_score": 0.6023,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_07",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 106.021,
+          "top1_score": 0.6941,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_08",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 124.91,
+          "top1_score": 0.6801,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_09",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 116.63,
+          "top1_score": 0.595,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_10",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 106.429,
+          "top1_score": 0.6774,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_11",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 108.786,
+          "top1_score": 0.648,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_12",
+          "category": "prerequisite_chain",
+          "subject": "生物",
+          "latency_ms": 101.928,
+          "top1_score": 0.5505,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_13",
+          "category": "prerequisite_chain",
+          "subject": "地理",
+          "latency_ms": 100.185,
+          "top1_score": 0.5683,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.0,
+          "group_hits@5": [
+            false,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_14",
+          "category": "prerequisite_chain",
+          "subject": "历史",
+          "latency_ms": 105.031,
+          "top1_score": 0.6217,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_15",
+          "category": "prerequisite_chain",
+          "subject": "语文",
+          "latency_ms": 100.94,
+          "top1_score": 0.623,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_01",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 107.64,
+          "top1_score": 0.6983,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_02",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 104.732,
+          "top1_score": 0.659,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_03",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 100.04,
+          "top1_score": 0.6571,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_syn_04",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 105.437,
+          "top1_score": 0.607,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_05",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 99.64,
+          "top1_score": 0.5965,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_06",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 120.985,
+          "top1_score": 0.6651,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_07",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 99.506,
+          "top1_score": 0.6559,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_08",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 98.633,
+          "top1_score": 0.595,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_09",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 99.018,
+          "top1_score": 0.6184,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_10",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 103.578,
+          "top1_score": 0.6911,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_11",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 100.422,
+          "top1_score": 0.6222,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_12",
+          "category": "cross_concept_synthesis",
+          "subject": "地理",
+          "latency_ms": 105.092,
+          "top1_score": 0.657,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_13",
+          "category": "cross_concept_synthesis",
+          "subject": "历史",
+          "latency_ms": 102.577,
+          "top1_score": 0.6735,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.0,
+          "group_hits@5": [
+            false,
+            false,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.333333,
+          "group_hits@10": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "mh_syn_14",
+          "category": "cross_concept_synthesis",
+          "subject": "语文",
+          "latency_ms": 100.26,
+          "top1_score": 0.5791,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_15",
+          "category": "cross_concept_synthesis",
+          "subject": "英语",
+          "latency_ms": 103.085,
+          "top1_score": 0.6724,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.333333,
+          "group_hits@5": [
+            true,
+            false,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_01",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 106.09,
+          "top1_score": 0.808,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_02",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 100.073,
+          "top1_score": 0.6297,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_03",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 104.587,
+          "top1_score": 0.8153,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_04",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 104.47,
+          "top1_score": 0.7794,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_05",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 103.987,
+          "top1_score": 0.7912,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_06",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 104.901,
+          "top1_score": 0.816,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_07",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 116.969,
+          "top1_score": 0.7661,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_08",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 104.451,
+          "top1_score": 0.6967,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_09",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 114.873,
+          "top1_score": 0.7695,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_10",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 103.593,
+          "top1_score": 0.647,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_11",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 103.202,
+          "top1_score": 0.8166,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_12",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 104.457,
+          "top1_score": 0.7267,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_13",
+          "category": "confusable_distractor",
+          "subject": "历史",
+          "latency_ms": 115.433,
+          "top1_score": 0.7949,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_14",
+          "category": "confusable_distractor",
+          "subject": "语文",
+          "latency_ms": 103.215,
+          "top1_score": 0.625,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_15",
+          "category": "confusable_distractor",
+          "subject": "英语",
+          "latency_ms": 119.204,
+          "top1_score": 0.7384,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "dense_lexical": {
+      "variant": "dense_lexical",
+      "overall": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "bridge_trigger_rate": 0.0,
+        "avg_latency_ms": 112.15,
+        "p50_latency_ms": 110.359,
+        "p95_latency_ms": 126.378,
+        "answerable_p50_latency_ms": 109.306,
+        "answerable_p95_latency_ms": 124.401,
+        "all_hop@5": 0.5333,
+        "partial@5": 0.7778,
+        "single_hop_recall@5": 0.9778,
+        "single_hop_mrr@5": 0.91,
+        "single_hop_ndcg@5": 0.9202,
+        "all_hop@10": 0.7111,
+        "partial@10": 0.8778,
+        "single_hop_recall@10": 1.0,
+        "single_hop_mrr@10": 0.9137,
+        "single_hop_ndcg@10": 0.9167
+      },
+      "by_category": {
+        "prerequisite_chain": {
+          "n": 15,
+          "all_hop@5": 0.4,
+          "partial@5": 0.6667,
+          "all_hop@10": 0.6,
+          "partial@10": 0.8
+        },
+        "cross_concept_synthesis": {
+          "n": 15,
+          "all_hop@5": 0.4667,
+          "partial@5": 0.7778,
+          "all_hop@10": 0.6,
+          "partial@10": 0.8556
+        },
+        "confusable_distractor": {
+          "n": 15,
+          "all_hop@5": 0.7333,
+          "partial@5": 0.8889,
+          "all_hop@10": 0.9333,
+          "partial@10": 0.9778
+        }
+      },
+      "near_boundary_separation": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "answerable_top1_mean": 0.5723,
+        "answerable_top1_median": 0.581,
+        "unanswerable_top1_mean": 0.4192,
+        "unanswerable_top1_median": 0.4093,
+        "mean_score_gap": 0.1531,
+        "auroc": 0.9556
+      },
+      "per_item": [
+        {
+          "id": "mh_pre_01",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 110.422,
+          "top1_score": 0.4128,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_02",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 103.934,
+          "top1_score": 0.5397,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_03",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 108.142,
+          "top1_score": 0.4678,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_04",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 108.918,
+          "top1_score": 0.6154,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_05",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 105.148,
+          "top1_score": 0.4497,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_06",
+          "category": "prerequisite_chain",
+          "subject": "英语",
+          "latency_ms": 106.48,
+          "top1_score": 0.4656,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_07",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 111.949,
+          "top1_score": 0.5967,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_08",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 109.248,
+          "top1_score": 0.566,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_09",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 122.388,
+          "top1_score": 0.44,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.0,
+          "group_hits@5": [
+            false,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_10",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 109.306,
+          "top1_score": 0.5825,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_11",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 112.549,
+          "top1_score": 0.5679,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_12",
+          "category": "prerequisite_chain",
+          "subject": "生物",
+          "latency_ms": 106.203,
+          "top1_score": 0.5183,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_13",
+          "category": "prerequisite_chain",
+          "subject": "地理",
+          "latency_ms": 105.587,
+          "top1_score": 0.4504,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_14",
+          "category": "prerequisite_chain",
+          "subject": "历史",
+          "latency_ms": 109.823,
+          "top1_score": 0.4915,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_15",
+          "category": "prerequisite_chain",
+          "subject": "语文",
+          "latency_ms": 106.0,
+          "top1_score": 0.4736,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_01",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 110.14,
+          "top1_score": 0.6338,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_02",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 108.399,
+          "top1_score": 0.5181,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_03",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 105.245,
+          "top1_score": 0.5968,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_syn_04",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 108.87,
+          "top1_score": 0.4916,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_05",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 106.621,
+          "top1_score": 0.4793,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_06",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 111.888,
+          "top1_score": 0.581,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_07",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 106.432,
+          "top1_score": 0.5904,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_08",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 103.36,
+          "top1_score": 0.5365,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_09",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 103.41,
+          "top1_score": 0.5299,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_10",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 108.874,
+          "top1_score": 0.5973,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_11",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 106.659,
+          "top1_score": 0.6439,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_12",
+          "category": "cross_concept_synthesis",
+          "subject": "地理",
+          "latency_ms": 110.296,
+          "top1_score": 0.6249,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_13",
+          "category": "cross_concept_synthesis",
+          "subject": "历史",
+          "latency_ms": 106.263,
+          "top1_score": 0.5542,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.333333,
+          "group_hits@5": [
+            false,
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_14",
+          "category": "cross_concept_synthesis",
+          "subject": "语文",
+          "latency_ms": 105.201,
+          "top1_score": 0.4633,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_15",
+          "category": "cross_concept_synthesis",
+          "subject": "英语",
+          "latency_ms": 111.45,
+          "top1_score": 0.5091,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_01",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 109.207,
+          "top1_score": 0.6586,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_02",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 104.971,
+          "top1_score": 0.5419,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_03",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 124.23,
+          "top1_score": 0.6878,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_04",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 118.288,
+          "top1_score": 0.7437,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_05",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 157.879,
+          "top1_score": 0.7213,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_06",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 113.538,
+          "top1_score": 0.7761,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_07",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 126.743,
+          "top1_score": 0.6155,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_08",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 110.628,
+          "top1_score": 0.6077,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_09",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 122.932,
+          "top1_score": 0.7079,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_10",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 112.218,
+          "top1_score": 0.5852,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_11",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 111.376,
+          "top1_score": 0.7001,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_12",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 111.305,
+          "top1_score": 0.613,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_13",
+          "category": "confusable_distractor",
+          "subject": "历史",
+          "latency_ms": 124.444,
+          "top1_score": 0.6834,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_14",
+          "category": "confusable_distractor",
+          "subject": "语文",
+          "latency_ms": 114.769,
+          "top1_score": 0.5042,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_15",
+          "category": "confusable_distractor",
+          "subject": "英语",
+          "latency_ms": 121.583,
+          "top1_score": 0.6169,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "bm25_dense_rrf": {
+      "variant": "bm25_dense_rrf",
+      "overall": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "bridge_trigger_rate": 0.0,
+        "avg_latency_ms": 108.076,
+        "p50_latency_ms": 107.26,
+        "p95_latency_ms": 119.643,
+        "answerable_p50_latency_ms": 107.299,
+        "answerable_p95_latency_ms": 120.545,
+        "all_hop@5": 0.6,
+        "partial@5": 0.8222,
+        "single_hop_recall@5": 1.0,
+        "single_hop_mrr@5": 0.9352,
+        "single_hop_ndcg@5": 0.9384,
+        "all_hop@10": 0.8667,
+        "partial@10": 0.937,
+        "single_hop_recall@10": 1.0,
+        "single_hop_mrr@10": 0.9352,
+        "single_hop_ndcg@10": 0.92
+      },
+      "by_category": {
+        "prerequisite_chain": {
+          "n": 15,
+          "all_hop@5": 0.4667,
+          "partial@5": 0.7333,
+          "all_hop@10": 0.7333,
+          "partial@10": 0.8667
+        },
+        "cross_concept_synthesis": {
+          "n": 15,
+          "all_hop@5": 0.6667,
+          "partial@5": 0.8778,
+          "all_hop@10": 0.8667,
+          "partial@10": 0.9444
+        },
+        "confusable_distractor": {
+          "n": 15,
+          "all_hop@5": 0.6667,
+          "partial@5": 0.8556,
+          "all_hop@10": 1.0,
+          "partial@10": 1.0
+        }
+      },
+      "near_boundary_separation": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "answerable_top1_mean": 0.9859,
+        "answerable_top1_median": 0.9919,
+        "unanswerable_top1_mean": 0.9728,
+        "unanswerable_top1_median": 0.9841,
+        "mean_score_gap": 0.0131,
+        "auroc": 0.6319
+      },
+      "per_item": [
+        {
+          "id": "mh_pre_01",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 111.801,
+          "top1_score": 0.9621,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_02",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 101.069,
+          "top1_score": 0.9841,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_03",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 106.771,
+          "top1_score": 0.9841,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_04",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 104.936,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_05",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 100.949,
+          "top1_score": 0.9607,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_06",
+          "category": "prerequisite_chain",
+          "subject": "英语",
+          "latency_ms": 100.694,
+          "top1_score": 0.9766,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_07",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 107.348,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_08",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 107.62,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_09",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 119.54,
+          "top1_score": 0.9387,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_10",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 105.357,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_11",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 110.301,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_12",
+          "category": "prerequisite_chain",
+          "subject": "生物",
+          "latency_ms": 102.644,
+          "top1_score": 0.9692,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_13",
+          "category": "prerequisite_chain",
+          "subject": "地理",
+          "latency_ms": 101.137,
+          "top1_score": 0.9761,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_14",
+          "category": "prerequisite_chain",
+          "subject": "历史",
+          "latency_ms": 109.955,
+          "top1_score": 0.9839,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_15",
+          "category": "prerequisite_chain",
+          "subject": "语文",
+          "latency_ms": 105.609,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_01",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 110.003,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_02",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 108.89,
+          "top1_score": 0.9766,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_03",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 104.515,
+          "top1_score": 0.9841,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_04",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 109.929,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_05",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 104.466,
+          "top1_score": 0.9841,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_06",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 109.026,
+          "top1_score": 0.9761,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_07",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 103.203,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_08",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 102.234,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_09",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 102.359,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_10",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 109.107,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_11",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 104.271,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_12",
+          "category": "cross_concept_synthesis",
+          "subject": "地理",
+          "latency_ms": 109.406,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_13",
+          "category": "cross_concept_synthesis",
+          "subject": "历史",
+          "latency_ms": 101.852,
+          "top1_score": 0.9692,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_14",
+          "category": "cross_concept_synthesis",
+          "subject": "语文",
+          "latency_ms": 102.584,
+          "top1_score": 0.9607,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_15",
+          "category": "cross_concept_synthesis",
+          "subject": "英语",
+          "latency_ms": 107.986,
+          "top1_score": 0.9552,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_01",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 107.333,
+          "top1_score": 0.9839,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_02",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 102.775,
+          "top1_score": 0.9683,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_03",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 107.15,
+          "top1_score": 0.9841,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_04",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 107.221,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_05",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 107.029,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_06",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 107.299,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_07",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 118.233,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_08",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 105.859,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_09",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 120.796,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_10",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 110.684,
+          "top1_score": 0.9761,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_11",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 109.004,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_12",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 114.348,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_13",
+          "category": "confusable_distractor",
+          "subject": "历史",
+          "latency_ms": 122.716,
+          "top1_score": 0.9919,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_14",
+          "category": "confusable_distractor",
+          "subject": "语文",
+          "latency_ms": 108.868,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_15",
+          "category": "confusable_distractor",
+          "subject": "英语",
+          "latency_ms": 122.649,
+          "top1_score": 1.0,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "kg_ppr_lexical": {
+      "variant": "kg_ppr_lexical",
+      "overall": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "bridge_trigger_rate": 0.0,
+        "avg_latency_ms": 120.067,
+        "p50_latency_ms": 117.441,
+        "p95_latency_ms": 131.884,
+        "answerable_p50_latency_ms": 117.11,
+        "answerable_p95_latency_ms": 132.294,
+        "all_hop@5": 0.5778,
+        "partial@5": 0.8222,
+        "single_hop_recall@5": 1.0,
+        "single_hop_mrr@5": 0.9889,
+        "single_hop_ndcg@5": 0.9866,
+        "all_hop@10": 0.8,
+        "partial@10": 0.9111,
+        "single_hop_recall@10": 1.0,
+        "single_hop_mrr@10": 0.9889,
+        "single_hop_ndcg@10": 0.9748
+      },
+      "by_category": {
+        "prerequisite_chain": {
+          "n": 15,
+          "all_hop@5": 0.4667,
+          "partial@5": 0.7333,
+          "all_hop@10": 0.6667,
+          "partial@10": 0.8333
+        },
+        "cross_concept_synthesis": {
+          "n": 15,
+          "all_hop@5": 0.4,
+          "partial@5": 0.7889,
+          "all_hop@10": 0.7333,
+          "partial@10": 0.9
+        },
+        "confusable_distractor": {
+          "n": 15,
+          "all_hop@5": 0.8667,
+          "partial@5": 0.9444,
+          "all_hop@10": 1.0,
+          "partial@10": 1.0
+        }
+      },
+      "near_boundary_separation": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "answerable_top1_mean": 0.6364,
+        "answerable_top1_median": 0.6418,
+        "unanswerable_top1_mean": 0.4885,
+        "unanswerable_top1_median": 0.4893,
+        "mean_score_gap": 0.1479,
+        "auroc": 0.9393
+      },
+      "per_item": [
+        {
+          "id": "mh_pre_01",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 206.204,
+          "top1_score": 0.4815,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_02",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 111.199,
+          "top1_score": 0.6195,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_03",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 115.42,
+          "top1_score": 0.5382,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_04",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 116.454,
+          "top1_score": 0.6858,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_05",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 114.009,
+          "top1_score": 0.4845,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_06",
+          "category": "prerequisite_chain",
+          "subject": "英语",
+          "latency_ms": 116.425,
+          "top1_score": 0.5176,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_07",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 121.27,
+          "top1_score": 0.6767,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_08",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 118.162,
+          "top1_score": 0.6417,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_09",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 130.54,
+          "top1_score": 0.4904,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_10",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 118.338,
+          "top1_score": 0.6556,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_11",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 117.295,
+          "top1_score": 0.6479,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_12",
+          "category": "prerequisite_chain",
+          "subject": "生物",
+          "latency_ms": 114.296,
+          "top1_score": 0.5861,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_13",
+          "category": "prerequisite_chain",
+          "subject": "地理",
+          "latency_ms": 113.744,
+          "top1_score": 0.5404,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_14",
+          "category": "prerequisite_chain",
+          "subject": "历史",
+          "latency_ms": 117.3,
+          "top1_score": 0.5715,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_15",
+          "category": "prerequisite_chain",
+          "subject": "语文",
+          "latency_ms": 110.703,
+          "top1_score": 0.544,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_01",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 119.749,
+          "top1_score": 0.7138,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_02",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 115.924,
+          "top1_score": 0.5981,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_03",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 111.879,
+          "top1_score": 0.6523,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_syn_04",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 115.954,
+          "top1_score": 0.5445,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_05",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 114.299,
+          "top1_score": 0.5593,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_06",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 119.646,
+          "top1_score": 0.6543,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_07",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 114.736,
+          "top1_score": 0.6431,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_08",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 111.887,
+          "top1_score": 0.6069,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_09",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 111.384,
+          "top1_score": 0.5665,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_10",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 116.536,
+          "top1_score": 0.6413,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_11",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 117.11,
+          "top1_score": 0.7005,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_12",
+          "category": "cross_concept_synthesis",
+          "subject": "地理",
+          "latency_ms": 119.076,
+          "top1_score": 0.6735,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_13",
+          "category": "cross_concept_synthesis",
+          "subject": "历史",
+          "latency_ms": 114.35,
+          "top1_score": 0.5671,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_14",
+          "category": "cross_concept_synthesis",
+          "subject": "语文",
+          "latency_ms": 116.646,
+          "top1_score": 0.4964,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_15",
+          "category": "cross_concept_synthesis",
+          "subject": "英语",
+          "latency_ms": 122.321,
+          "top1_score": 0.5872,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_01",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 119.916,
+          "top1_score": 0.7385,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_02",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 112.81,
+          "top1_score": 0.6,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_03",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 119.494,
+          "top1_score": 0.7582,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_04",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 120.602,
+          "top1_score": 0.8237,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_05",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 113.954,
+          "top1_score": 0.8013,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_06",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 112.816,
+          "top1_score": 0.8561,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_07",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 129.089,
+          "top1_score": 0.6859,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_08",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 114.13,
+          "top1_score": 0.6781,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_09",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 129.773,
+          "top1_score": 0.7879,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_10",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 119.89,
+          "top1_score": 0.6418,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_11",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 122.337,
+          "top1_score": 0.7801,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_12",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 121.036,
+          "top1_score": 0.6834,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_13",
+          "category": "confusable_distractor",
+          "subject": "历史",
+          "latency_ms": 132.733,
+          "top1_score": 0.6834,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_14",
+          "category": "confusable_distractor",
+          "subject": "语文",
+          "latency_ms": 122.115,
+          "top1_score": 0.5842,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_15",
+          "category": "confusable_distractor",
+          "subject": "英语",
+          "latency_ms": 133.212,
+          "top1_score": 0.6496,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "kg_ppr_bridge": {
+      "variant": "kg_ppr_bridge",
+      "overall": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "bridge_trigger_rate": 0.9333,
+        "avg_latency_ms": 195.35,
+        "p50_latency_ms": 194.703,
+        "p95_latency_ms": 281.087,
+        "answerable_p50_latency_ms": 206.867,
+        "answerable_p95_latency_ms": 280.639,
+        "all_hop@5": 0.6,
+        "partial@5": 0.8481,
+        "single_hop_recall@5": 1.0,
+        "single_hop_mrr@5": 0.9889,
+        "single_hop_ndcg@5": 0.971,
+        "all_hop@10": 0.8444,
+        "partial@10": 0.937,
+        "single_hop_recall@10": 1.0,
+        "single_hop_mrr@10": 0.9889,
+        "single_hop_ndcg@10": 0.9538
+      },
+      "by_category": {
+        "prerequisite_chain": {
+          "n": 15,
+          "all_hop@5": 0.8,
+          "partial@5": 0.9,
+          "all_hop@10": 0.8667,
+          "partial@10": 0.9333
+        },
+        "cross_concept_synthesis": {
+          "n": 15,
+          "all_hop@5": 0.2667,
+          "partial@5": 0.7444,
+          "all_hop@10": 0.6667,
+          "partial@10": 0.8778
+        },
+        "confusable_distractor": {
+          "n": 15,
+          "all_hop@5": 0.7333,
+          "partial@5": 0.9,
+          "all_hop@10": 1.0,
+          "partial@10": 1.0
+        }
+      },
+      "near_boundary_separation": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "answerable_top1_mean": 0.6364,
+        "answerable_top1_median": 0.6418,
+        "unanswerable_top1_mean": 0.4885,
+        "unanswerable_top1_median": 0.4893,
+        "mean_score_gap": 0.1479,
+        "auroc": 0.9393
+      },
+      "per_item": [
+        {
+          "id": "mh_pre_01",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 275.754,
+          "top1_score": 0.4815,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二次函数",
+            "导数"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_02",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 114.856,
+          "top1_score": 0.6195,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二次函数",
+            "导数"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_03",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 273.611,
+          "top1_score": 0.5382,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "排列组合",
+            "概率统计进阶"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_04",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 276.83,
+          "top1_score": 0.6858,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "全等三角形",
+            "勾股定理"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_05",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 278.223,
+          "top1_score": 0.4845,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二元一次方程组",
+            "整式"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_06",
+          "category": "prerequisite_chain",
+          "subject": "英语",
+          "latency_ms": 278.418,
+          "top1_score": 0.5176,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "单词",
+            "阅读"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_07",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 276.169,
+          "top1_score": 0.6767,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "电功率",
+            "电势与电势差"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_08",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 273.665,
+          "top1_score": 0.6417,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "压强",
+            "简单机械"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_09",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 130.334,
+          "top1_score": 0.4904,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "压强",
+            "简单机械"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_10",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 265.636,
+          "top1_score": 0.6556,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "化学变化",
+            "氧气"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_11",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 272.832,
+          "top1_score": 0.6479,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "化学平衡",
+            "浮力"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_12",
+          "category": "prerequisite_chain",
+          "subject": "生物",
+          "latency_ms": 277.434,
+          "top1_score": 0.5861,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "光合作用",
+            "细胞"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_13",
+          "category": "prerequisite_chain",
+          "subject": "地理",
+          "latency_ms": 279.018,
+          "top1_score": 0.5404,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球",
+            "气候类型"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_14",
+          "category": "prerequisite_chain",
+          "subject": "历史",
+          "latency_ms": 282.803,
+          "top1_score": 0.5715,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "中国古代史",
+            "明清"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_15",
+          "category": "prerequisite_chain",
+          "subject": "语文",
+          "latency_ms": 273.002,
+          "top1_score": 0.544,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "写作",
+            "古诗词"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_01",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 121.35,
+          "top1_score": 0.7138,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "导数",
+            "整式"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_02",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 266.013,
+          "top1_score": 0.5981,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "极值与最值",
+            "极限"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_03",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 111.923,
+          "top1_score": 0.6523,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_syn_04",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 194.679,
+          "top1_score": 0.5445,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "小数"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_05",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 193.825,
+          "top1_score": 0.5593,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "电势与电势差",
+            "电场"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_06",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 278.93,
+          "top1_score": 0.6543,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "左手定则",
+            "牛顿运动定律"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_07",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 114.527,
+          "top1_score": 0.6431,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "简单机械"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_08",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 281.044,
+          "top1_score": 0.6069,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "勒夏特列原理",
+            "电离平衡"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_09",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 191.513,
+          "top1_score": 0.5665,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "勒夏特列原理",
+            "平衡常数"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_10",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 116.415,
+          "top1_score": 0.6413,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_11",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 194.727,
+          "top1_score": 0.7005,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "遗传与变异"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_12",
+          "category": "cross_concept_synthesis",
+          "subject": "地理",
+          "latency_ms": 282.113,
+          "top1_score": 0.6735,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球公转",
+            "地球运动"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_13",
+          "category": "cross_concept_synthesis",
+          "subject": "历史",
+          "latency_ms": 275.127,
+          "top1_score": 0.5671,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "秦汉",
+            "近代史"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_14",
+          "category": "cross_concept_synthesis",
+          "subject": "语文",
+          "latency_ms": 270.214,
+          "top1_score": 0.4964,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "拼音",
+            "识字"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_15",
+          "category": "cross_concept_synthesis",
+          "subject": "英语",
+          "latency_ms": 275.294,
+          "top1_score": 0.5872,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "不规则动词",
+            "时态"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_01",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 119.208,
+          "top1_score": 0.7385,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二次函数",
+            "极值与最值"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_02",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 113.143,
+          "top1_score": 0.6,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二元一次方程组",
+            "整式"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_03",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 270.775,
+          "top1_score": 0.7582,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "四则运算",
+            "鸡兔同笼"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_04",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 122.036,
+          "top1_score": 0.8237,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "四则运算",
+            "鸡兔同笼"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_05",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 203.86,
+          "top1_score": 0.8013,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "牛顿运动定律",
+            "磁场"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_06",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 201.548,
+          "top1_score": 0.8561,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "功与功率",
+            "简单机械"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_07",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 135.133,
+          "top1_score": 0.6859,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "平衡常数",
+            "电离平衡"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_08",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 201.126,
+          "top1_score": 0.6781,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "金属"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_09",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 215.477,
+          "top1_score": 0.7879,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "呼吸作用",
+            "细胞"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_10",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 124.673,
+          "top1_score": 0.6418,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "遗传与变异"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_11",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 196.397,
+          "top1_score": 0.7801,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球运动",
+            "气候"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_12",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 119.008,
+          "top1_score": 0.6834,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球",
+            "气候类型"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_13",
+          "category": "confusable_distractor",
+          "subject": "历史",
+          "latency_ms": 206.867,
+          "top1_score": 0.6834,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "中国近代史",
+            "秦汉"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_14",
+          "category": "confusable_distractor",
+          "subject": "语文",
+          "latency_ms": 119.099,
+          "top1_score": 0.5842,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_15",
+          "category": "confusable_distractor",
+          "subject": "英语",
+          "latency_ms": 132.701,
+          "top1_score": 0.6496,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "不规则动词"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "kg_ppr_auto_merged_bridge": {
+      "variant": "kg_ppr_auto_merged_bridge",
+      "overall": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "bridge_trigger_rate": 0.9556,
+        "avg_latency_ms": 242.072,
+        "p50_latency_ms": 274.759,
+        "p95_latency_ms": 289.295,
+        "answerable_p50_latency_ms": 275.614,
+        "answerable_p95_latency_ms": 287.614,
+        "all_hop@5": 0.5333,
+        "partial@5": 0.8111,
+        "single_hop_recall@5": 1.0,
+        "single_hop_mrr@5": 0.963,
+        "single_hop_ndcg@5": 0.9607,
+        "all_hop@10": 0.8,
+        "partial@10": 0.9148,
+        "single_hop_recall@10": 1.0,
+        "single_hop_mrr@10": 0.963,
+        "single_hop_ndcg@10": 0.9395
+      },
+      "by_category": {
+        "prerequisite_chain": {
+          "n": 15,
+          "all_hop@5": 0.7333,
+          "partial@5": 0.8667,
+          "all_hop@10": 0.7333,
+          "partial@10": 0.8667
+        },
+        "cross_concept_synthesis": {
+          "n": 15,
+          "all_hop@5": 0.2667,
+          "partial@5": 0.7333,
+          "all_hop@10": 0.7333,
+          "partial@10": 0.9
+        },
+        "confusable_distractor": {
+          "n": 15,
+          "all_hop@5": 0.6,
+          "partial@5": 0.8333,
+          "all_hop@10": 0.9333,
+          "partial@10": 0.9778
+        }
+      },
+      "near_boundary_separation": {
+        "n_answerable": 45,
+        "n_unanswerable": 15,
+        "answerable_top1_mean": 0.6405,
+        "answerable_top1_median": 0.6479,
+        "unanswerable_top1_mean": 0.492,
+        "unanswerable_top1_median": 0.4893,
+        "mean_score_gap": 0.1485,
+        "auroc": 0.9452
+      },
+      "per_item": [
+        {
+          "id": "mh_pre_01",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 293.345,
+          "top1_score": 0.4858,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "导数",
+            "梯形面积公式推导"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_02",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 194.022,
+          "top1_score": 0.6197,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二次函数",
+            "导数"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_03",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 271.763,
+          "top1_score": 0.5478,
+          "bridge_hits_in_primary_k": 1,
+          "bridge_entities_used": [
+            "分布列"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_04",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 272.558,
+          "top1_score": 0.6954,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "长方形"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_05",
+          "category": "prerequisite_chain",
+          "subject": "数学",
+          "latency_ms": 282.07,
+          "top1_score": 0.5297,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "一元一次不等式",
+            "整式"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_06",
+          "category": "prerequisite_chain",
+          "subject": "英语",
+          "latency_ms": 285.53,
+          "top1_score": 0.5067,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "观察听众反应",
+            "阅读"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_07",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 286.637,
+          "top1_score": 0.6634,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "圆周运动",
+            "牛顿运动定律"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_pre_08",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 285.574,
+          "top1_score": 0.646,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "气体",
+            "流体"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_09",
+          "category": "prerequisite_chain",
+          "subject": "物理",
+          "latency_ms": 284.776,
+          "top1_score": 0.5042,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "内能",
+            "简单机械"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_10",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 271.155,
+          "top1_score": 0.6625,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "pH",
+            "电离平衡"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_11",
+          "category": "prerequisite_chain",
+          "subject": "化学",
+          "latency_ms": 277.288,
+          "top1_score": 0.6479,
+          "bridge_hits_in_primary_k": 1,
+          "bridge_entities_used": [
+            "化学平衡状态"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_12",
+          "category": "prerequisite_chain",
+          "subject": "生物",
+          "latency_ms": 273.212,
+          "top1_score": 0.5908,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "光合作用",
+            "生产者"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_13",
+          "category": "prerequisite_chain",
+          "subject": "地理",
+          "latency_ms": 275.614,
+          "top1_score": 0.5404,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球",
+            "气候类型"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_14",
+          "category": "prerequisite_chain",
+          "subject": "历史",
+          "latency_ms": 284.773,
+          "top1_score": 0.5715,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "文化",
+            "明清"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_pre_15",
+          "category": "prerequisite_chain",
+          "subject": "语文",
+          "latency_ms": 274.768,
+          "top1_score": 0.544,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "写作",
+            "古诗词"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_01",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 205.951,
+          "top1_score": 0.7138,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "导数",
+            "顶点坐标公式"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_02",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 280.954,
+          "top1_score": 0.5981,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "不等式的解",
+            "基本不等式"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_03",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 197.79,
+          "top1_score": 0.6768,
+          "bridge_hits_in_primary_k": 1,
+          "bridge_entities_used": [
+            "菱形"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "mh_syn_04",
+          "category": "cross_concept_synthesis",
+          "subject": "数学",
+          "latency_ms": 276.607,
+          "top1_score": 0.5441,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_05",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 275.919,
+          "top1_score": 0.5593,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "焦耳定律",
+            "额定功率"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_06",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 281.902,
+          "top1_score": 0.661,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "动生电动势",
+            "动生电动势公式"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_07",
+          "category": "cross_concept_synthesis",
+          "subject": "物理",
+          "latency_ms": 191.924,
+          "top1_score": 0.6632,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "有效值",
+            "简单机械"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.5,
+          "group_hits@10": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_08",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 275.226,
+          "top1_score": 0.5514,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "氮的固定",
+            "温度"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_09",
+          "category": "cross_concept_synthesis",
+          "subject": "化学",
+          "latency_ms": 277.1,
+          "top1_score": 0.5655,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "合力为零",
+            "平衡常数"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_10",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 283.417,
+          "top1_score": 0.6647,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "稳态"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_11",
+          "category": "cross_concept_synthesis",
+          "subject": "生物",
+          "latency_ms": 286.028,
+          "top1_score": 0.7147,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "病毒结构",
+            "遗传性状的稳定性"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_12",
+          "category": "cross_concept_synthesis",
+          "subject": "地理",
+          "latency_ms": 281.369,
+          "top1_score": 0.6788,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球运动",
+            "时间差"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            false,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_13",
+          "category": "cross_concept_synthesis",
+          "subject": "历史",
+          "latency_ms": 267.536,
+          "top1_score": 0.5671,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "秦汉",
+            "近代史"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_14",
+          "category": "cross_concept_synthesis",
+          "subject": "语文",
+          "latency_ms": 263.384,
+          "top1_score": 0.5202,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "拼音",
+            "识字"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_syn_15",
+          "category": "cross_concept_synthesis",
+          "subject": "英语",
+          "latency_ms": 276.816,
+          "top1_score": 0.5872,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "不规则动词",
+            "时态"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_01",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 199.711,
+          "top1_score": 0.7386,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "二次函数",
+            "驻点"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_02",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 198.49,
+          "top1_score": 0.6168,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "不等式的解",
+            "合并同类项"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_03",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 287.652,
+          "top1_score": 0.7678,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "封闭图形",
+            "段数"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_04",
+          "category": "confusable_distractor",
+          "subject": "数学",
+          "latency_ms": 287.464,
+          "top1_score": 0.8237,
+          "bridge_hits_in_primary_k": 1,
+          "bridge_entities_used": [
+            "相遇时间"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_05",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 279.708,
+          "top1_score": 0.8013,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "磁场"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_06",
+          "category": "confusable_distractor",
+          "subject": "物理",
+          "latency_ms": 122.779,
+          "top1_score": 0.8561,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "气体",
+            "流体"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_07",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 217.821,
+          "top1_score": 0.6859,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "原电池原理",
+            "平衡常数"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            false,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_08",
+          "category": "confusable_distractor",
+          "subject": "化学",
+          "latency_ms": 278.148,
+          "top1_score": 0.6877,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "状态改变"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_09",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 290.27,
+          "top1_score": 0.7879,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "碳循环",
+            "能量流动"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_10",
+          "category": "confusable_distractor",
+          "subject": "生物",
+          "latency_ms": 203.283,
+          "top1_score": 0.6431,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "遗传与变异",
+            "遗传性状的稳定性"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_11",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 204.964,
+          "top1_score": 0.7743,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球运动"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.5,
+          "group_hits@5": [
+            true,
+            false
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_12",
+          "category": "confusable_distractor",
+          "subject": "地理",
+          "latency_ms": 123.22,
+          "top1_score": 0.693,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "地球",
+            "气候类型"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_13",
+          "category": "confusable_distractor",
+          "subject": "历史",
+          "latency_ms": 215.481,
+          "top1_score": 0.6834,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "中国近代史",
+            "秦汉"
+          ],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_14",
+          "category": "confusable_distractor",
+          "subject": "语文",
+          "latency_ms": 122.675,
+          "top1_score": 0.5842,
+          "bridge_hits_in_primary_k": 0,
+          "bridge_entities_used": [],
+          "all_hop@5": 1.0,
+          "partial@5": 1.0,
+          "group_hits@5": [
+            true,
+            true
+          ],
+          "all_hop@10": 1.0,
+          "partial@10": 1.0,
+          "group_hits@10": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mh_dis_15",
+          "category": "confusable_distractor",
+          "subject": "英语",
+          "latency_ms": 140.557,
+          "top1_score": 0.6566,
+          "bridge_hits_in_primary_k": 2,
+          "bridge_entities_used": [
+            "不规则动词"
+          ],
+          "all_hop@5": 0.0,
+          "partial@5": 0.666667,
+          "group_hits@5": [
+            true,
+            true,
+            false
+          ],
+          "all_hop@10": 0.0,
+          "partial@10": 0.666667,
+          "group_hits@10": [
+            true,
+            true,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "paired_bootstrap": {
+    "kg_ppr_bridge_vs_dense_only::all_hop@5": {
+      "n_pairs": 45,
+      "mean_a": 0.6,
+      "mean_b": 0.5556,
+      "mean_diff": 0.0444,
+      "ci_low": -0.1333,
+      "ci_high": 0.2,
+      "p_value": 0.685231,
+      "cohens_d": 0.079,
+      "n_bootstrap": 10000,
+      "seed": 42,
+      "metric": "all_hop@5",
+      "variant_a": "kg_ppr_bridge",
+      "variant_b": "dense_only"
+    },
+    "kg_ppr_bridge_vs_dense_only::partial@5": {
+      "n_pairs": 45,
+      "mean_a": 0.8481,
+      "mean_b": 0.7778,
+      "mean_diff": 0.0704,
+      "ci_low": -0.0148,
+      "ci_high": 0.1593,
+      "p_value": 0.10359,
+      "cohens_d": 0.2342,
+      "n_bootstrap": 10000,
+      "seed": 42,
+      "metric": "partial@5",
+      "variant_a": "kg_ppr_bridge",
+      "variant_b": "dense_only"
+    },
+    "kg_ppr_bridge_vs_dense_lexical::all_hop@5": {
+      "n_pairs": 45,
+      "mean_a": 0.6,
+      "mean_b": 0.5333,
+      "mean_diff": 0.0667,
+      "ci_low": -0.1111,
+      "ci_high": 0.2222,
+      "p_value": 0.520748,
+      "cohens_d": 0.1149,
+      "n_bootstrap": 10000,
+      "seed": 42,
+      "metric": "all_hop@5",
+      "variant_a": "kg_ppr_bridge",
+      "variant_b": "dense_lexical"
+    },
+    "kg_ppr_bridge_vs_dense_lexical::partial@5": {
+      "n_pairs": 45,
+      "mean_a": 0.8481,
+      "mean_b": 0.7778,
+      "mean_diff": 0.0704,
+      "ci_low": -0.0074,
+      "ci_high": 0.1519,
+      "p_value": 0.076992,
+      "cohens_d": 0.2526,
+      "n_bootstrap": 10000,
+      "seed": 42,
+      "metric": "partial@5",
+      "variant_a": "kg_ppr_bridge",
+      "variant_b": "dense_lexical"
+    },
+    "kg_ppr_bridge_vs_kg_ppr_lexical::all_hop@5": {
+      "n_pairs": 45,
+      "mean_a": 0.6,
+      "mean_b": 0.5778,
+      "mean_diff": 0.0222,
+      "ci_low": -0.1333,
+      "ci_high": 0.1778,
+      "p_value": 0.888011,
+      "cohens_d": 0.0409,
+      "n_bootstrap": 10000,
+      "seed": 42,
+      "metric": "all_hop@5",
+      "variant_a": "kg_ppr_bridge",
+      "variant_b": "kg_ppr_lexical"
+    },
+    "kg_ppr_bridge_vs_kg_ppr_lexical::partial@5": {
+      "n_pairs": 45,
+      "mean_a": 0.8481,
+      "mean_b": 0.8222,
+      "mean_diff": 0.0259,
+      "ci_low": -0.0444,
+      "ci_high": 0.0926,
+      "p_value": 0.423058,
+      "cohens_d": 0.1113,
+      "n_bootstrap": 10000,
+      "seed": 42,
+      "metric": "partial@5",
+      "variant_a": "kg_ppr_bridge",
+      "variant_b": "kg_ppr_lexical"
+    }
+  }
+}
