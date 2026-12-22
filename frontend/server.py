@@ -32,9 +32,17 @@ from kag_pro.utils.config import get_config
 app = FastAPI(title="KAG-Pro Chat", version="2.0")
 
 # Static assets (KaTeX for LaTeX math rendering, etc.)
-_static_dir = Path(__file__).resolve().parent / "static"
+_frontend_dir = Path(__file__).resolve().parent
+DIST_DIR = _frontend_dir / "dist"
+
+_static_dir = _frontend_dir / "static"
 if _static_dir.is_dir():
     app.mount("/static", StaticFiles(directory=str(_static_dir)), name="static")
+
+# Built React SPA assets (mounted when frontend/dist/assets exists)
+_dist_assets_dir = DIST_DIR / "assets"
+if _dist_assets_dir.is_dir():
+    app.mount("/assets", StaticFiles(directory=str(_dist_assets_dir)), name="frontend-assets")
 
 
 # === Singleton accessors ===
@@ -952,9 +960,46 @@ def health_probe():
     return {"status": "ok"}
 
 
+def _resolve_index_file() -> Path:
+    """Return built React SPA index.html when present, else legacy frontend/index.html."""
+    dist_index = DIST_DIR / "index.html"
+    if dist_index.is_file():
+        return dist_index
+    return _frontend_dir / "index.html"
+
+
 @app.get("/")
 def index():
-    return FileResponse(str(Path(__file__).resolve().parent / "index.html"))
+    return FileResponse(str(_resolve_index_file()))
+
+
+@app.get("/{full_path:path}")
+def spa_fallback(full_path: str):
+    """Serve built SPA files and client-side routes when frontend/dist exists."""
+    if (
+        full_path == "api"
+        or full_path.startswith("api/")
+        or full_path == "static"
+        or full_path.startswith("static/")
+        or full_path == "health"
+    ):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    dist_index = DIST_DIR / "index.html"
+    if not dist_index.is_file():
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    dist_root = DIST_DIR.resolve()
+    candidate = (DIST_DIR / full_path).resolve()
+    try:
+        candidate.relative_to(dist_root)
+    except ValueError as err:
+        raise HTTPException(status_code=404, detail="Not Found") from err
+
+    if candidate.is_file():
+        return FileResponse(str(candidate))
+
+    return FileResponse(str(dist_index))
 
 
 if __name__ == "__main__":
