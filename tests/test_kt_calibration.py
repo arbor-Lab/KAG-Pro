@@ -133,7 +133,10 @@ def test_save_load_preserves_temperature_and_loads_legacy_checkpoint(tmp_path):
     assert reloaded.temperature == pytest.approx(1.75, abs=1e-6)
     probe = [("a", 1), ("b", 0), ("a", 1)]
     assert reloaded.predict("b", probe) == pytest.approx(dkt.predict("b", probe), abs=1e-6)
-    assert reloaded.predict_sequence(probe) == pytest.approx(dkt.predict_sequence(probe), abs=1e-6)
+    reloaded_seq = reloaded.predict_sequence(probe)
+    orig_seq = dkt.predict_sequence(probe)
+    assert [sk for sk, _ in reloaded_seq] == [sk for sk, _ in orig_seq]
+    assert [p for _, p in reloaded_seq] == pytest.approx([p for _, p in orig_seq], abs=1e-6)
 
     # Legacy checkpoint without "temperature" key must still load with T == 1.0
     legacy_path = tmp_path / "dkt_legacy.pt"
