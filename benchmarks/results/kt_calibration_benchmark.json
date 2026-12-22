@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-12-21T00:43:37.317848",
+  "dataset": "data/kt/as_32m.csv",
+  "dataset_note": "ASSISTments 2009 Skill Builder subset streamed from pyBKT mirror (as.csv); first attempts only",
+  "students": 2779,
+  "interactions": 194360,
+  "skills": 45,
+  "seed": 42,
+  "eval_protocol": "student-level 70/10/20 train/val/test split; next-interaction prediction t>=1 only; all models evaluated on the exact same test interactions; Temperature Scaling fitted strictly on val",
+  "split": {
+    "train_students": 1945,
+    "val_students": 277,
+    "test_students": 557,
+    "val_kept_students": 277,
+    "val_dropped_unseen_skills": 0,
+    "test_kept_students": 557,
+    "test_dropped_unseen_skills": 0,
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "pre_fix_reference": {
+    "source": "benchmarks/results/kt_benchmark.json",
+    "model": "dkt_unmasked_legacy",
+    "n": 40813,
+    "auc": 0.7715,
+    "acc": 0.6795,
+    "brier": 0.2373,
+    "split": {
+      "train_students": 2223,
+      "test_students": 556,
+      "overlap": 0
+    },
+    "note": "Pre-fix unmasked BCELoss across all 45 skill outputs crushed predicted probabilities toward 0."
+  },
+  "models": {
+    "bkt_default": {
+      "n": 40863,
+      "auc": 0.7389,
+      "acc": 0.7269,
+      "brier": 0.1876,
+      "nll": 0.5694,
+      "ece_15": 0.0943
+    },
+    "bkt_em": {
+      "n": 40863,
+      "auc": 0.7449,
+      "acc": 0.7451,
+      "brier": 0.1814,
+      "nll": 0.5435,
+      "ece_15": 0.0444,
+      "p_init": 0.6083089205206385,
+      "p_learn": 0.046275644686471724,
+      "p_guess": 0.3924238198541389,
+      "p_slip": 0.1438965230958302,
+      "fit_seconds": 2.78
+    },
+    "dkt_masked_raw": {
+      "n": 40863,
+      "auc": 0.8825,
+      "acc": 0.8199,
+      "brier": 0.1212,
+      "nll": 0.3662,
+      "ece_15": 0.0089,
+      "temperature": 1.0,
+      "train_seconds": 71.58,
+      "infer_seconds": 0.38,
+      "train_students": 1945,
+      "epochs_requested": 20,
+      "epochs_run": 20,
+      "best_val_loss": 0.40865,
+      "hidden": 32,
+      "batch_size": 32,
+      "lr": 0.005
+    },
+    "dkt_masked_calibrated": {
+      "n": 40863,
+      "auc": 0.8825,
+      "acc": 0.8199,
+      "brier": 0.1212,
+      "nll": 0.3664,
+      "ece_15": 0.0081,
+      "temperature": 1.058215,
+      "calibration_val_n": 19129,
+      "calibration_val_nll_before": 0.408651,
+      "calibration_val_nll_after": 0.408335,
+      "calibration_seconds": 0.179,
+      "infer_seconds": 0.38
+    }
+  },
+  "total_seconds": 76.06
+}
