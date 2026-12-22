@@ -2,12 +2,20 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { api } from '../api/endpoints';
 import { streamQuery } from '../api/stream';
+import { shouldFetchProactiveImages } from '../components/multimodal/ProactiveImageStrip';
 import {
+  normalizeRelatedImages,
   normalizeVerification,
   type HistoryTurn,
   type SseEvent,
 } from '../types/api';
-import type { ChatMessage, ChatSession, ThoughtStep } from '../types/chat';
+import type {
+  AttachmentMode,
+  ChatMessage,
+  ChatSession,
+  ThoughtStep,
+  UploadedImageAttachment,
+} from '../types/chat';
 import { IncrementalThinkParser } from '../utils/thinkParser';
 
 function createId(prefix: string): string {
@@ -35,6 +43,14 @@ function buildHistory(messages: ChatMessage[], limit = 10): HistoryTurn[] {
 
 let activeAbortController: AbortController | null = null;
 
+export interface SendVisualMessageInput {
+  image: UploadedImageAttachment;
+  mode: AttachmentMode;
+  question: string;
+  studentAnswer?: string;
+  verify?: boolean;
+}
+
 export interface ChatState {
   sessions: ChatSession[];
   activeSessionId: string | null;
@@ -46,6 +62,7 @@ export interface ChatState {
   renameSession: (sessionId: string, title: string) => void;
   deleteSession: (sessionId: string) => void;
   sendMessage: (question: string, options?: { showReasoning?: boolean; verify?: boolean }) => Promise<void>;
+  sendVisualMessage: (input: SendVisualMessageInput) => Promise<void>;
   stopGeneration: () => void;
   regenerateMessage: (
     assistantMessageId: string,
@@ -57,6 +74,7 @@ export interface ChatState {
     knowledgePoint: string,
     correct: boolean,
   ) => Promise<void>;
+  markMessageFavorited: (sessionId: string, messageId: string, favorited: boolean) => void;
 }
 
 export const useChatStore = create<ChatState>()(
@@ -81,6 +99,35 @@ export const useChatStore = create<ChatState>()(
         }));
       };
 
+      const fetchProactiveImagesSilently = (
+        sessionId: string,
+        messageId: string,
+        question: string,
+        answer: string,
+        subject?: string,
+      ) => {
+        if (!shouldFetchProactiveImages(question, answer)) return;
+        void api
+          .searchImagesByText({
+            query: question,
+            subject: subject || '',
+            top_k: 3,
+            min_score: 0.28,
+          })
+          .then((res) => {
+            if (res && Array.isArray(res.images) && res.images.length > 0) {
+              updateMessage(sessionId, messageId, (msg) =>
+                msg.relatedImages && msg.relatedImages.length > 0
+                  ? msg
+                  : { ...msg, relatedImages: res.images },
+              );
+            }
+          })
+          .catch(() => {
+            // Silent failure by design: never disturb reading flow
+          });
+      };
+
       const runStreamForAssistant = async (
         sessionId: string,
         assistantMessageId: string,
@@ -97,6 +144,9 @@ export const useChatStore = create<ChatState>()(
 
         const startedAt = Date.now();
         const thinkParser = new IncrementalThinkParser();
+        let streamHadError = false;
+        let streamWasDiagnosis = false;
+        let detectedSubject = '';
 
         set({
           isStreaming: true,
@@ -154,6 +204,9 @@ export const useChatStore = create<ChatState>()(
             case 'meta': {
               const normalized = normalizeVerification(event.data.verification);
               const totalMs = event.data.timings?.total_ms;
+              if (event.data.analysis?.subject) {
+                detectedSubject = String(event.data.analysis.subject);
+              }
               updateMessage(sessionId, assistantMessageId, (msg) => ({
                 ...msg,
                 stage: event.data.stage ?? msg.stage,
@@ -173,6 +226,7 @@ export const useChatStore = create<ChatState>()(
               break;
             }
             case 'diagnosis': {
+              streamWasDiagnosis = true;
               const diag = event.data;
               updateMessage(sessionId, assistantMessageId, (msg) => ({
                 ...msg,
@@ -187,6 +241,7 @@ export const useChatStore = create<ChatState>()(
               break;
             }
             case 'error': {
+              streamHadError = true;
               updateMessage(sessionId, assistantMessageId, (msg) => ({
                 ...msg,
                 error: event.data.message || '生成过程出现异常',
@@ -238,6 +293,22 @@ export const useChatStore = create<ChatState>()(
             aborted: result.aborted ? true : msg.aborted,
             durationMs: msg.durationMs ?? Date.now() - startedAt,
           }));
+
+          if (!result.aborted && !streamHadError && !streamWasDiagnosis) {
+            const latestSession = get().sessions.find((s) => s.id === sessionId);
+            const latestMsg = latestSession?.messages.find(
+              (m) => m.id === assistantMessageId,
+            );
+            if (latestMsg?.content) {
+              fetchProactiveImagesSilently(
+                sessionId,
+                assistantMessageId,
+                question,
+                latestMsg.content,
+                detectedSubject,
+              );
+            }
+          }
         } catch (err) {
           const tail = thinkParser.flush();
           const message =
@@ -264,6 +335,23 @@ export const useChatStore = create<ChatState>()(
               : state,
           );
         }
+      };
+
+      const ensureActiveSession = (seedText: string) => {
+        let sessionId = get().activeSessionId;
+        let existingSession = get().sessions.find((s) => s.id === sessionId);
+
+        if (!sessionId || !existingSession) {
+          sessionId = get().createSession();
+          existingSession = get().sessions.find((s) => s.id === sessionId)!;
+        }
+        const shouldUpdateTitle =
+          existingSession.messages.length === 0 || existingSession.title === '新对话';
+        return {
+          sessionId,
+          existingSession,
+          nextTitle: shouldUpdateTitle ? buildSessionTitle(seedText) : existingSession.title,
+        };
       };
 
       return {
@@ -342,16 +430,10 @@ export const useChatStore = create<ChatState>()(
             get().stopGeneration();
           }
 
-          let sessionId = get().activeSessionId;
-          let existingSession = get().sessions.find((s) => s.id === sessionId);
-
-          if (!sessionId || !existingSession) {
-            sessionId = get().createSession();
-            existingSession = get().sessions.find((s) => s.id === sessionId)!;
-          }
-
+          const { sessionId, existingSession, nextTitle } = ensureActiveSession(trimmed);
           const history = buildHistory(existingSession.messages);
           const now = Date.now();
+
           const userMsg: ChatMessage = {
             id: createId('msg'),
             role: 'user',
@@ -369,17 +451,12 @@ export const useChatStore = create<ChatState>()(
             reasoningText: '',
           };
 
-          const shouldUpdateTitle =
-            existingSession.messages.length === 0 || existingSession.title === '新对话';
-
           set((state) => ({
             sessions: state.sessions.map((session) =>
               session.id === sessionId
                 ? {
                     ...session,
-                    title: shouldUpdateTitle
-                      ? buildSessionTitle(trimmed)
-                      : session.title,
+                    title: nextTitle,
                     updatedAt: now,
                     messages: [...session.messages, userMsg, assistantMsg],
                   }
@@ -395,6 +472,154 @@ export const useChatStore = create<ChatState>()(
             options?.showReasoning ?? true,
             options?.verify ?? true,
           );
+        },
+
+        sendVisualMessage: async ({
+          image,
+          mode,
+          question,
+          studentAnswer,
+          verify = true,
+        }) => {
+          if (get().isStreaming) {
+            get().stopGeneration();
+          }
+
+          const trimmedQ = question.trim();
+          const trimmedAns = (studentAnswer ?? '').trim();
+          const defaultLabel =
+            mode === 'photo-problem'
+              ? `拍题识别：${image.filename}`
+              : trimmedQ || `图解问答：${image.filename}`;
+
+          const userDisplayContent =
+            mode === 'photo-problem'
+              ? trimmedQ || '请识别图片中的题目内容'
+              : [
+                  trimmedQ || '请解析这张图片中的题目或知识点',
+                  trimmedAns ? `我的作答：${trimmedAns}` : '',
+                ]
+                  .filter(Boolean)
+                  .join('\n');
+
+          const { sessionId, nextTitle } = ensureActiveSession(defaultLabel);
+          const now = Date.now();
+          const startedAt = Date.now();
+
+          const storedAttachment: UploadedImageAttachment = {
+            imageId: image.imageId,
+            url: image.url,
+            filename: image.filename,
+          };
+
+          const userMsg: ChatMessage = {
+            id: createId('msg'),
+            role: 'user',
+            content: userDisplayContent,
+            attachments: [storedAttachment],
+            createdAt: now,
+          };
+          const assistantMsgId = createId('msg');
+          const assistantMsg: ChatMessage = {
+            id: assistantMsgId,
+            role: 'assistant',
+            content: '',
+            createdAt: now + 1,
+            isStreaming: true,
+            isVisualQuery: true,
+            thoughts: [
+              {
+                id: createId('thought'),
+                step: 'analysis',
+                title: mode === 'photo-problem' ? '图像题目识别' : '视觉理解与教材检索',
+                description:
+                  mode === 'photo-problem'
+                    ? '正在提取图片中的题干、选项与公式…'
+                    : '正在结合图片内容检索教材知识并核验…',
+                timestamp: now,
+              },
+            ],
+          };
+
+          set((state) => ({
+            isStreaming: true,
+            streamingMessageId: assistantMsgId,
+            sessions: state.sessions.map((session) =>
+              session.id === sessionId
+                ? {
+                    ...session,
+                    title: nextTitle,
+                    updatedAt: now,
+                    messages: [...session.messages, userMsg, assistantMsg],
+                  }
+                : session,
+            ),
+          }));
+
+          try {
+            if (mode === 'photo-problem') {
+              const res = await api.photoProblem({
+                image_id: image.imageId,
+                question: trimmedQ,
+              });
+              updateMessage(sessionId, assistantMsgId, (msg) => ({
+                ...msg,
+                isStreaming: false,
+                photoProblem: res.problem,
+                stage: res.problem?.stage || msg.stage,
+                content: res.problem?.question
+                  ? '已完成图片题目识别，可点击下方「一键解析此题」获取教材溯源与深度讲解。'
+                  : '未能从图片中识别出完整题干，请更换更清晰的图片重试。',
+                durationMs: Date.now() - startedAt,
+              }));
+            } else {
+              const res = await api.vqa({
+                image_id: image.imageId,
+                question: trimmedQ,
+                student_answer: trimmedAns,
+                verify,
+                top_k: 5,
+              });
+              const normalizedVer = normalizeVerification(res.verification);
+              const related = normalizeRelatedImages(res.related_images);
+              const totalMs = res.timings?.total_ms;
+
+              updateMessage(sessionId, assistantMsgId, (msg) => ({
+                ...msg,
+                isStreaming: false,
+                content: res.answer || '',
+                stage: res.stage,
+                sources: res.sources,
+                verification: normalizedVer,
+                analysis: res.analysis,
+                kgEnrichment: res.kg_enrichment,
+                timings: res.timings,
+                relatedImages: related.length > 0 ? related : undefined,
+                isDiagnosis: Boolean(res.is_diagnosis && res.diagnosis_info),
+                diagnosisInfo: res.diagnosis_info ?? null,
+                diagnosisRecordStatus: res.diagnosis_info ? 'idle' : undefined,
+                durationMs:
+                  typeof totalMs === 'number' && totalMs > 0
+                    ? totalMs
+                    : Date.now() - startedAt,
+              }));
+            }
+          } catch (err) {
+            const message =
+              err instanceof Error ? err.message : '图像解析请求失败，请稍后重试';
+            updateMessage(sessionId, assistantMsgId, (msg) => ({
+              ...msg,
+              isStreaming: false,
+              error: message,
+              durationMs: Date.now() - startedAt,
+            }));
+          } finally {
+            set((state) =>
+              state.streamingMessageId === assistantMsgId
+                ? { isStreaming: false, streamingMessageId: null }
+                : state,
+            );
+          }
         },
 
         regenerateMessage: async (assistantMessageId, options) => {
@@ -437,6 +662,8 @@ export const useChatStore = create<ChatState>()(
             isDiagnosis: false,
             diagnosisInfo: null,
             diagnosisRecordStatus: undefined,
+            relatedImages: undefined,
+            photoProblem: null,
           }));
 
           await runStreamForAssistant(
@@ -474,6 +701,13 @@ export const useChatStore = create<ChatState>()(
               diagnosisRecordStatus: 'error',
             }));
           }
+        },
+
+        markMessageFavorited: (sessionId, messageId, favorited) => {
+          updateMessage(sessionId, messageId, (msg) => ({
+            ...msg,
+            favorited,
+          }));
         },
       };
     },

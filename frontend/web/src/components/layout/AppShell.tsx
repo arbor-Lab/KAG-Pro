@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react';
 import { useChatStore } from '../../stores/chatStore';
 import { useUiStore } from '../../stores/uiStore';
 import { ChatCanvas } from '../chat/ChatCanvas';
-import { WorkspacePlaceholder } from '../workspace/WorkspacePlaceholder';
+import { ImageLightbox } from '../multimodal/ImageLightbox';
+import { KnowledgeGraphView } from '../workspace/KnowledgeGraphView';
+import { MasteryReportView } from '../workspace/MasteryReportView';
+import { PapersFavoritesView } from '../workspace/PapersFavoritesView';
 import { Sidebar } from './Sidebar';
 import { SupportingPane } from './SupportingPane';
 import { TopBar } from './TopBar';
@@ -55,12 +58,16 @@ export function AppShell() {
     return latestInspectableMessage;
   }, [activeSession, inspectedMessageId, latestInspectableMessage]);
 
-  const handleAskEntity = (entityName: string) => {
+  const handleAskInChat = (prompt: string) => {
     setActiveView('chat');
-    void sendMessage(`请详细讲解「${entityName}」的核心定义、前置联系及常见易错点。`, {
+    void sendMessage(prompt, {
       showReasoning,
       verify: true,
     });
+  };
+
+  const handleAskEntity = (entityName: string) => {
+    handleAskInChat(`请详细讲解「${entityName}」的核心定义、前置联系及常见易错点。`);
   };
 
   return (
@@ -90,14 +97,18 @@ export function AppShell() {
                 onAskEntity={handleAskEntity}
               />
             </>
+          ) : activeView === 'knowledge-graph' ? (
+            <KnowledgeGraphView onAskQuestion={handleAskInChat} />
+          ) : activeView === 'mastery' ? (
+            <MasteryReportView onAskQuestion={handleAskInChat} />
           ) : (
-            <WorkspacePlaceholder
-              view={activeView}
-              onBackToChat={() => setActiveView('chat')}
-            />
+            <PapersFavoritesView />
           )}
         </main>
       </div>
+
+      {/* Global Lightbox for uploaded & proactive images */}
+      <ImageLightbox />
     </div>
   );
 }

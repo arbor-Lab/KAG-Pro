@@ -97,6 +97,7 @@ export interface PipelineTimings {
   kg_ms?: number;
   llm_ms?: number;
   verifier_ms?: number;
+  vlm_extract_ms?: number;
   total_ms?: number;
   [key: string]: number | undefined;
 }
@@ -134,6 +135,40 @@ export interface VisualQueryRequest {
   verify?: boolean;
 }
 
+export interface ProactiveImageItem {
+  image_id: string;
+  url: string;
+  caption: string;
+  source: string;
+  score: number;
+}
+
+export interface SearchImagesByTextRequest {
+  query: string;
+  subject?: string;
+  top_k?: number;
+  min_score?: number;
+}
+
+export interface SearchImagesByTextResponse {
+  images: ProactiveImageItem[];
+}
+
+export interface PhotoProblemData {
+  question: string;
+  options?: string[];
+  subject?: string;
+  stage?: string;
+  conditions?: string[];
+  type?: string;
+  raw?: string;
+}
+
+export interface PhotoProblemResponse {
+  success: boolean;
+  problem: PhotoProblemData;
+}
+
 export interface VisualQueryResponse extends QueryResponse {
   related_images?: Array<Record<string, unknown>>;
   image_analysis?: Record<string, unknown>;
@@ -165,6 +200,133 @@ export interface RecordAnswerResponse {
   knowledge_point: string;
   record: Record<string, unknown>;
 }
+
+// ---- Workspace domain types ----
+
+export type KnowledgeTreeData = Record<string, Record<string, string[]>>;
+
+export interface KgSearchEntity {
+  id: string;
+  name: string;
+  type?: string;
+  subject?: string;
+  stage?: string;
+  description?: string;
+}
+
+export interface KgSearchResultItem {
+  entity: KgSearchEntity;
+  prerequisites: string[];
+  common_mistakes: string[];
+}
+
+export interface KgSearchResponse {
+  results: KgSearchResultItem[];
+}
+
+export interface MasteryEntry {
+  p_know: number;
+  mastery: string;
+}
+
+export interface MasteryHistoryEntry {
+  knowledge_point?: string;
+  correct?: boolean;
+  p_know_after?: number;
+  timestamp?: string;
+}
+
+export interface MasteryResponse {
+  knowledge: Record<string, MasteryEntry>;
+  history: MasteryHistoryEntry[];
+}
+
+export interface ErrorHistoryItem {
+  question: string;
+  knowledge_point: string;
+  error_type: string;
+  student_answer?: string;
+  correct_answer?: string;
+  hint?: string;
+  feedback?: string;
+  timestamp?: string;
+}
+
+export interface ErrorHistoryResponse {
+  errors: ErrorHistoryItem[];
+}
+
+export interface QuestionTypeItem {
+  type: string;
+  count: number;
+}
+
+export interface PaperQuestion {
+  id: number;
+  type: string;
+  question: string;
+  answer: string;
+  analysis: string;
+  difficulty: string;
+}
+
+export interface GeneratePaperRequest {
+  stage: string;
+  subject: string;
+  topics: string[];
+  count: number;
+  difficulty: string;
+  question_types?: QuestionTypeItem[];
+  allocations?: Array<Record<string, unknown>>;
+}
+
+export interface ExamPaper {
+  id?: string;
+  title: string;
+  stage: string;
+  subject: string;
+  topics: string[];
+  difficulty: string;
+  question_types?: QuestionTypeItem[];
+  count: number;
+  questions: PaperQuestion[];
+  created_at?: string;
+}
+
+export interface PaperSummary {
+  id: string;
+  title: string;
+  stage: string;
+  subject: string;
+  difficulty: string;
+  count: number;
+  created_at: string;
+}
+
+export interface FavoriteSaveRequest {
+  type: string;
+  title?: string;
+  content: Record<string, unknown>;
+  subject?: string;
+  stage?: string;
+  knowledge_point?: string;
+}
+
+export interface FavoriteSummary {
+  id: string;
+  type: string;
+  title: string;
+  subject: string;
+  stage: string;
+  knowledge_point: string;
+  created_at: string;
+}
+
+export interface FavoriteDetail extends FavoriteSummary {
+  content: Record<string, unknown>;
+}
+
+// ---- SSE events ----
 
 export type ThoughtStepType =
   | 'analysis'
@@ -256,4 +418,47 @@ export function normalizeVerification(
     low_confidence: raw.low_confidence,
     from_cache: Boolean(raw.from_cache),
   };
+}
+
+export function normalizeRelatedImages(
+  raw?: Array<Record<string, unknown>> | null,
+): ProactiveImageItem[] {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+
+  const out: ProactiveImageItem[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const meta =
+      item.metadata && typeof item.metadata === 'object'
+        ? (item.metadata as Record<string, unknown>)
+        : {};
+    const imagePath = String(item.image_path ?? meta.image_path ?? '');
+    const stemFromPath = imagePath
+      ? imagePath.split('/').pop()?.replace(/\.[^.]+$/, '') ?? ''
+      : '';
+    const imageId = String(item.image_id ?? item.id ?? stemFromPath).trim();
+    const url = String(
+      item.url ?? (imageId ? `/api/images/${encodeURIComponent(imageId)}/file` : ''),
+    ).trim();
+    if (!url) continue;
+
+    const caption = String(
+      item.caption ??
+        meta.caption ??
+        meta.description ??
+        item.description ??
+        '相关教材配图',
+    );
+    const source = String(item.source ?? meta.source ?? meta.subject ?? '教材图库');
+    const score = typeof item.score === 'number' ? item.score : 0;
+
+    out.push({
+      image_id: imageId || url,
+      url,
+      caption,
+      source,
+      score,
+    });
+  }
+  return out;
 }

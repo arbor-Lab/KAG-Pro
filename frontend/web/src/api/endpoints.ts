@@ -3,12 +3,25 @@
  */
 
 import type {
+  ErrorHistoryResponse,
+  ExamPaper,
+  FavoriteDetail,
+  FavoriteSaveRequest,
+  FavoriteSummary,
+  GeneratePaperRequest,
   HealthV2Response,
   ImageUploadResponse,
+  KgSearchResponse,
+  KnowledgeTreeData,
+  MasteryResponse,
+  PaperSummary,
+  PhotoProblemResponse,
   QueryRequest,
   QueryResponse,
   RecordAnswerRequest,
   RecordAnswerResponse,
+  SearchImagesByTextRequest,
+  SearchImagesByTextResponse,
   VisualQueryRequest,
   VisualQueryResponse,
 } from '../types/api';
@@ -29,7 +42,10 @@ export const api = {
     }),
   queryStream: streamQuery,
 
-  // Multimodal & VQA (PR-2 integration ready)
+  // Multimodal, Image Serving & Proactive Visual Attachment
+  getImageFileUrl: (imageId: string) =>
+    `/api/images/${encodeURIComponent(imageId)}/file`,
+
   uploadImage: (file: File, description = '', metadata?: Record<string, unknown>) => {
     const form = new FormData();
     form.append('file', file);
@@ -50,23 +66,28 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(req),
     }),
+  searchImagesByText: (req: SearchImagesByTextRequest) =>
+    apiFetch<SearchImagesByTextResponse>('/api/search-images-by-text', {
+      method: 'POST',
+      body: JSON.stringify({
+        query: req.query,
+        subject: req.subject ?? '',
+        top_k: req.top_k ?? 3,
+        min_score: req.min_score ?? 0.28,
+      }),
+    }),
   listImages: () =>
     apiFetch<{ images: Array<Record<string, unknown>> }>('/api/images'),
   photoProblem: (req: VisualQueryRequest) =>
-    apiFetch<{ success: boolean; problem: Record<string, unknown> }>(
-      '/api/v2/photo-problem',
-      {
-        method: 'POST',
-        body: JSON.stringify(req),
-      },
-    ),
+    apiFetch<PhotoProblemResponse>('/api/v2/photo-problem', {
+      method: 'POST',
+      body: JSON.stringify(req),
+    }),
 
   // Knowledge Graph & Tree
-  knowledgeTree: () => apiFetch<Record<string, unknown>>('/api/knowledge-tree'),
+  knowledgeTree: () => apiFetch<KnowledgeTreeData>('/api/knowledge-tree'),
   kgSearch: (q: string) =>
-    apiFetch<{ results: Array<Record<string, unknown>> }>(
-      `/api/v2/kg/search?q=${encodeURIComponent(q)}`,
-    ),
+    apiFetch<KgSearchResponse>(`/api/v2/kg/search?q=${encodeURIComponent(q)}`),
 
   // Learning Mastery & Error History
   recordAnswer: (req: RecordAnswerRequest) =>
@@ -74,24 +95,20 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(req),
     }),
-  mastery: () =>
-    apiFetch<{ knowledge: Record<string, unknown>; history: Array<Record<string, unknown>> }>(
-      '/api/v2/mastery',
-    ),
-  errorHistory: () =>
-    apiFetch<{ errors: Array<Record<string, unknown>> }>('/api/v2/error-history'),
+  mastery: () => apiFetch<MasteryResponse>('/api/v2/mastery'),
+  errorHistory: () => apiFetch<ErrorHistoryResponse>('/api/v2/error-history'),
 
   // Papers
-  generatePaper: (payload: Record<string, unknown>) =>
-    apiFetch<Record<string, unknown>>('/api/generate-paper', {
+  generatePaper: (payload: GeneratePaperRequest) =>
+    apiFetch<ExamPaper>('/api/generate-paper', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
-  listPapers: () => apiFetch<Array<Record<string, unknown>>>('/api/papers'),
+  listPapers: () => apiFetch<PaperSummary[]>('/api/papers'),
   getPaper: (paperId: string) =>
-    apiFetch<Record<string, unknown>>(`/api/papers/${encodeURIComponent(paperId)}`),
-  savePaper: (payload: Record<string, unknown>) =>
-    apiFetch<Record<string, unknown>>('/api/papers', {
+    apiFetch<ExamPaper>(`/api/papers/${encodeURIComponent(paperId)}`),
+  savePaper: (payload: ExamPaper) =>
+    apiFetch<ExamPaper>('/api/papers', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -107,12 +124,12 @@ export const api = {
     if (params?.subject) query.set('subject', params.subject);
     if (params?.knowledge_point) query.set('knowledge_point', params.knowledge_point);
     const qs = query.toString();
-    return apiFetch<Array<Record<string, unknown>>>(`/api/favorites${qs ? `?${qs}` : ''}`);
+    return apiFetch<FavoriteSummary[]>(`/api/favorites${qs ? `?${qs}` : ''}`);
   },
   getFavorite: (itemId: string) =>
-    apiFetch<Record<string, unknown>>(`/api/favorites/${encodeURIComponent(itemId)}`),
-  saveFavorite: (payload: Record<string, unknown>) =>
-    apiFetch<Record<string, unknown>>('/api/favorites', {
+    apiFetch<FavoriteDetail>(`/api/favorites/${encodeURIComponent(itemId)}`),
+  saveFavorite: (payload: FavoriteSaveRequest) =>
+    apiFetch<FavoriteDetail>('/api/favorites', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

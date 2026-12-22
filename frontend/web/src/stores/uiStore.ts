@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { SupportingPaneTab, WorkspaceView } from '../types/chat';
+import type {
+  LightboxImageItem,
+  SupportingPaneTab,
+  WorkspaceView,
+} from '../types/chat';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -14,6 +18,8 @@ export interface UiState {
   supportingPaneTab: SupportingPaneTab;
   inspectedMessageId: string | null;
   highlightedSourceIndex: number | null;
+  lightboxImages: LightboxImageItem[];
+  lightboxIndex: number;
 
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
@@ -30,6 +36,9 @@ export interface UiState {
   ) => void;
   setSupportingPaneTab: (tab: SupportingPaneTab) => void;
   closeSupportingPane: () => void;
+  openLightbox: (images: LightboxImageItem[], startIndex?: number) => void;
+  setLightboxIndex: (index: number) => void;
+  closeLightbox: () => void;
 }
 
 function applyThemeToDocument(theme: ThemeMode) {
@@ -54,6 +63,8 @@ export const useUiStore = create<UiState>()(
       supportingPaneTab: 'sources',
       inspectedMessageId: null,
       highlightedSourceIndex: null,
+      lightboxImages: [],
+      lightboxIndex: 0,
 
       setTheme: (theme) => {
         applyThemeToDocument(theme);
@@ -98,6 +109,29 @@ export const useUiStore = create<UiState>()(
         set({
           supportingPaneOpen: false,
           highlightedSourceIndex: null,
+        }),
+
+      openLightbox: (images, startIndex = 0) => {
+        if (!images.length) return;
+        const clamped = Math.max(0, Math.min(startIndex, images.length - 1));
+        set({
+          lightboxImages: images,
+          lightboxIndex: clamped,
+        });
+      },
+
+      setLightboxIndex: (index) =>
+        set((state) => ({
+          lightboxIndex: Math.max(
+            0,
+            Math.min(index, Math.max(0, state.lightboxImages.length - 1)),
+          ),
+        })),
+
+      closeLightbox: () =>
+        set({
+          lightboxImages: [],
+          lightboxIndex: 0,
         }),
     }),
     {

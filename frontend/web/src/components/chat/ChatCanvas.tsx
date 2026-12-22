@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { api } from '../../api/endpoints';
 import { useChatStore } from '../../stores/chatStore';
 import { useUiStore } from '../../stores/uiStore';
-import type { SupportingPaneTab } from '../../types/chat';
-import { ComposerBar } from './ComposerBar';
+import type { ChatMessage, SupportingPaneTab } from '../../types/chat';
+import { ComposerBar, type ComposerVisualSubmit } from './ComposerBar';
 import { EmptyWelcome } from './EmptyWelcome';
 import { MessageBubble } from './MessageBubble';
 
@@ -16,13 +17,16 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   const activeSessionId = useChatStore((s) => s.activeSessionId);
   const isStreaming = useChatStore((s) => s.isStreaming);
   const sendMessage = useChatStore((s) => s.sendMessage);
+  const sendVisualMessage = useChatStore((s) => s.sendVisualMessage);
   const stopGeneration = useChatStore((s) => s.stopGeneration);
   const regenerateMessage = useChatStore((s) => s.regenerateMessage);
   const recordDiagnosisAnswer = useChatStore((s) => s.recordDiagnosisAnswer);
+  const markMessageFavorited = useChatStore((s) => s.markMessageFavorited);
 
   const showReasoning = useUiStore((s) => s.showReasoning);
   const toggleShowReasoning = useUiStore((s) => s.toggleShowReasoning);
   const openSupportingPane = useUiStore((s) => s.openSupportingPane);
+  const openLightbox = useUiStore((s) => s.openLightbox);
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) ?? null;
   const messages = activeSession?.messages ?? [];
@@ -47,11 +51,23 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
     messages[messages.length - 1]?.content,
     messages[messages.length - 1]?.reasoningText,
     messages[messages.length - 1]?.thoughts?.length,
+    messages[messages.length - 1]?.relatedImages?.length,
   ]);
 
   const handleSend = (text: string) => {
     stickToBottomRef.current = true;
     void sendMessage(text, { showReasoning, verify: true });
+  };
+
+  const handleSendVisual = (payload: ComposerVisualSubmit) => {
+    stickToBottomRef.current = true;
+    void sendVisualMessage({
+      image: payload.image,
+      mode: payload.mode,
+      question: payload.question,
+      studentAnswer: payload.studentAnswer,
+      verify: true,
+    });
   };
 
   const handleRegenerate = (messageId: string) => {
@@ -76,6 +92,39 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
     void recordDiagnosisAnswer(activeSession.id, messageId, knowledgePoint, correct);
   };
 
+  const handleFavoriteMessage = async (assistantMsg: ChatMessage) => {
+    if (!activeSession) return;
+    const idx = activeSession.messages.findIndex((m) => m.id === assistantMsg.id);
+    let questionText = activeSession.title;
+    for (let i = idx - 1; i >= 0; i -= 1) {
+      if (activeSession.messages[i].role === 'user') {
+        questionText = activeSession.messages[i].content;
+        break;
+      }
+    }
+
+    const favType = assistantMsg.isDiagnosis ? 'diagnosis' : 'qa';
+    const title =
+      questionText.length > 48 ? `${questionText.slice(0, 48)}…` : questionText;
+
+    await api.saveFavorite({
+      type: favType,
+      title,
+      stage: assistantMsg.stage || '',
+      subject: String(assistantMsg.analysis?.subject || ''),
+      knowledge_point:
+        assistantMsg.diagnosisInfo?.knowledge_point ||
+        String(assistantMsg.analysis?.knowledge_module || ''),
+      content: {
+        question: questionText,
+        answer: assistantMsg.content,
+        diagnosis: assistantMsg.diagnosisInfo ?? undefined,
+        sources: assistantMsg.sources ?? [],
+      },
+    });
+    markMessageFavorited(activeSession.id, assistantMsg.id, true);
+  };
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Scrollable reading region */}
@@ -96,6 +145,9 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
                 onRegenerate={handleRegenerate}
                 onOpenInspector={handleOpenInspector}
                 onRecordDiagnosisAnswer={handleRecordDiagnosis}
+                onOpenLightbox={openLightbox}
+                onSolveProblem={handleSend}
+                onFavoriteMessage={handleFavoriteMessage}
               />
             ))}
           </div>
@@ -108,6 +160,7 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
         showReasoning={showReasoning}
         onToggleReasoning={toggleShowReasoning}
         onSend={handleSend}
+        onSendVisual={handleSendVisual}
         onStop={stopGeneration}
         draftText={draftPrompt}
         onClearDraft={onClearDraftPrompt}

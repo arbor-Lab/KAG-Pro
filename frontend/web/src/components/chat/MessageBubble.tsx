@@ -9,8 +9,15 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Star,
 } from 'lucide-react';
-import type { ChatMessage, SupportingPaneTab } from '../../types/chat';
+import type {
+  ChatMessage,
+  LightboxImageItem,
+  SupportingPaneTab,
+} from '../../types/chat';
+import { PhotoProblemCard } from '../multimodal/PhotoProblemCard';
+import { ProactiveImageStrip } from '../multimodal/ProactiveImageStrip';
 import { DiagnosisCard } from './DiagnosisCard';
 import { MarkdownRenderer } from './MarkdownRenderer';
 import { ReasoningTraceAccordion } from './ReasoningTraceAccordion';
@@ -29,6 +36,9 @@ interface MessageBubbleProps {
     knowledgePoint: string,
     correct: boolean,
   ) => void;
+  onOpenLightbox: (images: LightboxImageItem[], startIndex?: number) => void;
+  onSolveProblem: (prompt: string) => void;
+  onFavoriteMessage: (message: ChatMessage) => Promise<void>;
 }
 
 export function MessageBubble({
@@ -37,21 +47,59 @@ export function MessageBubble({
   onRegenerate,
   onOpenInspector,
   onRecordDiagnosisAnswer,
+  onOpenLightbox,
+  onSolveProblem,
+  onFavoriteMessage,
 }: MessageBubbleProps) {
   const [copied, setCopied] = useState(false);
+  const [favoriting, setFavoriting] = useState(false);
+  const [favoriteHint, setFavoriteHint] = useState<string | null>(null);
 
   if (message.role === 'user') {
+    const attachments = message.attachments ?? [];
+    const lightboxList: LightboxImageItem[] = attachments.map((att) => ({
+      url: att.url,
+      caption: att.filename,
+      source: '已上传图片',
+    }));
+
     return (
-      <div className="flex justify-end py-2">
-        <div
-          className="max-w-[85%] rounded-[var(--radius-xl)] rounded-br-[var(--radius-xs)] px-4 py-2.5 text-[15.5px] leading-[1.65] whitespace-pre-wrap break-words sm:max-w-[78%]"
-          style={{
-            backgroundColor: 'var(--bg-user-bubble)',
-            color: 'var(--text-primary)',
-          }}
-        >
-          {message.content}
-        </div>
+      <div className="flex flex-col items-end gap-2 py-2">
+        {attachments.length > 0 ? (
+          <div className="flex flex-wrap justify-end gap-2">
+            {attachments.map((att, idx) => (
+              <button
+                key={`${att.imageId}-${idx}`}
+                type="button"
+                onClick={() => onOpenLightbox(lightboxList, idx)}
+                className="overflow-hidden rounded-[var(--radius-md)] border transition-opacity hover:opacity-90"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  backgroundColor: 'var(--bg-surface)',
+                }}
+                aria-label={`预览上传图片 ${att.filename}`}
+              >
+                <img
+                  src={att.url}
+                  alt={att.filename}
+                  className="h-28 max-w-[220px] object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        {message.content ? (
+          <div
+            className="max-w-[85%] rounded-[var(--radius-xl)] rounded-br-[var(--radius-xs)] px-4 py-2.5 text-[15.5px] leading-[1.65] whitespace-pre-wrap break-words sm:max-w-[78%]"
+            style={{
+              backgroundColor: 'var(--bg-user-bubble)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            {message.content}
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -64,6 +112,22 @@ export function MessageBubble({
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Clipboard unavailable
+    }
+  };
+
+  const handleFavorite = async () => {
+    if (favoriting || message.favorited) return;
+    setFavoriting(true);
+    setFavoriteHint(null);
+    try {
+      await onFavoriteMessage(message);
+      setFavoriteHint('已加入收藏');
+      window.setTimeout(() => setFavoriteHint(null), 2200);
+    } catch {
+      setFavoriteHint('收藏失败');
+      window.setTimeout(() => setFavoriteHint(null), 2200);
+    } finally {
+      setFavoriting(false);
     }
   };
 
@@ -100,7 +164,7 @@ export function MessageBubble({
 
   return (
     <article className="py-4" aria-label="助教回答">
-      {/* Assistant header meta (subtle editorial identity) */}
+      {/* Assistant header meta */}
       <div className="mb-2 flex items-center gap-2">
         <div
           className="flex h-6 w-6 items-center justify-center rounded-[var(--radius-full)] border"
@@ -157,7 +221,7 @@ export function MessageBubble({
         timings={message.timings}
       />
 
-      {/* Answer editorial body (bubble-free full-width reading stream) */}
+      {/* Answer editorial body */}
       {message.content ? (
         <MarkdownRenderer
           content={message.content}
@@ -171,12 +235,18 @@ export function MessageBubble({
         </p>
       )}
 
+      {/* Photo problem extraction card */}
+      {message.photoProblem ? (
+        <PhotoProblemCard
+          problem={message.photoProblem}
+          isBusy={isBusy}
+          onSolveProblem={onSolveProblem}
+        />
+      ) : null}
+
       {/* Aborted note when partial text exists */}
       {message.aborted && message.content ? (
-        <p
-          className="mt-2 text-xs"
-          style={{ color: 'var(--text-tertiary)' }}
-        >
+        <p className="mt-2 text-xs" style={{ color: 'var(--text-tertiary)' }}>
           已按你的要求停止生成，以上为已输出内容。
         </p>
       ) : null}
@@ -189,6 +259,14 @@ export function MessageBubble({
           onRecordAnswer={(kp, correct) =>
             onRecordDiagnosisAnswer(message.id, kp, correct)
           }
+        />
+      ) : null}
+
+      {/* Proactive / VQA related images strip (above action bar; silent when empty) */}
+      {!message.isStreaming ? (
+        <ProactiveImageStrip
+          images={message.relatedImages}
+          onOpenLightbox={onOpenLightbox}
         />
       ) : null}
 
@@ -248,19 +326,45 @@ export function MessageBubble({
             </button>
           ) : null}
 
-          <button
-            type="button"
-            disabled={isBusy}
-            onClick={() => onRegenerate(message.id)}
-            className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs transition-colors hover:bg-[var(--bg-surface-hover)] disabled:opacity-50"
-            style={{ color: 'var(--text-secondary)' }}
-            aria-label="重新生成"
-          >
-            <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>重新生成</span>
-          </button>
+          {message.content ? (
+            <button
+              type="button"
+              disabled={favoriting}
+              onClick={() => void handleFavorite()}
+              aria-label={message.favorited ? '已收藏' : '收藏回答'}
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs transition-colors hover:bg-[var(--bg-surface-hover)] disabled:opacity-60"
+              style={{
+                color: message.favorited
+                  ? 'var(--status-warning)'
+                  : 'var(--text-secondary)',
+              }}
+            >
+              <Star
+                className="h-3.5 w-3.5"
+                strokeWidth={1.75}
+                fill={message.favorited ? 'currentColor' : 'none'}
+              />
+              <span>
+                {favoriteHint || (message.favorited ? '已收藏' : '收藏')}
+              </span>
+            </button>
+          ) : null}
 
-          {(sourcesCount > 0 || kgCount > 0 || verification || message.timings) ? (
+          {!message.isVisualQuery ? (
+            <button
+              type="button"
+              disabled={isBusy}
+              onClick={() => onRegenerate(message.id)}
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs transition-colors hover:bg-[var(--bg-surface-hover)] disabled:opacity-50"
+              style={{ color: 'var(--text-secondary)' }}
+              aria-label="重新生成"
+            >
+              <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>重新生成</span>
+            </button>
+          ) : null}
+
+          {sourcesCount > 0 || kgCount > 0 || verification || message.timings ? (
             <span
               className="mx-1 h-3.5 w-px"
               style={{ backgroundColor: 'var(--border-default)' }}
@@ -279,7 +383,11 @@ export function MessageBubble({
                 color: 'var(--text-secondary)',
               }}
             >
-              <BookOpen className="h-3.5 w-3.5" style={{ color: 'var(--accent-primary)' }} strokeWidth={1.75} />
+              <BookOpen
+                className="h-3.5 w-3.5"
+                style={{ color: 'var(--accent-primary)' }}
+                strokeWidth={1.75}
+              />
               <span className="tabular-nums">教材溯源 ({sourcesCount})</span>
             </button>
           ) : null}
@@ -295,7 +403,11 @@ export function MessageBubble({
                 color: 'var(--text-secondary)',
               }}
             >
-              <GitBranch className="h-3.5 w-3.5" style={{ color: 'var(--accent-primary)' }} strokeWidth={1.75} />
+              <GitBranch
+                className="h-3.5 w-3.5"
+                style={{ color: 'var(--accent-primary)' }}
+                strokeWidth={1.75}
+              />
               <span className="tabular-nums">知识图谱 ({kgCount})</span>
             </button>
           ) : null}
