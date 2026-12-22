@@ -27,12 +27,11 @@ const NAV_VIEWS: Array<{
   id: WorkspaceView;
   label: string;
   icon: typeof MessageSquare;
-  badge?: string;
 }> = [
   { id: 'chat', label: '智能问答', icon: MessageSquare },
-  { id: 'knowledge-graph', label: '知识图谱', icon: GitBranch, badge: 'PR-2' },
-  { id: 'mastery', label: '学情与错题本', icon: GraduationCap, badge: 'PR-2' },
-  { id: 'papers-favorites', label: '组卷与收藏', icon: FileSpreadsheet, badge: 'PR-2' },
+  { id: 'knowledge-graph', label: '知识图谱', icon: GitBranch },
+  { id: 'mastery', label: '学情与错题本', icon: GraduationCap },
+  { id: 'papers-favorites', label: '组卷与收藏', icon: FileSpreadsheet },
 ];
 
 export function Sidebar() {
@@ -337,18 +336,6 @@ export function Sidebar() {
                     <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     {!collapsed ? <span className="truncate">{item.label}</span> : null}
                   </span>
-                  {!collapsed && item.badge ? (
-                    <span
-                      className="rounded-[var(--radius-xs)] border px-1.5 py-0.5 text-[10.5px]"
-                      style={{
-                        backgroundColor: 'var(--bg-elevated)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-tertiary)',
-                      }}
-                    >
-                      即将开放
-                    </span>
-                  ) : null}
                 </button>
               </li>
             );
