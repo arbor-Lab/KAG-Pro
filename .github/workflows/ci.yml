@@ -36,7 +36,7 @@ jobs:
   benchmark:
     runs-on: ubuntu-latest
     needs: lint-and-test
-    if: github.event_name == 'pull_request' && secrets.OPENAI_API_KEY != ''
+    if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v4
 
@@ -59,4 +59,8 @@ jobs:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
-          python benchmarks/run_benchmark.py --max-questions 10 --output data/benchmark_results.json
+                  if [ -n "$OPENAI_API_KEY" ]; then
+             python benchmarks/run_benchmark.py --max-questions 10 --output data/benchmark_results.json
+           else
+             echo "OPENAI_API_KEY is not set; skipping regression benchmark."
+           fi
