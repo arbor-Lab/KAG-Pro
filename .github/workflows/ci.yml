@@ -59,8 +59,9 @@ jobs:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
-                  if [ -n "$OPENAI_API_KEY" ]; then
-             python benchmarks/run_benchmark.py --max-questions 10 --output data/benchmark_results.json
-           else
-             echo "OPENAI_API_KEY is not set; skipping regression benchmark."
-           fi
+          if [ -n "$OPENAI_API_KEY" ]; then
+            python benchmarks/run_benchmark.py --max-questions 10 --output data/benchmark_results.json
+          else
+            echo "OPENAI_API_KEY is not set; skipping regression benchmark."
+          fi
+
