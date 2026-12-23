@@ -32,7 +32,15 @@ multimodal = [
 ]
 clip-embed = ["clip>=1.0", "torchvision>=0.16"]
 faiss = ["faiss-cpu>=1.8"]
-dev = ["pytest>=8.0", "pytest-cov>=6.0", "ruff>=0.5", "pre-commit>=3.6"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.5",
+    "pre-commit>=3.6",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "httpx>=0.27",
+]
 all = ["kag-pro[server,local-embed,multimodal,clip-embed,faiss,dev]"]
 
 [tool.setuptools.packages.find]

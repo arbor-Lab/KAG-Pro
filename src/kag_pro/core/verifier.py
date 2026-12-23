@@ -24,7 +24,6 @@ import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from kag_pro.core.embedder import Embedder
 from kag_pro.core.vector_store import VectorStore
 from kag_pro.utils.config import get_config
 
@@ -79,7 +78,6 @@ class FactualVerifier:
     ):
         config = get_config()
         self._store = vector_store
-        self._embedder = Embedder()
         self._threshold = threshold
         self._generator = generator
         self._judge_mode = judge_mode or config["verifier_judge_mode"]

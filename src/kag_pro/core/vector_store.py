@@ -52,7 +52,7 @@ class VectorStore:
 
         return wrapper
 
-    def __init__(self, persist_dir: str | None = None):
+    def __init__(self, persist_dir: str | None = None, embedder: Embedder | None = None):
         config = get_config()
         persist_path = persist_dir or config["chroma_persist_dir"]
         if not Path(persist_path).is_absolute():
@@ -62,7 +62,7 @@ class VectorStore:
             path=persist_path,
             settings=Settings(anonymized_telemetry=False),
         )
-        self._embedder = Embedder()
+        self._embedder_instance = embedder
         self._collection = self._client.get_or_create_collection(
             name=self.COLLECTION_NAME,
             metadata={"hnsw:space": "cosine"},
@@ -163,9 +163,20 @@ class VectorStore:
             for doc_id, text, meta in zip(ids, docs, metas)
         ]
 
+    @property
+    def _embedder(self) -> Embedder:
+        if self._embedder_instance is None:
+            self._embedder_instance = Embedder()
+        return self._embedder_instance
+
+    @_embedder.setter
+    def _embedder(self, value: Embedder | None) -> None:
+        self._embedder_instance = value
+
     def clear_embedder_cache(self) -> None:
         """Clear the underlying Embedder LRU cache (useful for cold-start latency benchmarks)."""
-        self._embedder.clear_cache()
+        if self._embedder_instance is not None:
+            self._embedder_instance.clear_cache()
 
     @_retry_on_stale
     def count(self) -> int:

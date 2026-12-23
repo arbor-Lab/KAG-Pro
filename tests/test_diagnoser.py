@@ -1,10 +1,30 @@
 """Tests for ErrorDiagnoser (integration with vector store)."""
 
+import hashlib
 import tempfile
 
 from kag_pro.core.loader import Document
 from kag_pro.core.vector_store import VectorStore
 from kag_pro.diagnosis.diagnoser import ErrorDiagnoser
+
+
+class _StubEmbedder:
+    """离线替身：确定性字符哈希向量，避免单测依赖外部 Embedding API 或本地模型权重。"""
+
+    def embed(self, text: str) -> list[float]:
+        vec = [0.0] * 8
+        for ch in text:
+            vec[ord(ch) % 8] += 1.0
+        if not any(vec):
+            vec[0] = 1.0
+        return vec
+
+    def embed_batch(self, texts: list[str]) -> list[list[float]]:
+        return [self.embed(t) for t in texts]
+
+    @staticmethod
+    def text_hash(text: str) -> str:
+        return hashlib.md5(text.encode("utf-8")).hexdigest()
 
 
 class _StubGenerator:
@@ -19,7 +39,7 @@ class TestErrorDiagnoser:
     def test_diagnose_returns_all_fields(self):
         # Setup: create a minimal vector store with math content
         with tempfile.TemporaryDirectory() as tmpdir:
-            store = VectorStore(persist_dir=tmpdir)
+            store = VectorStore(persist_dir=tmpdir, embedder=_StubEmbedder())
             doc = Document(
                 text="一元二次方程的求根公式：x = (-b ± √(b²-4ac)) / 2a。当判别式大于0时有两个不相等的实数根。",
                 metadata={"source": "algebra.txt"},
@@ -41,7 +61,7 @@ class TestErrorDiagnoser:
 
     def test_diagnose_with_empty_store(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            store = VectorStore(persist_dir=tmpdir)
+            store = VectorStore(persist_dir=tmpdir, embedder=_StubEmbedder())
             diagnoser = ErrorDiagnoser(vector_store=store, generator=_StubGenerator())
             result = diagnoser.diagnose(
                 question="1+1=?",
