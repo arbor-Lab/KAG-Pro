@@ -1,0 +1,162 @@
+{
+  "AUDIT-001": {
+    "variant": "rag_kg_ppr",
+    "id": "chn_008",
+    "judge_label": "拒答",
+    "judge_score": 0.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-002": {
+    "variant": "rag_kg_ppr",
+    "id": "unans_004",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-003": {
+    "variant": "kag_pro_full",
+    "id": "oly_006",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-004": {
+    "variant": "naive_rag",
+    "id": "chem_010",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-005": {
+    "variant": "kag_pro_full",
+    "id": "chn_008",
+    "judge_label": "拒答",
+    "judge_score": 0.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-006": {
+    "variant": "rag_kg_ppr",
+    "id": "bio_003",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-007": {
+    "variant": "kag_pro_full",
+    "id": "sci_006",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-008": {
+    "variant": "naive_rag",
+    "id": "eng_002",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-009": {
+    "variant": "pure_llm",
+    "id": "unans_007",
+    "judge_label": "错误",
+    "judge_score": 0.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-010": {
+    "variant": "naive_rag",
+    "id": "bio_003",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-011": {
+    "variant": "naive_rag",
+    "id": "chn_003",
+    "judge_label": "拒答",
+    "judge_score": 0.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-012": {
+    "variant": "pure_llm",
+    "id": "oly_004",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-013": {
+    "variant": "kag_pro_full",
+    "id": "phys_011",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-014": {
+    "variant": "pure_llm",
+    "id": "oly_006",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-015": {
+    "variant": "naive_rag",
+    "id": "sci_006",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-016": {
+    "variant": "kag_pro_full",
+    "id": "bio_003",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-017": {
+    "variant": "rag_kg_ppr",
+    "id": "chem_008",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-018": {
+    "variant": "pure_llm",
+    "id": "sci_006",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-019": {
+    "variant": "rag_kg_ppr",
+    "id": "sci_005",
+    "judge_label": "部分正确",
+    "judge_score": 0.5,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  },
+  "AUDIT-020": {
+    "variant": "pure_llm",
+    "id": "chem_003",
+    "judge_label": "正确",
+    "judge_score": 1.0,
+    "cross_judge_label": null,
+    "cross_judge_score": null
+  }
+}
