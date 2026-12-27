@@ -3,9 +3,11 @@
 import hashlib
 import tempfile
 
+import pytest
+
 from kag_pro.core.loader import Document
 from kag_pro.core.vector_store import VectorStore
-from kag_pro.diagnosis.diagnoser import ErrorDiagnoser
+from kag_pro.diagnosis.diagnoser import _STAGE_PROMPTS, ErrorDiagnoser, resolve_stage_prompt
 
 
 class _StubEmbedder:
@@ -30,7 +32,11 @@ class _StubEmbedder:
 class _StubGenerator:
     """离线替身：诊断用例只校验返回结构与内容，不依赖外部模型服务。"""
 
+    def __init__(self):
+        self.calls: list[dict] = []
+
     def call(self, system: str, user: str, temperature: float = 0.3, max_tokens: int = 800) -> str:
+        self.calls.append({"system": system, "user": user, "temperature": temperature, "max_tokens": max_tokens})
         return "错误分析：只写出了一个根，漏掉了负根。\n知识回顾：正数的平方根有两个，一正一负。"
 
 
@@ -70,3 +76,37 @@ class TestErrorDiagnoser:
             )
             assert result["error_type"] is not None
             assert len(result["personalized_feedback"]) > 0
+
+    @pytest.mark.parametrize(
+        ("stage_input", "expected_key"),
+        [
+            ("小学", "primary"),
+            ("初中", "middle"),
+            ("高中", "high"),
+            ("大学", "university"),
+            ("primary", "primary"),
+            ("middle", "middle"),
+            ("high", "high"),
+            ("university", "university"),
+            ("  HIGH  ", "high"),
+            (" 小学 ", "primary"),
+            ("Primary_School", "primary"),
+            ("unknown_stage", "middle"),
+            ("", "middle"),
+        ],
+    )
+    def test_diagnose_supports_chinese_and_english_stages(self, stage_input: str, expected_key: str):
+        assert resolve_stage_prompt(stage_input) == _STAGE_PROMPTS[expected_key]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            store = VectorStore(persist_dir=tmpdir, embedder=_StubEmbedder())
+            gen = _StubGenerator()
+            diagnoser = ErrorDiagnoser(vector_store=store, generator=gen)
+            diagnoser.diagnose(
+                question="解方程 x² - 4 = 0",
+                student_answer="x=2",
+                correct_answer="x=2 或 x=-2",
+                stage=stage_input,
+            )
+            assert len(gen.calls) == 1
+            assert gen.calls[0]["system"] == _STAGE_PROMPTS[expected_key]
+            assert _STAGE_PROMPTS[expected_key] in gen.calls[0]["user"]

@@ -538,6 +538,7 @@ def create_multimodal_pipeline(
     clip_model: str = "ViT-B/32",
     use_vision_api: bool = False,
     persist_dir: str | None = None,
+    orchestrator=None,
 ) -> MultimodalRAGPipeline:
     """工厂函数：创建多模态 RAG 管线。
 
@@ -546,18 +547,23 @@ def create_multimodal_pipeline(
         clip_model: CLIP 模型名称
         use_vision_api: 使用 DeepSeek 原生多模态做图像理解（走 API）
         persist_dir: ChromaDB 持久化目录
+        orchestrator: 可选的共享 EducationOrchestrator 单例（传入时复用其 VectorStore 与状态）
 
     Returns:
         配置好的多模态管线实例
     """
-    from kag_pro.core.bootstrap import create_default_registry
-    from kag_pro.core.event_bus import EventBus
-    from kag_pro.orchestration.orchestrator import EducationOrchestrator
     from kag_pro.utils.config import get_config
 
-    registry = create_default_registry(use_kg=True, persist_dir=persist_dir)
-    orchestrator = EducationOrchestrator(registry, EventBus())
-    vector_store = registry.resolve("vector-store")
+    if orchestrator is None:
+        from kag_pro.core.bootstrap import create_default_registry
+        from kag_pro.core.event_bus import EventBus
+        from kag_pro.orchestration.orchestrator import EducationOrchestrator
+
+        registry = create_default_registry(use_kg=True, persist_dir=persist_dir)
+        orchestrator = EducationOrchestrator(registry, EventBus())
+        vector_store = registry.resolve("vector-store")
+    else:
+        vector_store = orchestrator.registry.resolve("vector-store")
 
     # 创建多模态嵌入器
     if use_vision_api:

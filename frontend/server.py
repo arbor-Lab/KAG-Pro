@@ -26,7 +26,7 @@ from kag_pro.core.event_bus import EventBus
 from kag_pro.core.favorite_store import FavoriteStore
 from kag_pro.core.multimodal_pipeline import MultimodalRAGPipeline, create_multimodal_pipeline
 from kag_pro.core.paper_generator import KnowledgeTreeExtractor
-from kag_pro.core.paper_store import PaperStore
+from kag_pro.core.paper_store import PaperStore, validate_paper_id
 from kag_pro.orchestration.orchestrator import EducationOrchestrator
 from kag_pro.utils.config import get_config
 
@@ -90,6 +90,7 @@ def get_multimodal_pipeline():
                 use_clip=True,
                 clip_model="ViT-B/32",
                 persist_dir=str(Path(__file__).resolve().parent.parent / "data/chroma_db"),
+                orchestrator=get_orchestrator(),
             )
             print("Multimodal pipeline initialized with CLIP")
         except ImportError as e:
@@ -107,6 +108,7 @@ def get_vl_pipeline():
                 use_clip=False,
                 use_vision_api=True,
                 persist_dir=str(Path(__file__).resolve().parent.parent / "data/chroma_db"),
+                orchestrator=get_orchestrator(),
             )
             print("Vision pipeline initialized (DeepSeek native multimodal)")
         except Exception as e:
@@ -917,9 +919,13 @@ def generate_paper(req: GeneratePaperRequest):
 @app.post("/api/papers")
 def save_paper(req: SavePaperRequest):
     try:
+        if req.id is not None and req.id != "":
+            validate_paper_id(req.id)
         store = get_paper_store()
         paper = store.save(req.model_dump())
         return paper
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e)) from e
 
@@ -936,11 +942,14 @@ def list_papers():
 @app.get("/api/papers/{paper_id}")
 def get_paper(paper_id: str):
     try:
+        validate_paper_id(paper_id)
         store = get_paper_store()
         paper = store.get(paper_id)
         if paper is None:
             raise HTTPException(status_code=404, detail="Paper not found")
         return paper
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
     except HTTPException:
         raise
     except Exception as e:
@@ -950,11 +959,14 @@ def get_paper(paper_id: str):
 @app.delete("/api/papers/{paper_id}")
 def delete_paper(paper_id: str):
     try:
+        validate_paper_id(paper_id)
         store = get_paper_store()
         ok = store.delete(paper_id)
         if not ok:
             raise HTTPException(status_code=404, detail="Paper not found")
         return {"status": "deleted"}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
     except HTTPException:
         raise
     except Exception as e:

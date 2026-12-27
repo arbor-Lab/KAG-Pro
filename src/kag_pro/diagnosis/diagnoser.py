@@ -13,6 +13,29 @@ _STAGE_PROMPTS = {
     "university": "你是一位专业的大学助教，关注深层概念理解和严谨推导。",
 }
 
+_STAGE_ALIASES = {
+    "primary": "primary",
+    "elementary": "primary",
+    "primary_school": "primary",
+    "小学": "primary",
+    "middle": "middle",
+    "middle_school": "middle",
+    "初中": "middle",
+    "high": "high",
+    "high_school": "high",
+    "高中": "high",
+    "university": "university",
+    "college": "university",
+    "大学": "university",
+}
+
+
+def resolve_stage_prompt(stage: str | None) -> str:
+    """Resolve Chinese or English stage label (case/whitespace insensitive) to persona prompt."""
+    normalized = (stage or "").strip().lower()
+    canonical = _STAGE_ALIASES.get(normalized, "middle")
+    return _STAGE_PROMPTS[canonical]
+
 
 class ErrorDiagnoser:
     """Analyze student errors and generate personalized feedback."""
@@ -74,7 +97,7 @@ class ErrorDiagnoser:
         remedial_text: str,
         stage: str,
     ) -> str:
-        persona = _STAGE_PROMPTS.get(stage, _STAGE_PROMPTS["middle"])
+        persona = resolve_stage_prompt(stage)
 
         prompt = f"""{persona}学生做错了一道题，请给出个性化学习反馈。
 

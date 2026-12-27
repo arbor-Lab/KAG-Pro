@@ -63,7 +63,7 @@ class EntityExtractor:
         kg.add_relation("phys_magnetic_field", "contains", "phys_ampere_force")
         kg.add_relation("phys_magnetic_field", "contains", "phys_lorentz_force")
         kg.add_relation("phys_ampere_force", "related_to", "phys_left_hand_rule")
-        kg.add_relation("phys_lorentz_force", "related_to", "phys_right_hand_rule")
+        kg.add_relation("phys_lorentz_force", "related_to", "phys_left_hand_rule")
         kg.add_relation("phys_left_hand_rule", "common_mistake", "phys_hand_rule_confusion")
         kg.add_relation("phys_right_hand_rule", "common_mistake", "phys_hand_rule_confusion")
 
@@ -372,7 +372,8 @@ class EntityExtractor:
         kg.add_relation("eng_present_tense", "prerequisite", "eng_present_perfect")
         kg.add_relation("eng_past_tense", "prerequisite", "eng_present_perfect")
         kg.add_relation("eng_vocabulary", "prerequisite", "eng_grammar")
-        kg.add_relation("eng_plural", "contains", "eng_irregular_verb")
+        kg.add_relation("eng_grammar", "contains", "eng_plural")
+        kg.add_relation("eng_past_tense", "related_to", "eng_irregular_verb")
         kg.add_relation("eng_tense", "common_mistake", "eng_tense_confusion")
 
         # === Biology entities（生物） ===

@@ -386,7 +386,7 @@ class KAGProMCPServer:
             except FileNotFoundError as e:
                 return {"error": f"Image file not found: {arguments.get('image_path')}", "detail": str(e)}
             except Exception as e:
-                print(f"[MCP] Image upload failed: {e}")
+                print(f"[MCP] Image upload failed: {e}", file=sys.stderr)
                 return {"error": f"Failed to upload image: {str(e)}"}
 
         elif tool_name == "kag_pro_vqa":
@@ -413,7 +413,7 @@ class KAGProMCPServer:
             except FileNotFoundError as e:
                 return {"error": f"Image file not found: {arguments.get('image_path')}", "detail": str(e)}
             except Exception as e:
-                print(f"[MCP] VQA failed: {e}")
+                print(f"[MCP] VQA failed: {e}", file=sys.stderr)
                 return {"error": f"VQA failed: {str(e)}"}
 
         elif tool_name == "kag_pro_search_similar_images":
@@ -433,7 +433,7 @@ class KAGProMCPServer:
             except FileNotFoundError as e:
                 return {"error": f"Reference image not found: {arguments.get('image_path')}", "detail": str(e)}
             except Exception as e:
-                print(f"[MCP] Image search failed: {e}")
+                print(f"[MCP] Image search failed: {e}", file=sys.stderr)
                 return {"error": f"Image search failed: {str(e)}"}
 
         elif tool_name == "kag_pro_list_images":

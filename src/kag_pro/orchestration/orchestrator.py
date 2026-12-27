@@ -7,6 +7,7 @@ publishing events at each stage of the query/diagnosis/recommendation flow.
 
 import json
 import re
+import sys
 import time
 from datetime import UTC, datetime
 
@@ -65,12 +66,12 @@ class EducationOrchestrator:
             if isinstance(data, list):
                 # Validate each entry has required fields
                 validated = [e for e in data if isinstance(e, dict)]
-                print(f"[ErrorHistory] Loaded {len(validated)} error records")
+                print(f"[ErrorHistory] Loaded {len(validated)} error records", file=sys.stderr)
                 return validated
             else:
-                print(f"[ErrorHistory] Invalid format: expected list, got {type(data)}")
+                print(f"[ErrorHistory] Invalid format: expected list, got {type(data)}", file=sys.stderr)
         except Exception as e:
-            print(f"[ErrorHistory] Failed to load: {e}")
+            print(f"[ErrorHistory] Failed to load: {e}", file=sys.stderr)
         return []
 
     def _save_error_history(self) -> None:
@@ -93,11 +94,11 @@ class EducationOrchestrator:
                 return
             data = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
-                print(f"[BKT] Invalid mastery state format: {type(data)}")
+                print(f"[BKT] Invalid mastery state format: {type(data)}", file=sys.stderr)
                 return
             knowledge_data = data.get("knowledge", {})
             if not isinstance(knowledge_data, dict):
-                print(f"[BKT] Invalid knowledge data: {type(knowledge_data)}")
+                print(f"[BKT] Invalid knowledge data: {type(knowledge_data)}", file=sys.stderr)
                 return
             history_data = data.get("history", [])
             if not isinstance(history_data, list):
@@ -109,14 +110,14 @@ class EducationOrchestrator:
                     if 0.0 <= p_know <= 1.0:
                         self._tracer._knowledge[kp] = p_know
                     else:
-                        print(f"[BKT] Out-of-range p_know for {kp}: {p_know}")
+                        print(f"[BKT] Out-of-range p_know for {kp}: {p_know}", file=sys.stderr)
                 except (ValueError, TypeError):
                     continue
             # Validate and load history (keep last 200 entries)
             valid_history = [h for h in history_data if isinstance(h, dict)]
             self._tracer._history = valid_history[-200:]
         except Exception as e:
-            print(f"[BKT] Failed to load mastery state: {e}")
+            print(f"[BKT] Failed to load mastery state: {e}", file=sys.stderr)
             pass
 
     def _save_mastery_state(self) -> None:

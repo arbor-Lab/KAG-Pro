@@ -146,3 +146,26 @@ def test_seed_ranking_prefers_specific_then_core_entity():
     # longest (most specific) surface wins, not the most frequent generic one
     assert seeds[0]["name"] == "函数图像平移"
 
+
+def test_default_kg_lorentz_force_uses_left_hand_rule():
+    from kag_pro.kg.extractor import EntityExtractor
+
+    kg = EntityExtractor.build_default_kg()
+    assert kg.get_entity("phys_left_hand_rule") is not None
+    assert kg.get_entity("phys_lorentz_force") is not None
+
+    relations = set(kg._relations)
+    assert ("phys_lorentz_force", "related_to", "phys_left_hand_rule") in relations
+    assert ("phys_lorentz_force", "related_to", "phys_right_hand_rule") not in relations
+
+
+def test_default_kg_english_plural_not_linked_to_irregular_verb():
+    from kag_pro.kg.extractor import EntityExtractor
+
+    kg = EntityExtractor.build_default_kg()
+    relations = set(kg._relations)
+    assert ("eng_plural", "contains", "eng_irregular_verb") not in relations
+    assert ("eng_grammar", "contains", "eng_plural") in relations
+    assert ("eng_past_tense", "related_to", "eng_irregular_verb") in relations
+
+
