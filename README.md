@@ -1,5 +1,7 @@
 # KAG-Pro
 
+**中文** | [English](README_EN.md)
+
 ## Executive Summary (English)
 
 **KAG-Pro** is a K-12 Chinese education QA, error-diagnosis, and study-assistant framework combining hybrid dense/lexical retrieval, a curated educational Knowledge Graph with Personalized PageRank (PPR), claim-level factual verification, Bayesian/Deep Knowledge Tracing (BKT/DKT), multimodal problem solving, and an MCP stdio server.
