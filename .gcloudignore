@@ -1,0 +1,38 @@
+# Cloud Run --no-build upload exclusions (keeps vendor/, src/kag_pro/, frontend/dist/, frontend/static/)
+.git/
+.github/
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.next/cache/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+
+# Prevent server-side Dockerfile builds on Starter Tier (--no-build)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Exclude frontend build-time workspace and tests/benchmarks not needed at runtime
+frontend/web/
+tests/
+benchmarks/
+notebooks/
+scripts/
+docs/
+src/kag_pro/data/external/
+data/chroma_db/
+data/kt/
+*.log
