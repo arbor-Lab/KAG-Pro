@@ -1,0 +1,945 @@
+{
+  "timestamp": "2026-12-29T12:18:11.269854",
+  "llm_calls": 0,
+  "before_summary": {
+    "entities": 168,
+    "relations": 133,
+    "components": 41,
+    "largest_component": 15,
+    "isolated_nodes_count": 7,
+    "avg_degree": 1.583,
+    "relation_counts": {
+      "prerequisite": 53,
+      "contains": 43,
+      "common_mistake": 10,
+      "related_to": 27
+    },
+    "related_to_ratio": 0.203,
+    "prerequisite_ratio": 0.3985,
+    "prerequisite_cycles": 0,
+    "duplicate_name_groups": 9,
+    "entities_with_aliases": 0,
+    "total_aliases": 0,
+    "entities_with_subject_meta": 0,
+    "entities_with_stage_meta": 0,
+    "eval_seed_hit_count": 65,
+    "eval_seed_total": 100,
+    "eval_seed_hit_rate": 0.65
+  },
+  "after_summary": {
+    "entities": 182,
+    "relations": 209,
+    "components": 10,
+    "largest_component": 45,
+    "isolated_nodes_count": 0,
+    "avg_degree": 2.297,
+    "relation_counts": {
+      "prerequisite": 112,
+      "related_to": 44,
+      "contains": 43,
+      "common_mistake": 10
+    },
+    "related_to_ratio": 0.2105,
+    "prerequisite_ratio": 0.5359,
+    "prerequisite_cycles": 0,
+    "duplicate_name_groups": 0,
+    "entities_with_aliases": 122,
+    "total_aliases": 287,
+    "entities_with_subject_meta": 182,
+    "entities_with_stage_meta": 182,
+    "eval_seed_hit_count": 89,
+    "eval_seed_total": 100,
+    "eval_seed_hit_rate": 0.89
+  },
+  "entities_merged_removed": [
+    {
+      "id": "elem_ancient_poetry",
+      "name": "古诗词",
+      "merged_into": "chn_ancient_poetry",
+      "reason": "同名重复节点（古诗词），合并入规范ID统一阅读→古诗词→文言文链"
+    },
+    {
+      "id": "elem_pinyin",
+      "name": "拼音",
+      "merged_into": "chn_pinyin",
+      "reason": "同名重复节点（拼音），合并入规范ID统一小学至初中语文链"
+    },
+    {
+      "id": "elem_writing",
+      "name": "写作",
+      "merged_into": "chn_writing",
+      "reason": "同名重复节点（写作），合并入规范ID统一记叙文/议论文归属"
+    },
+    {
+      "id": "mid_electric_power",
+      "name": "电功率",
+      "merged_into": "phys_electric_power",
+      "reason": "同名重复节点（电功率），合并入规范ID"
+    },
+    {
+      "id": "mid_ohm_law",
+      "name": "欧姆定律",
+      "merged_into": "phys_ohm_law",
+      "reason": "同名重复节点（欧姆定律），合并入规范ID避免初高中电学割裂"
+    },
+    {
+      "id": "mid_photosynthesis",
+      "name": "光合作用",
+      "merged_into": "bio_photosynthesis",
+      "reason": "同名重复节点（光合作用），合并入规范ID并保留细胞前置边"
+    },
+    {
+      "id": "mid_quadratic_functions",
+      "name": "二次函数",
+      "merged_into": "math_quadratic",
+      "reason": "同名重复节点（二次函数），合并入规范ID并桥接初中代数与高中函数"
+    },
+    {
+      "id": "mid_respiration",
+      "name": "呼吸作用",
+      "merged_into": "bio_respiration",
+      "reason": "同名重复节点（呼吸作用），合并入规范ID并保留细胞前置边"
+    }
+  ],
+  "entities_renamed": [
+    {
+      "id": "elem_english_reading",
+      "old_name": "阅读",
+      "new_name": "英语阅读"
+    }
+  ],
+  "entities_added": [
+    {
+      "id": "bio_immunity",
+      "name": "免疫与传染病",
+      "subject": "biology",
+      "stage": "middle/high",
+      "aliases": [
+        "免疫",
+        "传染病",
+        "抗原",
+        "抗体"
+      ],
+      "curriculum_rationale": "课标初高中健康模块空白补齐（免疫与传染病）"
+    },
+    {
+      "id": "bio_meiosis",
+      "name": "减数分裂",
+      "subject": "biology",
+      "stage": "high",
+      "aliases": [
+        "配子",
+        "受精作用"
+      ],
+      "curriculum_rationale": "课标高中遗传学关键桥梁（减数分裂），桥接有丝分裂与遗传与变异"
+    },
+    {
+      "id": "chem_mole",
+      "name": "物质的量",
+      "subject": "chemistry",
+      "stage": "high",
+      "aliases": [
+        "摩尔",
+        "阿伏伽德罗常数",
+        "摩尔质量"
+      ],
+      "curriculum_rationale": "课标高中化学计算基石（物质的量），前置化学平衡计算"
+    },
+    {
+      "id": "chem_redox",
+      "name": "氧化还原反应",
+      "subject": "chemistry",
+      "stage": "high",
+      "aliases": [
+        "氧化剂",
+        "还原剂",
+        "化合价"
+      ],
+      "curriculum_rationale": "课标高中化学核心反应机制（氧化还原反应），前置电化学"
+    },
+    {
+      "id": "elem_triangle",
+      "name": "三角形",
+      "subject": "math",
+      "stage": "primary/middle",
+      "aliases": [
+        "三角形内角和"
+      ],
+      "curriculum_rationale": "课标小学/初中几何基础（三角形，语料54 chunks），前置全等三角形与勾股定理"
+    },
+    {
+      "id": "eng_clauses",
+      "name": "从句",
+      "subject": "english",
+      "stage": "middle/high",
+      "aliases": [
+        "定语从句",
+        "宾语从句",
+        "状语从句"
+      ],
+      "curriculum_rationale": "课标初高中核心复合句语法（从句），归属英语语法体系"
+    },
+    {
+      "id": "eng_passive_voice",
+      "name": "被动语态",
+      "subject": "english",
+      "stage": "middle/high",
+      "aliases": [
+        "passive voice",
+        "语态"
+      ],
+      "curriculum_rationale": "课标初中/高中核心语法（被动语态），承接时态与不规则动词"
+    },
+    {
+      "id": "his_may_fourth",
+      "name": "五四运动",
+      "subject": "history",
+      "stage": "middle/high",
+      "aliases": [],
+      "curriculum_rationale": "课标新民主主义革命起点（五四运动，语料11 chunks），承接辛亥革命"
+    },
+    {
+      "id": "his_opium_war",
+      "name": "鸦片战争",
+      "subject": "history",
+      "stage": "middle/high",
+      "aliases": [
+        "南京条约"
+      ],
+      "curriculum_rationale": "课标中国近代史开端枢纽（鸦片战争，语料15 chunks），桥接明清与中国近代史"
+    },
+    {
+      "id": "math_set",
+      "name": "集合",
+      "subject": "math",
+      "stage": "high",
+      "aliases": [
+        "交集",
+        "并集",
+        "补集"
+      ],
+      "curriculum_rationale": "课标高中数学预备知识起点（集合），连接函数概念"
+    },
+    {
+      "id": "mid_acoustics",
+      "name": "声现象",
+      "subject": "physics",
+      "stage": "middle",
+      "aliases": [
+        "声波",
+        "响度",
+        "音调"
+      ],
+      "curriculum_rationale": "课标初中声学核心模块（声现象，语料27 chunks）"
+    },
+    {
+      "id": "mid_circle",
+      "name": "圆",
+      "subject": "math",
+      "stage": "middle",
+      "aliases": [
+        "垂径定理",
+        "圆周角",
+        "切线"
+      ],
+      "curriculum_rationale": "课标初中几何主干（圆），衔接高中解析几何"
+    },
+    {
+      "id": "mid_circuit",
+      "name": "电流与电路",
+      "subject": "physics",
+      "stage": "middle",
+      "aliases": [
+        "电流",
+        "电阻",
+        "串联电路",
+        "并联电路"
+      ],
+      "curriculum_rationale": "课标初中电学起点（电流与电路，语料69 chunks），前置欧姆定律"
+    },
+    {
+      "id": "mid_density",
+      "name": "质量与密度",
+      "subject": "physics",
+      "stage": "middle",
+      "aliases": [
+        "密度",
+        "密度公式"
+      ],
+      "curriculum_rationale": "课标初中物理物质核心（质量与密度，语料90 chunks），前置压强与浮力"
+    },
+    {
+      "id": "mid_inverse_proportion",
+      "name": "反比例函数",
+      "subject": "math",
+      "stage": "middle",
+      "aliases": [],
+      "curriculum_rationale": "课标初中核心函数类型（反比例函数），连接一次函数与函数"
+    },
+    {
+      "id": "mid_kinematics",
+      "name": "机械运动与速度",
+      "subject": "physics",
+      "stage": "middle/high",
+      "aliases": [
+        "匀速直线运动",
+        "匀变速直线运动",
+        "自由落体",
+        "加速度",
+        "重力加速度"
+      ],
+      "curriculum_rationale": "课标初高中力学起点（机械运动与速度，语料139 chunks第1高频），前置牛顿运动定律与圆周运动"
+    },
+    {
+      "id": "mid_linear_functions",
+      "name": "一次函数",
+      "subject": "math",
+      "stage": "middle",
+      "aliases": [
+        "正比例函数"
+      ],
+      "curriculum_rationale": "课标初中函数入门（一次函数），桥接一元一次方程与高中函数"
+    },
+    {
+      "id": "mid_mass_conservation",
+      "name": "质量守恒定律",
+      "subject": "chemistry",
+      "stage": "middle",
+      "aliases": [
+        "化学方程式",
+        "配平"
+      ],
+      "curriculum_rationale": "课标初中化学核心规律（质量守恒定律），桥接化学变化与高中物质的量/反应速率"
+    },
+    {
+      "id": "mid_optics",
+      "name": "光现象",
+      "subject": "physics",
+      "stage": "middle/high",
+      "aliases": [
+        "光的反射",
+        "光的折射",
+        "光速",
+        "凸透镜成像"
+      ],
+      "curriculum_rationale": "课标初高中光学整块空白补齐（光现象，含反射/折射/透镜/光速）"
+    },
+    {
+      "id": "mid_quadratic_equations",
+      "name": "一元二次方程",
+      "subject": "math",
+      "stage": "middle",
+      "aliases": [
+        "判别式",
+        "韦达定理",
+        "求根公式"
+      ],
+      "curriculum_rationale": "课标初中代数核心枢纽（一元二次方程），桥接一元一次方程与二次函数"
+    },
+    {
+      "id": "mid_solution",
+      "name": "溶液",
+      "subject": "chemistry",
+      "stage": "middle",
+      "aliases": [
+        "溶解度",
+        "溶质质量分数",
+        "饱和溶液"
+      ],
+      "curriculum_rationale": "课标初中化学高频主干（溶液，语料85 chunks），桥接水→溶液→酸碱盐与电离平衡"
+    },
+    {
+      "id": "phys_momentum",
+      "name": "动量守恒定律",
+      "subject": "physics",
+      "stage": "high",
+      "aliases": [
+        "动量",
+        "冲量",
+        "碰撞"
+      ],
+      "curriculum_rationale": "课标高中力学核心守恒律（动量守恒定律），承接牛顿运动定律与能量"
+    }
+  ],
+  "relation_fixes_highlighted": [
+    {
+      "before": "bio_photosynthesis -[prerequisite]-> bio_respiration",
+      "after": "bio_photosynthesis -[related_to]-> bio_respiration",
+      "reason": "光合与呼吸为并列互逆代谢，非前置关系"
+    },
+    {
+      "before": "bio_dna -[contains]-> bio_genetics",
+      "after": "bio_dna -[prerequisite]-> bio_genetics",
+      "reason": "DNA不包含遗传与变异，改为前置关系"
+    },
+    {
+      "before": "phys_ohm_law -[contains]-> phys_electric_power",
+      "after": "phys_ohm_law -[prerequisite]-> phys_electric_power",
+      "reason": "欧姆定律不包含电功率，改为前置关系"
+    },
+    {
+      "before": "geo_rotation -[prerequisite]-> geo_climate",
+      "after": "geo_earth_motion -[prerequisite]-> geo_climate",
+      "reason": "气候由地球公转与自转共同影响，由地球运动前置气候"
+    },
+    {
+      "before": "chn_pinyin -[prerequisite]-> chn_ancient_poetry",
+      "after": "chn_pinyin -> elem_literacy -> elem_reading -> chn_ancient_poetry",
+      "reason": "合并同名节点后消除跨级跳跃前置"
+    },
+    {
+      "before": "chem_reaction_rate -[related_to]-> chem_equilibrium",
+      "after": "chem_reaction_rate -[prerequisite]-> chem_equilibrium",
+      "reason": "正逆反应速率相等定义化学平衡，升级为前置关系"
+    },
+    {
+      "before": "phys_right_hand_rule 未连任何概念",
+      "after": "phys_em_induction -[related_to]-> phys_right_hand_rule",
+      "reason": "补齐右手定则与电磁感应的核心关联"
+    },
+    {
+      "before": "mid_chemical_change -[prerequisite]-> mid_oxygen/mid_water",
+      "after": "mid_chemical_change -[related_to]-> mid_oxygen/mid_water + prerequisite -> mid_mass_conservation",
+      "reason": "氧气/水并非化学变化的后继概念，质量守恒定律才是其直接后继"
+    }
+  ],
+  "relations_removed_count": 15,
+  "relations_added_count": 91,
+  "relations_removed": [
+    {
+      "source": "bio_dna",
+      "relation": "contains",
+      "target": "bio_genetics"
+    },
+    {
+      "source": "bio_photosynthesis",
+      "relation": "prerequisite",
+      "target": "bio_respiration"
+    },
+    {
+      "source": "chem_reaction_rate",
+      "relation": "related_to",
+      "target": "chem_equilibrium"
+    },
+    {
+      "source": "chn_pinyin",
+      "relation": "prerequisite",
+      "target": "chn_ancient_poetry"
+    },
+    {
+      "source": "elem_ancient_poetry",
+      "relation": "related_to",
+      "target": "elem_reading"
+    },
+    {
+      "source": "elem_pinyin",
+      "relation": "prerequisite",
+      "target": "elem_literacy"
+    },
+    {
+      "source": "elem_reading",
+      "relation": "prerequisite",
+      "target": "elem_writing"
+    },
+    {
+      "source": "geo_rotation",
+      "relation": "prerequisite",
+      "target": "geo_climate"
+    },
+    {
+      "source": "mid_algebraic_expressions",
+      "relation": "prerequisite",
+      "target": "mid_quadratic_functions"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "mid_photosynthesis"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "mid_respiration"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "prerequisite",
+      "target": "mid_oxygen"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "prerequisite",
+      "target": "mid_water"
+    },
+    {
+      "source": "mid_ohm_law",
+      "relation": "contains",
+      "target": "mid_electric_power"
+    },
+    {
+      "source": "phys_ohm_law",
+      "relation": "contains",
+      "target": "phys_electric_power"
+    }
+  ],
+  "relations_added": [
+    {
+      "source": "bio_dna",
+      "relation": "prerequisite",
+      "target": "bio_genetics"
+    },
+    {
+      "source": "bio_meiosis",
+      "relation": "prerequisite",
+      "target": "bio_genetics"
+    },
+    {
+      "source": "bio_mitosis",
+      "relation": "prerequisite",
+      "target": "bio_meiosis"
+    },
+    {
+      "source": "bio_photosynthesis",
+      "relation": "related_to",
+      "target": "bio_ecosystem"
+    },
+    {
+      "source": "bio_photosynthesis",
+      "relation": "related_to",
+      "target": "bio_respiration"
+    },
+    {
+      "source": "chem_mole",
+      "relation": "prerequisite",
+      "target": "chem_equilibrium"
+    },
+    {
+      "source": "chem_reaction_rate",
+      "relation": "prerequisite",
+      "target": "chem_equilibrium"
+    },
+    {
+      "source": "chem_redox",
+      "relation": "prerequisite",
+      "target": "chem_electrochemistry"
+    },
+    {
+      "source": "chn_pinyin",
+      "relation": "prerequisite",
+      "target": "elem_literacy"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_fraction"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "elem_simple_equation"
+    },
+    {
+      "source": "elem_arithmetic",
+      "relation": "prerequisite",
+      "target": "mid_rational_numbers"
+    },
+    {
+      "source": "elem_biology",
+      "relation": "prerequisite",
+      "target": "mid_cells"
+    },
+    {
+      "source": "elem_chemistry",
+      "relation": "prerequisite",
+      "target": "mid_chemical_change"
+    },
+    {
+      "source": "elem_english_reading",
+      "relation": "related_to",
+      "target": "eng_grammar"
+    },
+    {
+      "source": "elem_geography",
+      "relation": "prerequisite",
+      "target": "mid_earth"
+    },
+    {
+      "source": "elem_physics",
+      "relation": "prerequisite",
+      "target": "mid_acoustics"
+    },
+    {
+      "source": "elem_physics",
+      "relation": "prerequisite",
+      "target": "mid_circuit"
+    },
+    {
+      "source": "elem_physics",
+      "relation": "prerequisite",
+      "target": "mid_density"
+    },
+    {
+      "source": "elem_physics",
+      "relation": "prerequisite",
+      "target": "mid_force"
+    },
+    {
+      "source": "elem_physics",
+      "relation": "prerequisite",
+      "target": "mid_kinematics"
+    },
+    {
+      "source": "elem_physics",
+      "relation": "prerequisite",
+      "target": "mid_optics"
+    },
+    {
+      "source": "elem_reading",
+      "relation": "prerequisite",
+      "target": "chn_ancient_poetry"
+    },
+    {
+      "source": "elem_reading",
+      "relation": "prerequisite",
+      "target": "chn_writing"
+    },
+    {
+      "source": "elem_reading",
+      "relation": "related_to",
+      "target": "chn_rhetoric"
+    },
+    {
+      "source": "elem_simple_equation",
+      "relation": "prerequisite",
+      "target": "mid_linear_equations"
+    },
+    {
+      "source": "elem_triangle",
+      "relation": "prerequisite",
+      "target": "mid_congruent_triangles"
+    },
+    {
+      "source": "elem_triangle",
+      "relation": "prerequisite",
+      "target": "mid_pythagorean_theorem"
+    },
+    {
+      "source": "elem_triangle",
+      "relation": "related_to",
+      "target": "mid_circle"
+    },
+    {
+      "source": "elem_vocabulary",
+      "relation": "related_to",
+      "target": "eng_vocabulary"
+    },
+    {
+      "source": "eng_grammar",
+      "relation": "contains",
+      "target": "eng_clauses"
+    },
+    {
+      "source": "eng_irregular_verb",
+      "relation": "prerequisite",
+      "target": "eng_passive_voice"
+    },
+    {
+      "source": "eng_tense",
+      "relation": "prerequisite",
+      "target": "eng_passive_voice"
+    },
+    {
+      "source": "geo_earth_motion",
+      "relation": "prerequisite",
+      "target": "geo_climate"
+    },
+    {
+      "source": "his_ancient_china",
+      "relation": "contains",
+      "target": "mid_xia_shang_zhou"
+    },
+    {
+      "source": "his_modern_china",
+      "relation": "contains",
+      "target": "his_may_fourth"
+    },
+    {
+      "source": "his_opium_war",
+      "relation": "prerequisite",
+      "target": "his_modern_china"
+    },
+    {
+      "source": "his_xinhai_revolution",
+      "relation": "prerequisite",
+      "target": "his_may_fourth"
+    },
+    {
+      "source": "math_function",
+      "relation": "prerequisite",
+      "target": "math_trigonometry"
+    },
+    {
+      "source": "math_set",
+      "relation": "prerequisite",
+      "target": "math_function"
+    },
+    {
+      "source": "mid_acids_bases_salts",
+      "relation": "prerequisite",
+      "target": "chem_ionization"
+    },
+    {
+      "source": "mid_algebraic_expressions",
+      "relation": "prerequisite",
+      "target": "math_quadratic"
+    },
+    {
+      "source": "mid_carbon",
+      "relation": "prerequisite",
+      "target": "chem_organic"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "bio_cell"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "bio_immunity"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "bio_photosynthesis"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "bio_respiration"
+    },
+    {
+      "source": "mid_cells",
+      "relation": "prerequisite",
+      "target": "mid_digestion"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "prerequisite",
+      "target": "mid_mass_conservation"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "related_to",
+      "target": "mid_metals"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "related_to",
+      "target": "mid_oxygen"
+    },
+    {
+      "source": "mid_chemical_change",
+      "relation": "related_to",
+      "target": "mid_water"
+    },
+    {
+      "source": "mid_china_climate",
+      "relation": "related_to",
+      "target": "geo_climate"
+    },
+    {
+      "source": "mid_china_topography",
+      "relation": "related_to",
+      "target": "geo_landform"
+    },
+    {
+      "source": "mid_circle",
+      "relation": "prerequisite",
+      "target": "math_analytic_geometry"
+    },
+    {
+      "source": "mid_circuit",
+      "relation": "prerequisite",
+      "target": "phys_ohm_law"
+    },
+    {
+      "source": "mid_circuit",
+      "relation": "related_to",
+      "target": "phys_electric_field"
+    },
+    {
+      "source": "mid_circulation",
+      "relation": "related_to",
+      "target": "bio_immunity"
+    },
+    {
+      "source": "mid_climate",
+      "relation": "prerequisite",
+      "target": "geo_climate"
+    },
+    {
+      "source": "mid_density",
+      "relation": "prerequisite",
+      "target": "mid_buoyancy"
+    },
+    {
+      "source": "mid_density",
+      "relation": "prerequisite",
+      "target": "mid_pressure"
+    },
+    {
+      "source": "mid_earth",
+      "relation": "prerequisite",
+      "target": "geo_earth_motion"
+    },
+    {
+      "source": "mid_force",
+      "relation": "prerequisite",
+      "target": "phys_mechanics"
+    },
+    {
+      "source": "mid_inequalities",
+      "relation": "prerequisite",
+      "target": "math_function"
+    },
+    {
+      "source": "mid_inverse_proportion",
+      "relation": "prerequisite",
+      "target": "math_function"
+    },
+    {
+      "source": "mid_kinematics",
+      "relation": "prerequisite",
+      "target": "phys_circular_motion"
+    },
+    {
+      "source": "mid_kinematics",
+      "relation": "prerequisite",
+      "target": "phys_newton_laws"
+    },
+    {
+      "source": "mid_linear_equations",
+      "relation": "prerequisite",
+      "target": "mid_linear_functions"
+    },
+    {
+      "source": "mid_linear_equations",
+      "relation": "prerequisite",
+      "target": "mid_quadratic_equations"
+    },
+    {
+      "source": "mid_linear_equations",
+      "relation": "related_to",
+      "target": "mid_inequalities"
+    },
+    {
+      "source": "mid_linear_functions",
+      "relation": "prerequisite",
+      "target": "math_function"
+    },
+    {
+      "source": "mid_linear_functions",
+      "relation": "related_to",
+      "target": "mid_inverse_proportion"
+    },
+    {
+      "source": "mid_mass_conservation",
+      "relation": "prerequisite",
+      "target": "chem_mole"
+    },
+    {
+      "source": "mid_mass_conservation",
+      "relation": "prerequisite",
+      "target": "chem_reaction_rate"
+    },
+    {
+      "source": "mid_mass_conservation",
+      "relation": "prerequisite",
+      "target": "chem_redox"
+    },
+    {
+      "source": "mid_ming_qing",
+      "relation": "prerequisite",
+      "target": "his_opium_war"
+    },
+    {
+      "source": "mid_modern_history",
+      "relation": "related_to",
+      "target": "his_modern_china"
+    },
+    {
+      "source": "mid_morality",
+      "relation": "prerequisite",
+      "target": "high_culture"
+    },
+    {
+      "source": "mid_probability",
+      "relation": "prerequisite",
+      "target": "math_probability"
+    },
+    {
+      "source": "mid_quadratic_equations",
+      "relation": "prerequisite",
+      "target": "math_quadratic"
+    },
+    {
+      "source": "mid_reform_opening",
+      "relation": "prerequisite",
+      "target": "high_economy"
+    },
+    {
+      "source": "mid_rule_of_law",
+      "relation": "prerequisite",
+      "target": "high_politics"
+    },
+    {
+      "source": "mid_solution",
+      "relation": "prerequisite",
+      "target": "chem_ionization"
+    },
+    {
+      "source": "mid_solution",
+      "relation": "prerequisite",
+      "target": "mid_acids_bases_salts"
+    },
+    {
+      "source": "mid_water",
+      "relation": "prerequisite",
+      "target": "mid_solution"
+    },
+    {
+      "source": "mid_work_power",
+      "relation": "prerequisite",
+      "target": "phys_energy"
+    },
+    {
+      "source": "phys_electric_field",
+      "relation": "related_to",
+      "target": "phys_magnetic_field"
+    },
+    {
+      "source": "phys_em_induction",
+      "relation": "related_to",
+      "target": "phys_right_hand_rule"
+    },
+    {
+      "source": "phys_energy",
+      "relation": "related_to",
+      "target": "phys_momentum"
+    },
+    {
+      "source": "phys_newton_laws",
+      "relation": "prerequisite",
+      "target": "phys_momentum"
+    },
+    {
+      "source": "phys_ohm_law",
+      "relation": "prerequisite",
+      "target": "phys_electric_power"
+    }
+  ],
+  "entities_with_aliases_count": 122,
+  "total_aliases_count": 287,
+  "alias_hygiene_note": "Removed overly broad cross-concept/contrast aliases (e.g. 解方程, 移项, 面积, 周长, 质量, 体积, 系统, 空气, 物理变化, 散文, 洋务运动, 新文化运动) to prevent false seed linking."
+}

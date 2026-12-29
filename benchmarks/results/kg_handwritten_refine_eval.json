@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-29T12:18:17.847409",
+  "dataset": "benchmarks/datasets/k12_eval_v2.jsonl",
+  "total_items": 120,
+  "evaluated_answerable": 100,
+  "top_k": 5,
+  "candidate_k": 20,
+  "vector_store_chunks": 2606,
+  "bm25_build_ms": 1129.1,
+  "reranker_model": "BAAI/bge-reranker-base",
+  "cold_cache_isolated": true,
+  "kg_auto": {
+    "path": "data/kg_pilot_4subj.json",
+    "entities": 5082,
+    "relations": 4972
+  },
+  "kg_merged": {
+    "path": "data/kg_pilot_4subj_merged_088.json",
+    "entities": 4999,
+    "relations": 4947
+  },
+  "kg_extra": {
+    "kg_ppr_baseline_168": {
+      "path": "/Users/arbor/.gemini/antigravity/brain/05f3fa7d-8e35-4ba2-8469-9cd2d71cebaf/scratch/kg_handwritten_baseline_168.json",
+      "entities": 168,
+      "relations": 133,
+      "relation_weights": null
+    }
+  },
+  "variants": {
+    "dense_lexical": {
+      "recall@5": 0.89,
+      "mrr@5": 0.8542,
+      "ndcg@5": 0.852,
+      "num_samples": 100,
+      "avg_latency_ms": 115.728,
+      "p50_latency_ms": 90.007,
+      "p95_latency_ms": 103.803
+    },
+    "kg_ppr_lexical": {
+      "recall@5": 0.89,
+      "mrr@5": 0.8658,
+      "ndcg@5": 0.8642,
+      "num_samples": 100,
+      "avg_latency_ms": 99.695,
+      "p50_latency_ms": 97.859,
+      "p95_latency_ms": 114.366
+    },
+    "kg_ppr_baseline_168": {
+      "recall@5": 0.89,
+      "mrr@5": 0.8658,
+      "ndcg@5": 0.8627,
+      "num_samples": 100,
+      "avg_latency_ms": 99.546,
+      "p50_latency_ms": 98.303,
+      "p95_latency_ms": 110.907
+    }
+  }
+}

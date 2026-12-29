@@ -1,0 +1,742 @@
+{
+  "timestamp": "2026-12-29T12:14:12.449689",
+  "llm_calls": 0,
+  "corpus_chunks": 2606,
+  "textbook_files": 475,
+  "curriculum_concepts_parsed": 476,
+  "missing_curriculum_concepts_with_hits": 288,
+  "uncovered_textbook_chapters_count": 323,
+  "uncovered_chapters_by_subject": {
+    "math": 84,
+    "physics": 41,
+    "general": 46,
+    "chinese": 20,
+    "english": 12,
+    "biology": 24,
+    "chemistry": 27,
+    "geography": 30,
+    "history": 39
+  },
+  "top_missing_candidates": [
+    {
+      "concept": "速度",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 139,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 3,
+      "eval_keyword_freq": 4
+    },
+    {
+      "concept": "面积",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 114,
+      "textbook_title_freq": 4,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "直线",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 87,
+      "textbook_title_freq": 3,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "溶液",
+      "stage": "middle",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 85,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "空气",
+      "stage": "primary",
+      "curriculum_subject": "科学",
+      "corpus_chunk_freq": 75,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "二氧化碳",
+      "stage": "middle",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 56,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "三角形",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 54,
+      "textbook_title_freq": 4,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "基因",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 53,
+      "textbook_title_freq": 4,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "植物",
+      "stage": "primary",
+      "curriculum_subject": "科学",
+      "corpus_chunk_freq": 53,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 2,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "重力",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 53,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "体积",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 50,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 2,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "生态",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 41,
+      "textbook_title_freq": 4,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "蛋白质",
+      "stage": "high",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 38,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "呼吸",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 37,
+      "textbook_title_freq": 3,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "直角",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 37,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "动能",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 34,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "集合",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 33,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "整数",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 33,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "复数",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 31,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "光合",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 30,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 2,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "四边形",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 29,
+      "textbook_title_freq": 3,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "平均数",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 28,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "声音",
+      "stage": "primary",
+      "curriculum_subject": "科学",
+      "corpus_chunk_freq": 27,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "周长",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 26,
+      "textbook_title_freq": 3,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "实数",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 25,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "加速度",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 25,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 3
+    },
+    {
+      "concept": "电能",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 24,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "正方形",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 23,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "反射",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 23,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "势能",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 23,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "相似",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 22,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "定义域",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 21,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "位移",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 21,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "特性",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 20,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "神经",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 18,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "功率",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 17,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "正方体",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 17,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "估算",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 17,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "变异",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 16,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "绝对值",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 16,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "免疫",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 15,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "搭配",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 15,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "机械能",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 15,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "种群",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 15,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "等差",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 14,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 2
+    },
+    {
+      "concept": "be动词",
+      "stage": "primary",
+      "curriculum_subject": "英语",
+      "corpus_chunk_freq": 14,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "求和",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 14,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "比例尺",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 13,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "器官",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 13,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "方差",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 13,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "反应速率",
+      "stage": "high",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 13,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "杠杆",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "四季",
+      "stage": "primary",
+      "curriculum_subject": "科学",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 1,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "旋转",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "可能性",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "干涉",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "代谢",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "突变",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "全等",
+      "stage": "middle",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "相互作用",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 12,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "滑轮",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 11,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "匀速直线运动",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 11,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 1
+    },
+    {
+      "concept": "圆周",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 11,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "电势",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 11,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "群落",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 11,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "置换",
+      "stage": "middle",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 11,
+      "textbook_title_freq": 0,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "优化",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "圆柱",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "笔画",
+      "stage": "primary",
+      "curriculum_subject": "语文",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "摩擦力",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "质量分数",
+      "stage": "middle",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "奇偶性",
+      "stage": "high",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "电场强度",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "体液",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 10,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "进化",
+      "stage": "middle",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 9,
+      "textbook_title_freq": 2,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "百分数",
+      "stage": "primary",
+      "curriculum_subject": "数学",
+      "corpus_chunk_freq": 9,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "弹力",
+      "stage": "middle",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 9,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "溶解度",
+      "stage": "middle",
+      "curriculum_subject": "化学",
+      "corpus_chunk_freq": 9,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "平抛",
+      "stage": "high",
+      "curriculum_subject": "物理",
+      "corpus_chunk_freq": 9,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    },
+    {
+      "concept": "减数分裂",
+      "stage": "high",
+      "curriculum_subject": "生物",
+      "corpus_chunk_freq": 9,
+      "textbook_title_freq": 1,
+      "eval_question_freq": 0,
+      "eval_keyword_freq": 0
+    }
+  ]
+}
