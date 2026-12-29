@@ -1,0 +1,595 @@
+{
+  "timestamp": "2026-12-29T12:14:11.946380",
+  "llm_calls": 0,
+  "summary": {
+    "entities": 168,
+    "relations": 133,
+    "components": 41,
+    "largest_component": 15,
+    "isolated_nodes_count": 7,
+    "avg_degree": 1.583,
+    "relation_counts": {
+      "prerequisite": 53,
+      "contains": 43,
+      "common_mistake": 10,
+      "related_to": 27
+    },
+    "related_to_ratio": 0.203,
+    "prerequisite_ratio": 0.3985,
+    "prerequisite_cycles": 0,
+    "duplicate_name_groups": 9,
+    "entities_with_aliases": 0,
+    "total_aliases": 0,
+    "entities_with_subject_meta": 0,
+    "entities_with_stage_meta": 0,
+    "eval_seed_hit_count": 65,
+    "eval_seed_total": 100,
+    "eval_seed_hit_rate": 0.65
+  },
+  "subject_distribution": {
+    "biology": 16,
+    "chemistry": 17,
+    "chinese": 15,
+    "english": 14,
+    "general": 8,
+    "geography": 14,
+    "history": 14,
+    "math": 45,
+    "physics": 25
+  },
+  "type_distribution": {
+    "concept": 147,
+    "method": 8,
+    "common_mistake": 9,
+    "law": 3,
+    "principle": 1
+  },
+  "isolated_nodes": [
+    {
+      "id": "chem_organic",
+      "name": "有机化学",
+      "type": "concept"
+    },
+    {
+      "id": "elem_biology",
+      "name": "生物",
+      "type": "concept"
+    },
+    {
+      "id": "elem_chemistry",
+      "name": "化学",
+      "type": "concept"
+    },
+    {
+      "id": "elem_geography",
+      "name": "地理",
+      "type": "concept"
+    },
+    {
+      "id": "elem_physics",
+      "name": "物理",
+      "type": "concept"
+    },
+    {
+      "id": "mid_inequalities",
+      "name": "不等式",
+      "type": "concept"
+    },
+    {
+      "id": "mid_probability",
+      "name": "概率初步",
+      "type": "concept"
+    }
+  ],
+  "duplicate_names": {
+    "二次函数": [
+      {
+        "id": "math_quadratic",
+        "type": "concept",
+        "degree": 2
+      },
+      {
+        "id": "mid_quadratic_functions",
+        "type": "concept",
+        "degree": 1
+      }
+    ],
+    "光合作用": [
+      {
+        "id": "mid_photosynthesis",
+        "type": "concept",
+        "degree": 1
+      },
+      {
+        "id": "bio_photosynthesis",
+        "type": "concept",
+        "degree": 1
+      }
+    ],
+    "写作": [
+      {
+        "id": "elem_writing",
+        "type": "concept",
+        "degree": 1
+      },
+      {
+        "id": "chn_writing",
+        "type": "concept",
+        "degree": 3
+      }
+    ],
+    "古诗词": [
+      {
+        "id": "elem_ancient_poetry",
+        "type": "concept",
+        "degree": 1
+      },
+      {
+        "id": "chn_ancient_poetry",
+        "type": "concept",
+        "degree": 2
+      }
+    ],
+    "呼吸作用": [
+      {
+        "id": "mid_respiration",
+        "type": "concept",
+        "degree": 1
+      },
+      {
+        "id": "bio_respiration",
+        "type": "concept",
+        "degree": 1
+      }
+    ],
+    "拼音": [
+      {
+        "id": "elem_pinyin",
+        "type": "concept",
+        "degree": 1
+      },
+      {
+        "id": "chn_pinyin",
+        "type": "concept",
+        "degree": 1
+      }
+    ],
+    "欧姆定律": [
+      {
+        "id": "phys_ohm_law",
+        "type": "law",
+        "degree": 2
+      },
+      {
+        "id": "mid_ohm_law",
+        "type": "law",
+        "degree": 1
+      }
+    ],
+    "电功率": [
+      {
+        "id": "phys_electric_power",
+        "type": "concept",
+        "degree": 1
+      },
+      {
+        "id": "mid_electric_power",
+        "type": "concept",
+        "degree": 1
+      }
+    ],
+    "阅读": [
+      {
+        "id": "elem_reading",
+        "type": "concept",
+        "degree": 3
+      },
+      {
+        "id": "elem_english_reading",
+        "type": "concept",
+        "degree": 1
+      }
+    ]
+  },
+  "prerequisite_cycles_detail": [],
+  "eval_seed_coverage_by_subject": {
+    "biology": {
+      "hits": 7,
+      "total": 8,
+      "rate": 0.875
+    },
+    "chemistry": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "chinese": {
+      "hits": 2,
+      "total": 8,
+      "rate": 0.25
+    },
+    "english": {
+      "hits": 2,
+      "total": 8,
+      "rate": 0.25
+    },
+    "geography": {
+      "hits": 6,
+      "total": 7,
+      "rate": 0.8571
+    },
+    "history": {
+      "hits": 5,
+      "total": 7,
+      "rate": 0.7143
+    },
+    "math": {
+      "hits": 12,
+      "total": 18,
+      "rate": 0.6667
+    },
+    "olympiad": {
+      "hits": 6,
+      "total": 8,
+      "rate": 0.75
+    },
+    "physics": {
+      "hits": 7,
+      "total": 14,
+      "rate": 0.5
+    },
+    "politics": {
+      "hits": 4,
+      "total": 6,
+      "rate": 0.6667
+    },
+    "science": {
+      "hits": 4,
+      "total": 6,
+      "rate": 0.6667
+    }
+  },
+  "eval_zero_seed_questions": [
+    {
+      "id": "math_001",
+      "subject": "math",
+      "question": "计算：2 + 3 × 4 = ?",
+      "expected_keywords": [
+        "四则运算",
+        "先乘除",
+        "运算顺序"
+      ]
+    },
+    {
+      "id": "math_002",
+      "subject": "math",
+      "question": "1/2 和 1/3 哪个更大？",
+      "expected_keywords": [
+        "分数",
+        "分子",
+        "分母"
+      ]
+    },
+    {
+      "id": "math_007",
+      "subject": "math",
+      "question": "计算：(-3) + 5 - (-2)",
+      "expected_keywords": [
+        "有理数",
+        "负数",
+        "加减"
+      ]
+    },
+    {
+      "id": "math_008",
+      "subject": "math",
+      "question": "解方程：2x + 5 = 13",
+      "expected_keywords": [
+        "一元一次方程",
+        "移项",
+        "方程"
+      ]
+    },
+    {
+      "id": "math_009",
+      "subject": "math",
+      "question": "解方程：x² - 4 = 0",
+      "expected_keywords": [
+        "一元二次方程",
+        "因式分解",
+        "平方根"
+      ]
+    },
+    {
+      "id": "math_010",
+      "subject": "math",
+      "question": "解方程：x² - 5x + 6 = 0",
+      "expected_keywords": [
+        "一元二次方程",
+        "因式分解",
+        "求根"
+      ]
+    },
+    {
+      "id": "phys_001",
+      "subject": "physics",
+      "question": "光在真空中的传播速度约为多少？",
+      "expected_keywords": [
+        "光",
+        "真空",
+        "光速"
+      ]
+    },
+    {
+      "id": "phys_004",
+      "subject": "physics",
+      "question": "一个体积为 2m³ 的物体，密度为 500kg/m³，其质量是多少？",
+      "expected_keywords": [
+        "密度",
+        "质量",
+        "体积"
+      ]
+    },
+    {
+      "id": "phys_005",
+      "subject": "physics",
+      "question": "牛顿第一定律的核心内容是什么？",
+      "expected_keywords": [
+        "牛顿第一定律",
+        "惯性",
+        "匀速直线运动"
+      ]
+    },
+    {
+      "id": "phys_010",
+      "subject": "physics",
+      "question": "物体做自由落体运动，3秒末的速度是多少？(g=10m/s²)",
+      "expected_keywords": [
+        "自由落体",
+        "重力加速度"
+      ]
+    },
+    {
+      "id": "phys_011",
+      "subject": "physics",
+      "question": "物体做自由落体运动，2秒内下落的距离是多少？(g=10m/s²)",
+      "expected_keywords": [
+        "自由落体",
+        "位移",
+        "下落"
+      ]
+    },
+    {
+      "id": "phys_012",
+      "subject": "physics",
+      "question": "牛顿第二定律的表达式是什么？",
+      "expected_keywords": [
+        "牛顿第二定律",
+        "加速度",
+        "合力"
+      ]
+    },
+    {
+      "id": "phys_014",
+      "subject": "physics",
+      "question": "动能定理的表达式是什么？",
+      "expected_keywords": [
+        "动能",
+        "功",
+        "能量"
+      ]
+    },
+    {
+      "id": "bio_002",
+      "subject": "biology",
+      "question": "人体最大的器官是什么？",
+      "expected_keywords": [
+        "皮肤",
+        "器官"
+      ]
+    },
+    {
+      "id": "chn_001",
+      "subject": "chinese",
+      "question": "《静夜思》的作者是谁？",
+      "expected_keywords": [
+        "静夜思",
+        "李白",
+        "古诗"
+      ]
+    },
+    {
+      "id": "chn_002",
+      "subject": "chinese",
+      "question": "“春眠不觉晓”的下一句是什么？",
+      "expected_keywords": [
+        "春晓",
+        "孟浩然",
+        "古诗"
+      ]
+    },
+    {
+      "id": "chn_003",
+      "subject": "chinese",
+      "question": "《春》这篇散文的作者是谁？",
+      "expected_keywords": [
+        "朱自清",
+        "散文"
+      ]
+    },
+    {
+      "id": "chn_004",
+      "subject": "chinese",
+      "question": "《岳阳楼记》的作者是谁？",
+      "expected_keywords": [
+        "岳阳楼记",
+        "范仲淹",
+        "文言文"
+      ]
+    },
+    {
+      "id": "chn_007",
+      "subject": "chinese",
+      "question": "《红楼梦》的作者是谁？",
+      "expected_keywords": [
+        "红楼梦",
+        "曹雪芹"
+      ]
+    },
+    {
+      "id": "chn_008",
+      "subject": "chinese",
+      "question": "《出师表》的作者是谁？",
+      "expected_keywords": [
+        "出师表",
+        "诸葛亮",
+        "文言文"
+      ]
+    },
+    {
+      "id": "eng_001",
+      "subject": "english",
+      "question": "What color is the sky?",
+      "expected_keywords": [
+        "颜色",
+        "词汇",
+        "英语"
+      ]
+    },
+    {
+      "id": "eng_002",
+      "subject": "english",
+      "question": "What is the past tense of 'go'?",
+      "expected_keywords": [
+        "一般过去时",
+        "过去式",
+        "不规则动词"
+      ]
+    },
+    {
+      "id": "eng_003",
+      "subject": "english",
+      "question": "The plural form of 'child' is ______",
+      "expected_keywords": [
+        "名词复数",
+        "复数"
+      ]
+    },
+    {
+      "id": "eng_004",
+      "subject": "english",
+      "question": "She ______ (go) to school every day.",
+      "expected_keywords": [
+        "一般现在时",
+        "第三人称单数"
+      ]
+    },
+    {
+      "id": "eng_006",
+      "subject": "english",
+      "question": "The past participle of 'write' is ______",
+      "expected_keywords": [
+        "不规则动词",
+        "过去分词"
+      ]
+    },
+    {
+      "id": "eng_007",
+      "subject": "english",
+      "question": "英语被动语态的基本结构是什么？",
+      "expected_keywords": [
+        "被动语态",
+        "语态",
+        "过去分词"
+      ]
+    },
+    {
+      "id": "his_003",
+      "subject": "history",
+      "question": "丝绸之路是在中国哪个朝代开辟的？",
+      "expected_keywords": [
+        "汉",
+        "张骞",
+        "丝绸之路"
+      ]
+    },
+    {
+      "id": "his_007",
+      "subject": "history",
+      "question": "五四运动爆发于哪一年？",
+      "expected_keywords": [
+        "五四运动",
+        "1919",
+        "近代史"
+      ]
+    },
+    {
+      "id": "geo_002",
+      "subject": "geography",
+      "question": "中国最长的河流是什么？",
+      "expected_keywords": [
+        "长江",
+        "河流"
+      ]
+    },
+    {
+      "id": "pol_001",
+      "subject": "politics",
+      "question": "我国的根本大法是什么？",
+      "expected_keywords": [
+        "宪法",
+        "法治",
+        "法律"
+      ]
+    },
+    {
+      "id": "pol_004",
+      "subject": "politics",
+      "question": "商品的两个基本属性是什么？",
+      "expected_keywords": [
+        "经济",
+        "商品",
+        "价值"
+      ]
+    },
+    {
+      "id": "sci_002",
+      "subject": "science",
+      "question": "太阳系中距离太阳最近的行星是哪一颗？",
+      "expected_keywords": [
+        "太阳系",
+        "行星",
+        "水星"
+      ]
+    },
+    {
+      "id": "sci_005",
+      "subject": "science",
+      "question": "植物根的主要作用是什么？",
+      "expected_keywords": [
+        "植物",
+        "根",
+        "水分"
+      ]
+    },
+    {
+      "id": "oly_007",
+      "subject": "olympiad",
+      "question": "从1加到100的和是多少？",
+      "expected_keywords": [
+        "等差数列",
+        "高斯",
+        "求和"
+      ]
+    },
+    {
+      "id": "oly_008",
+      "subject": "olympiad",
+      "question": "哥哥比弟弟大12岁，今年哥哥的年龄是弟弟的3倍，弟弟今年几岁？",
+      "expected_keywords": [
+        "差倍问题",
+        "线段图"
+      ]
+    }
+  ]
+}
