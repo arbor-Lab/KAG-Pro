@@ -1,0 +1,1439 @@
+{
+  "timestamp": "2026-12-29T11:25:11.812571",
+  "llm_calls": 0,
+  "inputs": {
+    "raw_kg_path": "data/kg_pilot_4subj.json",
+    "checkpoint_path": "benchmarks/results/kg_pilot_4subj_checkpoint.jsonl",
+    "persist_dir": "data/chroma_db",
+    "cosine_threshold": 0.9,
+    "min_related_confidence_v2": 0.9
+  },
+  "outputs": {
+    "cleaned_v1_path": "data/kg_pilot_4subj_cleaned_v1.json",
+    "cleaned_v2_path": "data/kg_pilot_4subj_cleaned_v2.json"
+  },
+  "health_progression": {
+    "baseline_raw": {
+      "entities": 5082,
+      "relations": 4972,
+      "components": 729,
+      "largest_component": 2350,
+      "isolated_nodes": 6,
+      "avg_degree": 1.859,
+      "relation_counts": {
+        "prerequisite": 1122,
+        "contains": 1356,
+        "common_mistake": 751,
+        "related_to": 1743
+      },
+      "related_to_ratio": 0.3506,
+      "prerequisite_cycles": 17,
+      "redundant_related_to": 133,
+      "bidirectional_related_to_pairs": 32,
+      "isolated_2node_related_to_pairs": 185
+    },
+    "after_stage1_subject_purge": {
+      "entities": 4623,
+      "relations": 4568,
+      "components": 634,
+      "largest_component": 2233,
+      "isolated_nodes": 6,
+      "avg_degree": 1.873,
+      "relation_counts": {
+        "prerequisite": 1067,
+        "contains": 1247,
+        "common_mistake": 677,
+        "related_to": 1577
+      },
+      "related_to_ratio": 0.3452,
+      "prerequisite_cycles": 17,
+      "redundant_related_to": 124,
+      "bidirectional_related_to_pairs": 32,
+      "isolated_2node_related_to_pairs": 166
+    },
+    "after_stage2_entity_dedup": {
+      "entities": 4589,
+      "relations": 4560,
+      "components": 622,
+      "largest_component": 2233,
+      "isolated_nodes": 6,
+      "avg_degree": 1.881,
+      "relation_counts": {
+        "prerequisite": 1064,
+        "contains": 1245,
+        "common_mistake": 677,
+        "related_to": 1574
+      },
+      "related_to_ratio": 0.3452,
+      "prerequisite_cycles": 18,
+      "redundant_related_to": 128,
+      "bidirectional_related_to_pairs": 33,
+      "isolated_2node_related_to_pairs": 163
+    },
+    "after_stage3_prereq_repair": {
+      "entities": 4589,
+      "relations": 4539,
+      "components": 622,
+      "largest_component": 2233,
+      "isolated_nodes": 6,
+      "avg_degree": 1.881,
+      "relation_counts": {
+        "prerequisite": 1036,
+        "related_to": 1581,
+        "contains": 1245,
+        "common_mistake": 677
+      },
+      "related_to_ratio": 0.3483,
+      "prerequisite_cycles": 0,
+      "redundant_related_to": 126,
+      "bidirectional_related_to_pairs": 33,
+      "isolated_2node_related_to_pairs": 163
+    },
+    "cleaned_v1": {
+      "entities": 4589,
+      "relations": 4390,
+      "components": 622,
+      "largest_component": 2233,
+      "isolated_nodes": 6,
+      "avg_degree": 1.881,
+      "relation_counts": {
+        "prerequisite": 1036,
+        "related_to": 1432,
+        "contains": 1245,
+        "common_mistake": 677
+      },
+      "related_to_ratio": 0.3262,
+      "prerequisite_cycles": 0,
+      "redundant_related_to": 1,
+      "bidirectional_related_to_pairs": 0,
+      "isolated_2node_related_to_pairs": 161
+    },
+    "cleaned_v2": {
+      "entities": 4075,
+      "relations": 3925,
+      "components": 508,
+      "largest_component": 1561,
+      "isolated_nodes": 6,
+      "avg_degree": 1.89,
+      "relation_counts": {
+        "prerequisite": 1036,
+        "related_to": 967,
+        "contains": 1245,
+        "common_mistake": 677
+      },
+      "related_to_ratio": 0.2464,
+      "prerequisite_cycles": 0,
+      "redundant_related_to": 1,
+      "bidirectional_related_to_pairs": 0,
+      "isolated_2node_related_to_pairs": 5
+    }
+  },
+  "evidence_id_alignment": {
+    "baseline_raw": {
+      "total_evidence_refs": 7187,
+      "exact_chroma_hits": 0,
+      "hit_rate": 0.0
+    },
+    "cleaned_v1": {
+      "total_evidence_refs": 6551,
+      "exact_chroma_hits": 6551,
+      "hit_rate": 1.0
+    },
+    "cleaned_v2": {
+      "total_evidence_refs": 6016,
+      "exact_chroma_hits": 6016,
+      "hit_rate": 1.0
+    }
+  },
+  "stage1_subject_purge": {
+    "checkpoint_chunks": 1394,
+    "kept_chunks": 1236,
+    "dropped_non_4subj_chunks": 158,
+    "relabeled_in_4subj_chunks": 6,
+    "raw_triples": 5104,
+    "kept_triples": 4680,
+    "dropped_non_4subj_triples": 424,
+    "relabeled_in_4subj_triples": 20,
+    "evidence_ids_realigned": 4680
+  },
+  "stage2_entity_dedup": {
+    "clusters_merged": 33,
+    "entities_collapsed": 34,
+    "exact_norm_pairs": 34,
+    "semantic_pairs": 0,
+    "guard_blocks": {},
+    "dropped_self_loops": 0,
+    "dropped_duplicate_edges": 8,
+    "all_merges": [
+      {
+        "canonical_id": "auto_3028",
+        "canonical": "草生长速度",
+        "members": [
+          "草的生长速度"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_0267",
+        "canonical": "正弦二倍角公式",
+        "members": [
+          "正弦的二倍角公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_2656",
+        "canonical": "光电子最大初动能",
+        "members": [
+          "光电子的最大初动能"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_0520",
+        "canonical": "二次函数图像",
+        "members": [
+          "二次函数图象"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 4
+      },
+      {
+        "canonical_id": "auto_0587",
+        "canonical": "基因自由组合定律",
+        "members": [
+          "基因的自由组合定律"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1684",
+        "canonical": "基因的选择性表达",
+        "members": [
+          "基因选择性表达"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 5
+      },
+      {
+        "canonical_id": "auto_0710",
+        "canonical": "溶质质量分数",
+        "members": [
+          "溶质的质量分数"
+        ],
+        "subject": "chemistry",
+        "max_similarity": 1.0,
+        "evidence_count": 5
+      },
+      {
+        "canonical_id": "auto_0750",
+        "canonical": "二次根式化简",
+        "members": [
+          "二次根式的化简"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_0894",
+        "canonical": "电流方向",
+        "members": [
+          "电流的方向"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 6
+      },
+      {
+        "canonical_id": "auto_3181",
+        "canonical": "向量模",
+        "members": [
+          "向量的模"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1087",
+        "canonical": "细胞全能性",
+        "members": [
+          "细胞的全能性"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_1134",
+        "canonical": "函数奇偶性",
+        "members": [
+          "函数的奇偶性"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 4
+      },
+      {
+        "canonical_id": "auto_1137",
+        "canonical": "函数单调性",
+        "members": [
+          "函数的单调性"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 6
+      },
+      {
+        "canonical_id": "auto_1600",
+        "canonical": "排开液体体积",
+        "members": [
+          "排开液体的体积"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 5
+      },
+      {
+        "canonical_id": "auto_1314",
+        "canonical": "点电荷电场",
+        "members": [
+          "点电荷的电场"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_1329",
+        "canonical": "圆的面积公式",
+        "members": [
+          "圆面积公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1366",
+        "canonical": "基因分离定律",
+        "members": [
+          "基因的分离定律"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_2152",
+        "canonical": "密码子简并性",
+        "members": [
+          "密码子的简并性"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1876",
+        "canonical": "两点间距离公式",
+        "members": [
+          "两点间的距离公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1964",
+        "canonical": "三集合容斥公式",
+        "members": [
+          "三个集合的容斥公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_4076",
+        "canonical": "小数大小比较",
+        "members": [
+          "小数的大小比较"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_2213",
+        "canonical": "一次函数图像",
+        "members": [
+          "一次函数的图像",
+          "一次函数图象"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_3089",
+        "canonical": "速度位移关系",
+        "members": [
+          "速度-位移关系"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3167",
+        "canonical": "物体浮沉条件",
+        "members": [
+          "物体的浮沉条件"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3217",
+        "canonical": "长方体体积公式",
+        "members": [
+          "长方体的体积公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3329",
+        "canonical": "电流定义式",
+        "members": [
+          "电流的定义式"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_4409",
+        "canonical": "正方体体积公式",
+        "members": [
+          "正方体的体积公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3559",
+        "canonical": "整式乘法",
+        "members": [
+          "整式的乘法"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3850",
+        "canonical": "磁通量变化率",
+        "members": [
+          "磁通量的变化率"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_4032",
+        "canonical": "椭圆标准方程",
+        "members": [
+          "椭圆的标准方程"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_4024",
+        "canonical": "星期几推算",
+        "members": [
+          "星期几的推算"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_4455",
+        "canonical": "圆半径",
+        "members": [
+          "圆的半径"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_4429",
+        "canonical": "两个集合的容斥公式",
+        "members": [
+          "两集合容斥公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      }
+    ],
+    "sampled_merges": [
+      {
+        "canonical_id": "auto_0750",
+        "canonical": "二次根式化简",
+        "members": [
+          "二次根式的化简"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_0267",
+        "canonical": "正弦二倍角公式",
+        "members": [
+          "正弦的二倍角公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_3167",
+        "canonical": "物体浮沉条件",
+        "members": [
+          "物体的浮沉条件"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_0894",
+        "canonical": "电流方向",
+        "members": [
+          "电流的方向"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 6
+      },
+      {
+        "canonical_id": "auto_4429",
+        "canonical": "两个集合的容斥公式",
+        "members": [
+          "两集合容斥公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_3850",
+        "canonical": "磁通量变化率",
+        "members": [
+          "磁通量的变化率"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_0587",
+        "canonical": "基因自由组合定律",
+        "members": [
+          "基因的自由组合定律"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_4024",
+        "canonical": "星期几推算",
+        "members": [
+          "星期几的推算"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_0520",
+        "canonical": "二次函数图像",
+        "members": [
+          "二次函数图象"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 4
+      },
+      {
+        "canonical_id": "auto_2213",
+        "canonical": "一次函数图像",
+        "members": [
+          "一次函数的图像",
+          "一次函数图象"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_2152",
+        "canonical": "密码子简并性",
+        "members": [
+          "密码子的简并性"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_2656",
+        "canonical": "光电子最大初动能",
+        "members": [
+          "光电子的最大初动能"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1876",
+        "canonical": "两点间距离公式",
+        "members": [
+          "两点间的距离公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1600",
+        "canonical": "排开液体体积",
+        "members": [
+          "排开液体的体积"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 5
+      },
+      {
+        "canonical_id": "auto_4455",
+        "canonical": "圆半径",
+        "members": [
+          "圆的半径"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3028",
+        "canonical": "草生长速度",
+        "members": [
+          "草的生长速度"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_3329",
+        "canonical": "电流定义式",
+        "members": [
+          "电流的定义式"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_0710",
+        "canonical": "溶质质量分数",
+        "members": [
+          "溶质的质量分数"
+        ],
+        "subject": "chemistry",
+        "max_similarity": 1.0,
+        "evidence_count": 5
+      },
+      {
+        "canonical_id": "auto_3217",
+        "canonical": "长方体体积公式",
+        "members": [
+          "长方体的体积公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_4032",
+        "canonical": "椭圆标准方程",
+        "members": [
+          "椭圆的标准方程"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3181",
+        "canonical": "向量模",
+        "members": [
+          "向量的模"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_3089",
+        "canonical": "速度位移关系",
+        "members": [
+          "速度-位移关系"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 2
+      },
+      {
+        "canonical_id": "auto_1964",
+        "canonical": "三集合容斥公式",
+        "members": [
+          "三个集合的容斥公式"
+        ],
+        "subject": "math",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_1314",
+        "canonical": "点电荷电场",
+        "members": [
+          "点电荷的电场"
+        ],
+        "subject": "physics",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      },
+      {
+        "canonical_id": "auto_1087",
+        "canonical": "细胞全能性",
+        "members": [
+          "细胞的全能性"
+        ],
+        "subject": "biology",
+        "max_similarity": 1.0,
+        "evidence_count": 3
+      }
+    ]
+  },
+  "stage3_prerequisite_repair": {
+    "total_repairs": 30,
+    "repairs": [
+      {
+        "before": {
+          "source": "验证",
+          "relation": "prerequisite",
+          "target": "应用"
+        },
+        "after": {
+          "source": "验证",
+          "relation": "related_to",
+          "target": "应用"
+        },
+        "action": "demote_or_reverse",
+        "reason": "method_or_action_head_demoted",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "二元一次方程组的解",
+          "relation": "prerequisite",
+          "target": "二元一次方程组"
+        },
+        "after": {
+          "source": "二元一次方程组",
+          "relation": "prerequisite",
+          "target": "二元一次方程组的解"
+        },
+        "action": "demote_or_reverse",
+        "reason": "derived_attribute_direction_reversed",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "画示意图",
+          "relation": "prerequisite",
+          "target": "火车过桥问题"
+        },
+        "after": {
+          "source": "画示意图",
+          "relation": "related_to",
+          "target": "火车过桥问题"
+        },
+        "action": "demote_or_reverse",
+        "reason": "method_or_action_head_demoted",
+        "confidence": 0.85
+      },
+      {
+        "before": {
+          "source": "直线与平面平行的判定定理",
+          "relation": "prerequisite",
+          "target": "直线与平面平行"
+        },
+        "after": {
+          "source": "直线与平面平行",
+          "relation": "prerequisite",
+          "target": "直线与平面平行的判定定理"
+        },
+        "action": "demote_or_reverse",
+        "reason": "derived_attribute_direction_reversed",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "列方程",
+          "relation": "prerequisite",
+          "target": "解方程"
+        },
+        "after": {
+          "source": "列方程",
+          "relation": "related_to",
+          "target": "解方程"
+        },
+        "action": "demote_or_reverse",
+        "reason": "method_or_action_head_demoted",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "列举法",
+          "relation": "prerequisite",
+          "target": "最大公因数"
+        },
+        "after": {
+          "source": "列举法",
+          "relation": "related_to",
+          "target": "最大公因数"
+        },
+        "action": "demote_or_reverse",
+        "reason": "method_or_action_head_demoted",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "列举法",
+          "relation": "prerequisite",
+          "target": "最小公倍数"
+        },
+        "after": {
+          "source": "列举法",
+          "relation": "related_to",
+          "target": "最小公倍数"
+        },
+        "action": "demote_or_reverse",
+        "reason": "method_or_action_head_demoted",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "原电池",
+          "relation": "prerequisite",
+          "target": "自发氧化还原反应"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.90_vs_4.00)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "反射弧",
+          "relation": "prerequisite",
+          "target": "反射"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.90_vs_2.70)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "液体压强公式",
+          "relation": "prerequisite",
+          "target": "深度"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.80_vs_3.40)",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "平行四边形面积公式",
+          "relation": "prerequisite",
+          "target": "梯形面积公式"
+        },
+        "after": {
+          "source": "平行四边形面积公式",
+          "relation": "related_to",
+          "target": "梯形面积公式"
+        },
+        "action": "demote_or_reverse",
+        "reason": "bidirectional_tie_demoted_to_related_to",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "梯形面积公式",
+          "relation": "prerequisite",
+          "target": "平行四边形面积公式"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_tie_reverse_dropped",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "函数奇偶性",
+          "relation": "prerequisite",
+          "target": "定义域关于原点对称"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.90_vs_2.50)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "函数单调性",
+          "relation": "prerequisite",
+          "target": "函数定义域"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.70_vs_2.40)",
+        "confidence": 0.85
+      },
+      {
+        "before": {
+          "source": "极值点判定",
+          "relation": "prerequisite",
+          "target": "导数符号变化"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(3.30_vs_1.80)",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "圆的一般方程",
+          "relation": "prerequisite",
+          "target": "配方法"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.80_vs_5.40)",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "乘法原理",
+          "relation": "prerequisite",
+          "target": "分步计数"
+        },
+        "after": {
+          "source": "乘法原理",
+          "relation": "related_to",
+          "target": "分步计数"
+        },
+        "action": "demote_or_reverse",
+        "reason": "bidirectional_tie_demoted_to_related_to",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "分步计数",
+          "relation": "prerequisite",
+          "target": "乘法原理"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_tie_reverse_dropped",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "平均速度",
+          "relation": "prerequisite",
+          "target": "总路程"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.90_vs_3.80)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "平均速度",
+          "relation": "prerequisite",
+          "target": "总时间"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(1.90_vs_3.80)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "解三角形",
+          "relation": "prerequisite",
+          "target": "正弦定理"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(4.40_vs_3.40)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "异分母分数加减法",
+          "relation": "prerequisite",
+          "target": "同分母分数加减法"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(4.04_vs_1.80)",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "回复力",
+          "relation": "prerequisite",
+          "target": "简谐运动"
+        },
+        "after": {
+          "source": "回复力",
+          "relation": "related_to",
+          "target": "简谐运动"
+        },
+        "action": "demote_or_reverse",
+        "reason": "bidirectional_tie_demoted_to_related_to",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "简谐运动",
+          "relation": "prerequisite",
+          "target": "回复力"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_tie_reverse_dropped",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "库仑定律",
+          "relation": "prerequisite",
+          "target": "点电荷"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(3.40_vs_1.90)",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "追及时间",
+          "relation": "prerequisite",
+          "target": "追及路程"
+        },
+        "after": {
+          "source": "追及时间",
+          "relation": "related_to",
+          "target": "追及路程"
+        },
+        "action": "demote_or_reverse",
+        "reason": "bidirectional_tie_demoted_to_related_to",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "追及路程",
+          "relation": "prerequisite",
+          "target": "追及时间"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_tie_reverse_dropped",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "追及时间",
+          "relation": "prerequisite",
+          "target": "速度差"
+        },
+        "after": {
+          "source": "追及时间",
+          "relation": "related_to",
+          "target": "速度差"
+        },
+        "action": "demote_or_reverse",
+        "reason": "bidirectional_tie_demoted_to_related_to",
+        "confidence": 0.9
+      },
+      {
+        "before": {
+          "source": "速度差",
+          "relation": "prerequisite",
+          "target": "追及时间"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_tie_reverse_dropped",
+        "confidence": 0.95
+      },
+      {
+        "before": {
+          "source": "点的坐标",
+          "relation": "prerequisite",
+          "target": "平面直角坐标系"
+        },
+        "after": null,
+        "action": "drop",
+        "reason": "bidirectional_cycle_dropped_weaker(3.40_vs_1.90)",
+        "confidence": 0.95
+      }
+    ]
+  },
+  "stage4_related_to_pruning": {
+    "v1": {
+      "dropped_edges_by_reason": {
+        "redundant_with_strong_relation": 125,
+        "bidirectional_duplicate_related_to": 24
+      },
+      "total_dropped_related_to": 149,
+      "pruned_orphan_auto_entities": 0,
+      "sampled_dropped": [
+        {
+          "source": "船速",
+          "relation": "related_to",
+          "target": "顺水速度",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "空集",
+          "relation": "related_to",
+          "target": "子集",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "平均数",
+          "relation": "related_to",
+          "target": "加权平均数",
+          "confidence": 0.85,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "万有引力",
+          "relation": "related_to",
+          "target": "重力",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "光合作用",
+          "relation": "related_to",
+          "target": "呼吸作用",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "顺水速度",
+          "relation": "related_to",
+          "target": "船速",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "平均数",
+          "relation": "related_to",
+          "target": "总数量",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "速度",
+          "relation": "related_to",
+          "target": "时间",
+          "confidence": 0.8,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "中和反应",
+          "relation": "related_to",
+          "target": "酸与碱反应",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "充分条件",
+          "relation": "related_to",
+          "target": "推出关系",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "运动的相对性",
+          "relation": "related_to",
+          "target": "参照物",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "体循环",
+          "relation": "related_to",
+          "target": "肺循环",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "双曲线渐近线",
+          "relation": "related_to",
+          "target": "双曲线标准方程",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "负数大小比较",
+          "relation": "related_to",
+          "target": "数轴",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "双曲线离心率",
+          "relation": "related_to",
+          "target": "双曲线开口大小",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "非纯电阻电路",
+          "relation": "related_to",
+          "target": "焦耳定律",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "数位顺序表",
+          "relation": "related_to",
+          "target": "写数",
+          "confidence": 0.9,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "凝华",
+          "relation": "related_to",
+          "target": "放热",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "酒精发酵",
+          "relation": "related_to",
+          "target": "无氧呼吸",
+          "confidence": 0.95,
+          "reason": "redundant_with_strong_relation"
+        },
+        {
+          "source": "因数",
+          "relation": "related_to",
+          "target": "质数",
+          "confidence": 0.85,
+          "reason": "redundant_with_strong_relation"
+        }
+      ]
+    },
+    "v2_incremental": {
+      "dropped_edges_by_reason": {
+        "low_confidence_related_to": 335,
+        "isolated_2node_related_to_fragment": 130
+      },
+      "total_dropped_related_to": 465,
+      "pruned_orphan_auto_entities": 514,
+      "sampled_dropped": [
+        {
+          "source": "平行直线",
+          "relation": "related_to",
+          "target": "斜率相等",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "镁与氧气反应",
+          "relation": "related_to",
+          "target": "氧化镁",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "三角函数奇偶性",
+          "relation": "related_to",
+          "target": "三角函数最小正周期",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "竞争关系曲线",
+          "relation": "related_to",
+          "target": "负相关",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "总和",
+          "relation": "related_to",
+          "target": "倍数",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "铁钉生锈",
+          "relation": "related_to",
+          "target": "氧化铁",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "接触面积",
+          "relation": "related_to",
+          "target": "反应速率",
+          "confidence": 0.95,
+          "reason": "isolated_2node_related_to_fragment"
+        },
+        {
+          "source": "公因数",
+          "relation": "related_to",
+          "target": "公倍数",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "规律",
+          "relation": "related_to",
+          "target": "字母式子",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "整数乘法意义",
+          "relation": "related_to",
+          "target": "分数乘法意义",
+          "confidence": 0.9,
+          "reason": "isolated_2node_related_to_fragment"
+        },
+        {
+          "source": "向量平行坐标判定",
+          "relation": "related_to",
+          "target": "坐标比例关系",
+          "confidence": 0.9,
+          "reason": "isolated_2node_related_to_fragment"
+        },
+        {
+          "source": "简谐运动的x-t图像",
+          "relation": "related_to",
+          "target": "加速度变化趋势",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "等腰梯形",
+          "relation": "related_to",
+          "target": "梯形定义",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "深度",
+          "relation": "related_to",
+          "target": "自由液面",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "总体方差",
+          "relation": "related_to",
+          "target": "样本方差",
+          "confidence": 0.9,
+          "reason": "isolated_2node_related_to_fragment"
+        },
+        {
+          "source": "染色体变异",
+          "relation": "related_to",
+          "target": "基因突变",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "钠与氧气反应",
+          "relation": "related_to",
+          "target": "反应条件",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "整万数改写",
+          "relation": "related_to",
+          "target": "整亿数改写",
+          "confidence": 0.9,
+          "reason": "isolated_2node_related_to_fragment"
+        },
+        {
+          "source": "酸与盐反应",
+          "relation": "related_to",
+          "target": "复分解反应",
+          "confidence": 0.85,
+          "reason": "low_confidence<0.9"
+        },
+        {
+          "source": "相关系数",
+          "relation": "related_to",
+          "target": "拟合效果",
+          "confidence": 0.9,
+          "reason": "isolated_2node_related_to_fragment"
+        }
+      ]
+    }
+  }
+}

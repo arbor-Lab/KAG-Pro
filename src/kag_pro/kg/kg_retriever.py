@@ -59,6 +59,7 @@ class KGRetriever:
         bridge_per_entity_k: int = 2,
         bridge_score_discount: float = 0.92,
         max_bridge_slots: int = 2,
+        relation_weights: dict[str, float] | None = None,
     ):
         self._kg = kg
         self._store = vector_store
@@ -75,6 +76,7 @@ class KGRetriever:
         self._bridge_per_entity_k = max(1, int(bridge_per_entity_k))
         self._bridge_score_discount = float(bridge_score_discount)
         self._max_bridge_slots = max(0, int(max_bridge_slots))
+        self._relation_weights = dict(relation_weights) if relation_weights else None
         self._entity_stats: dict[str, dict] | None = None
 
     def _core_stats(self) -> dict[str, dict]:
@@ -141,6 +143,7 @@ class KGRetriever:
                 top_n=25,
                 hops=self._ppr_hops,
                 drop_mistake_leaves=self._drop_mistake_leaves,
+                relation_weights=self._relation_weights,
             )
             if (self._use_ppr and kg_entities)
             else {}
