@@ -424,73 +424,6 @@ export function ComposerBar({
           </div>
         ) : null}
 
-        {/* Active tutor mode banner inside input card (ChatGPT Study Mode style pill) */}
-        <div
-          className="flex flex-nowrap items-center justify-between gap-2 border-b px-3.5 py-2 text-[12px] sm:px-4"
-          style={{
-            borderColor: 'var(--border-subtle)',
-            backgroundColor:
-              tutorMode === 'guided' ? 'var(--study-prompt-bg)' : 'transparent',
-            borderTopLeftRadius: 'var(--radius-composer)',
-            borderTopRightRadius: 'var(--radius-composer)',
-          }}
-        >
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            <span
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--radius-full)] border px-2 py-0.5 text-[11.5px] font-medium"
-              style={
-                tutorMode === 'guided'
-                  ? {
-                      backgroundColor: 'var(--bg-elevated)',
-                      borderColor: 'var(--accent-border)',
-                      color: 'var(--accent-primary)',
-                    }
-                  : {
-                      backgroundColor: 'var(--bg-surface)',
-                      borderColor: 'var(--border-subtle)',
-                      color: 'var(--text-secondary)',
-                    }
-              }
-            >
-              {tutorMode === 'guided' ? (
-                <>
-                  <Compass className="h-3 w-3 shrink-0" strokeWidth={2} />
-                  <span>引导学习</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="h-3 w-3 shrink-0" strokeWidth={2} />
-                  <span>速答模式</span>
-                </>
-              )}
-            </span>
-            <span
-              className="min-w-0 flex-1 truncate text-[12px]"
-              style={{ color: 'var(--text-tertiary)' }}
-            >
-              <span className="sm:hidden">
-                {tutorMode === 'guided' ? '分步启发不剧透' : '结论先行附溯源'}
-              </span>
-              <span className="hidden sm:inline">
-                {tutorMode === 'guided'
-                  ? '分步启发提问，先帮你理清思路、不直接剧透答案'
-                  : '结论先行、短步展开，附轻量教材角标溯源'}
-              </span>
-            </span>
-          </div>
-
-          {tutorMode === 'guided' ? (
-            <button
-              type="button"
-              onClick={() => onChangeTutorMode('direct')}
-              className="shrink-0 whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-0.5 text-[11.5px] font-medium transition-colors hover:bg-[var(--bg-elevated)]"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              切回速答
-            </button>
-          ) : null}
-        </div>
-
         {/* API key required inline gate strip (neutral styling, no demo banner) */}
         {needsApiKey ? (
           <div
@@ -539,8 +472,8 @@ export function ComposerBar({
                     ? '可直接发送识别图片题干，或补充说明…'
                     : '针对这张图片提问（可留空直接解析）…'
                   : tutorMode === 'guided'
-                    ? '引导模式：输入题目、你的想法或卡住的地方…'
-                    : '速答模式：输入学科问题、粘贴题目图片（Ctrl/Cmd+V）或提交错题…'
+                    ? '引导模式：分步启发提问，先帮你理清思路、不直接剧透答案，输入题目或你卡住的地方…'
+                    : '速答模式：直接给结论和讲解，输入你的问题…'
             }
             aria-label="输入问题"
             className="w-full resize-none border-0 bg-transparent text-[15.5px] leading-[1.6] outline-none placeholder:text-[var(--text-tertiary)] disabled:cursor-not-allowed disabled:opacity-65"
@@ -705,13 +638,6 @@ export function ComposerBar({
           </div>
         </div>
       </div>
-
-      <p
-        className="mt-2 text-center text-[12px]"
-        style={{ color: 'var(--text-tertiary)' }}
-      >
-        KAG-Pro 基于中小学教材知识图谱生成讲解并自动核验，支持拖拽/粘贴题目图片识图解析。
-      </p>
     </div>
   );
 }
