@@ -37,6 +37,7 @@ from kag_pro.core.source_metadata import (
 from kag_pro.orchestration.orchestrator import EducationOrchestrator
 from kag_pro.utils.config import get_config
 
+
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     """Fail fast on invalid TEXTBOOK_EDITION_PROFILE at server startup."""
@@ -1207,6 +1208,7 @@ def health_v2():
     try:
         orch = get_orchestrator()
         profile = get_active_edition_profile()
+        cfg = get_config()
         return {
             "status": "ok",
             "document_count": orch.document_count,
@@ -1214,6 +1216,7 @@ def health_v2():
             "services": orch.registry.list_services(),
             "edition_profile": profile["profile_id"],
             "edition_region": profile["region"],
+            "api_configured": bool(str(cfg.get("openai_api_key") or "").strip()),
         }
     except Exception as e:
         return {"status": "error", "detail": str(e)}

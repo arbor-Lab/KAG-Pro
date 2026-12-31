@@ -20,6 +20,9 @@ export interface UiState {
   supportingPaneTab: SupportingPaneTab;
   inspectedMessageId: string | null;
   highlightedSourceIndex: number | null;
+  settingsOpen: boolean;
+  serverApiConfigured: boolean;
+  editionRegion: string;
   lightboxImages: LightboxImageItem[];
   lightboxIndex: number;
 
@@ -39,7 +42,11 @@ export interface UiState {
     highlightSourceIndex?: number | null,
   ) => void;
   setSupportingPaneTab: (tab: SupportingPaneTab) => void;
+  syncInspectedMessage: (messageId: string | null) => void;
   closeSupportingPane: () => void;
+  openSettings: () => void;
+  closeSettings: () => void;
+  setServerHealth: (info: { apiConfigured: boolean; editionRegion?: string }) => void;
   openLightbox: (images: LightboxImageItem[], startIndex?: number) => void;
   setLightboxIndex: (index: number) => void;
   closeLightbox: () => void;
@@ -68,6 +75,9 @@ export const useUiStore = create<UiState>()(
       supportingPaneTab: 'sources',
       inspectedMessageId: null,
       highlightedSourceIndex: null,
+      settingsOpen: false,
+      serverApiConfigured: true,
+      editionRegion: '',
       lightboxImages: [],
       lightboxIndex: 0,
 
@@ -117,11 +127,31 @@ export const useUiStore = create<UiState>()(
 
       setSupportingPaneTab: (tab) => set({ supportingPaneTab: tab }),
 
+      syncInspectedMessage: (messageId) =>
+        set({
+          inspectedMessageId: messageId,
+          highlightedSourceIndex: null,
+        }),
+
       closeSupportingPane: () =>
         set({
           supportingPaneOpen: false,
           highlightedSourceIndex: null,
         }),
+
+      openSettings: () =>
+        set({
+          settingsOpen: true,
+          mobileSidebarOpen: false,
+        }),
+
+      closeSettings: () => set({ settingsOpen: false }),
+
+      setServerHealth: ({ apiConfigured, editionRegion }) =>
+        set((state) => ({
+          serverApiConfigured: apiConfigured,
+          editionRegion: editionRegion ?? state.editionRegion,
+        })),
 
       openLightbox: (images, startIndex = 0) => {
         if (!images.length) return;

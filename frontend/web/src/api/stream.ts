@@ -8,7 +8,7 @@
  */
 
 import type { QueryRequest, SseEvent } from '../types/api';
-import { getByokConfig } from '../utils/cloudByok';
+import { getApiSettings } from '../utils/apiSettings';
 import { ApiError } from './client';
 
 export interface ParsedSseFrame {
@@ -216,15 +216,15 @@ export async function streamQuery(
       bodyPayload.guided_context = request.guided_context;
     }
 
-    const byok = getByokConfig();
+    const apiSettings = getApiSettings();
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       Accept: 'text/event-stream',
     };
-    if (byok.apiKey) {
-      headers['X-LLM-API-Key'] = byok.apiKey;
-      bodyPayload.llm_base_url = byok.baseUrl;
-      bodyPayload.llm_model = byok.model;
+    if (apiSettings.apiKey) {
+      headers['X-LLM-API-Key'] = apiSettings.apiKey;
+      bodyPayload.llm_base_url = apiSettings.baseUrl;
+      bodyPayload.llm_model = apiSettings.model;
     }
 
     response = await fetch('/api/query/stream', {

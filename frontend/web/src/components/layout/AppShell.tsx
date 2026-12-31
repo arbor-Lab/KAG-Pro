@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useApiConfigStatus } from '../../hooks/useApiConfigStatus';
 import { useChatStore } from '../../stores/chatStore';
 import { useUiStore } from '../../stores/uiStore';
 import { ChatCanvas } from '../chat/ChatCanvas';
@@ -6,8 +7,8 @@ import { ImageLightbox } from '../multimodal/ImageLightbox';
 import { KnowledgeGraphView } from '../workspace/KnowledgeGraphView';
 import { MasteryReportView } from '../workspace/MasteryReportView';
 import { PapersFavoritesView } from '../workspace/PapersFavoritesView';
+import { SettingsModal } from './SettingsModal';
 import { Sidebar } from './Sidebar';
-import { CloudDemoBanner } from './CloudDemoBanner';
 import { SupportingPane } from './SupportingPane';
 import { TopBar } from './TopBar';
 
@@ -25,7 +26,10 @@ export function AppShell() {
   const inspectedMessageId = useUiStore((s) => s.inspectedMessageId);
   const highlightedSourceIndex = useUiStore((s) => s.highlightedSourceIndex);
   const setSupportingPaneTab = useUiStore((s) => s.setSupportingPaneTab);
+  const syncInspectedMessage = useUiStore((s) => s.syncInspectedMessage);
   const closeSupportingPane = useUiStore((s) => s.closeSupportingPane);
+  const openSettings = useUiStore((s) => s.openSettings);
+  const { needsApiKey } = useApiConfigStatus();
 
   const [draftPrompt, setDraftPrompt] = useState<string | undefined>(undefined);
 
@@ -51,6 +55,27 @@ export function AppShell() {
     return null;
   }, [activeSession]);
 
+  const prevSessionIdRef = useRef<string | null>(activeSessionId);
+  const prevLatestInspectableIdRef = useRef<string | null>(
+    latestInspectableMessage?.id ?? null,
+  );
+
+  // Auto-refresh the right-side textbook source pane whenever a new answer arrives
+  // (or when switching conversations), while still letting users inspect earlier messages manually.
+  useEffect(() => {
+    const latestId = latestInspectableMessage?.id ?? null;
+    if (prevSessionIdRef.current !== activeSessionId) {
+      prevSessionIdRef.current = activeSessionId;
+      prevLatestInspectableIdRef.current = latestId;
+      syncInspectedMessage(latestId);
+      return;
+    }
+    if (latestId && latestId !== prevLatestInspectableIdRef.current) {
+      prevLatestInspectableIdRef.current = latestId;
+      syncInspectedMessage(latestId);
+    }
+  }, [activeSessionId, latestInspectableMessage?.id, syncInspectedMessage]);
+
   const inspectedMessage = useMemo(() => {
     if (!activeSession) return null;
     if (inspectedMessageId) {
@@ -62,6 +87,10 @@ export function AppShell() {
 
   const handleAskInChat = (prompt: string) => {
     setActiveView('chat');
+    if (needsApiKey) {
+      openSettings();
+      return;
+    }
     void sendMessage(prompt, {
       showReasoning,
       verify: true,
@@ -82,7 +111,6 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar latestInspectableMessage={latestInspectableMessage} />
-        <CloudDemoBanner />
 
         <main className="flex min-h-0 flex-1 overflow-hidden">
           {activeView === 'chat' ? (
@@ -111,8 +139,9 @@ export function AppShell() {
         </main>
       </div>
 
-      {/* Global Lightbox for uploaded & proactive images */}
+      {/* Global Lightbox & Settings Modal */}
       <ImageLightbox />
+      <SettingsModal />
     </div>
   );
 }

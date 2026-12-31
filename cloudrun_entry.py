@@ -1737,26 +1737,22 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"status": "ok"})
                 return
             if path == "/api/health":
-                self._send_json(200, {"status": "ok", "demo_mode": True})
+                self._send_json(200, {"status": "ok"})
                 return
             if path == "/api/v2/health":
                 profile = get_active_edition_profile()
                 self._send_json(200, {
                     "status": "ok",
-                    "demo_mode": True,
-                    "byok_supported": True,
-                    "demo_notice": DEMO_NOTICE,
+                    "api_configured": bool(os.getenv("OPENAI_API_KEY", "").strip()),
                     "edition_profile": profile["profile_id"],
                     "edition_region": profile["region"],
                     "document_count": len(state.textbook_index.chunks),
                     "error_history_count": len(state.error_history),
                     "services": [
-                        "demo-mode",
                         "lexical-textbook-retriever",
                         "knowledge-graph",
                         "bkt-tracer",
                         "knowledge-tree",
-                        "demo-generator",
                     ],
                 })
                 return
@@ -1932,6 +1928,8 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
 
         # Optional per-request BYOK header (never persisted, never logged, redacted from all errors)
         req_api_key = (self.headers.get("X-LLM-API-Key") or "").strip()
+        effective_api_key = req_api_key or os.getenv("OPENAI_API_KEY", "").strip()
+        missing_key_msg = "请先在左下角「设置」中填写 API Key、接口地址和模型名称后再开始提问。"
 
         try:
             if path == "/api/upload-image":
@@ -1981,88 +1979,73 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 history = body.get("history") if isinstance(body.get("history"), list) else None
                 mode = _normalize_mode(body.get("mode"))
                 guided_context = body.get("guided_context") if isinstance(body.get("guided_context"), dict) else None
-                if req_api_key:
-                    ctx = state.build_rag_prompt(
-                        question, history=history, mode=mode, guided_context=guided_context
-                    )
-                    base_url = str(body.get("llm_base_url") or _DEFAULT_LLM_BASE_URL)
-                    model = str(body.get("llm_model") or _DEFAULT_LLM_MODEL)
-                    t_llm = time.perf_counter()
-                    try:
-                        with _open_llm_stream(
-                            base_url=base_url,
-                            model=model,
-                            api_key=req_api_key,
-                            system_prompt=ctx["system_prompt"],
-                            user_prompt=ctx["user_prompt"],
-                            stream=False,
-                        ) as upstream:
-                            raw_resp = json.loads(upstream.read().decode("utf-8"))
-                        choice = (raw_resp.get("choices") or [{}])[0]
-                        answer = str((choice.get("message") or {}).get("content") or "")
-                    except urllib.error.HTTPError as http_err:
-                        err_body = ""
-                        try:
-                            err_body = http_err.read().decode("utf-8", errors="replace")[:240]
-                        except Exception:
-                            pass
-                        self._send_json(
-                            http_err.code if 400 <= http_err.code < 600 else 502,
-                            {"detail": _redact_secret(f"上游模型返回 HTTP {http_err.code}: {err_body}", req_api_key)},
-                        )
-                        return
-                    except Exception as llm_exc:
-                        self._send_json(502, {"detail": _redact_secret(f"上游模型请求失败: {llm_exc}", req_api_key)})
-                        return
-                    quiz_card = None
-                    if mode == "guided":
-                        answer, quiz_card = _extract_quiz_card(
-                            answer, default_kp_id=(ctx.get("guided_state") or {}).get("kp_id", "")
-                        )
-                    timings = dict(ctx["timings"])
-                    timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
-                    timings["total_ms"] = round(sum(timings.values()), 1)
-                    self._send_json(200, {
-                        "question": question,
-                        "answer": answer,
-                        "stage": ctx["stage"],
-                        "mode": mode,
-                        "sources": ctx["sources"],
-                        "citations": ctx["citations"],
-                        "quiz_card": quiz_card,
-                        "guided_state": ctx.get("guided_state"),
-                        "verification": None,
-                        "analysis": ctx["analysis"],
-                        "kg_enrichment": ctx["kg_enrichment"],
-                        "is_diagnosis": False,
-                        "diagnosis_info": None,
-                        "timings": timings,
-                    })
+                if not effective_api_key:
+                    self._send_json(401, {"detail": missing_key_msg})
                     return
 
-                if mode == "direct":
-                    diag = state.try_diagnose(question)
-                    if diag is not None:
-                        self._send_json(200, diag)
-                        return
-                res = state.build_demo_qa(
-                    question, mode=mode, history=history, guided_context=guided_context
+                ctx = state.build_rag_prompt(
+                    question, history=history, mode=mode, guided_context=guided_context
                 )
+                base_url = str(
+                    body.get("llm_base_url")
+                    or os.getenv("OPENAI_BASE_URL")
+                    or _DEFAULT_LLM_BASE_URL
+                )
+                model = str(
+                    body.get("llm_model")
+                    or os.getenv("LLM_MODEL")
+                    or _DEFAULT_LLM_MODEL
+                )
+                t_llm = time.perf_counter()
+                try:
+                    with _open_llm_stream(
+                        base_url=base_url,
+                        model=model,
+                        api_key=effective_api_key,
+                        system_prompt=ctx["system_prompt"],
+                        user_prompt=ctx["user_prompt"],
+                        stream=False,
+                    ) as upstream:
+                        raw_resp = json.loads(upstream.read().decode("utf-8"))
+                    choice = (raw_resp.get("choices") or [{}])[0]
+                    answer = str((choice.get("message") or {}).get("content") or "")
+                except urllib.error.HTTPError as http_err:
+                    err_body = ""
+                    try:
+                        err_body = http_err.read().decode("utf-8", errors="replace")[:240]
+                    except Exception:
+                        pass
+                    self._send_json(
+                        http_err.code if 400 <= http_err.code < 600 else 502,
+                        {"detail": _redact_secret(f"上游模型返回 HTTP {http_err.code}: {err_body}", effective_api_key)},
+                    )
+                    return
+                except Exception as llm_exc:
+                    self._send_json(502, {"detail": _redact_secret(f"上游模型请求失败: {llm_exc}", effective_api_key)})
+                    return
+                quiz_card = None
+                if mode == "guided":
+                    answer, quiz_card = _extract_quiz_card(
+                        answer, default_kp_id=(ctx.get("guided_state") or {}).get("kp_id", "")
+                    )
+                timings = dict(ctx["timings"])
+                timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
+                timings["total_ms"] = round(sum(timings.values()), 1)
                 self._send_json(200, {
-                    "question": res["question"],
-                    "answer": res["answer"],
-                    "stage": res["stage"],
-                    "mode": res["mode"],
-                    "sources": res["sources"],
-                    "citations": res["citations"],
-                    "quiz_card": res["quiz_card"],
-                    "guided_state": res["guided_state"],
-                    "verification": res["verification"],
-                    "analysis": res["analysis"],
-                    "kg_enrichment": res["kg_enrichment"],
+                    "question": question,
+                    "answer": answer,
+                    "stage": ctx["stage"],
+                    "mode": mode,
+                    "sources": ctx["sources"],
+                    "citations": ctx["citations"],
+                    "quiz_card": quiz_card,
+                    "guided_state": ctx.get("guided_state"),
+                    "verification": None,
+                    "analysis": ctx["analysis"],
+                    "kg_enrichment": ctx["kg_enrichment"],
                     "is_diagnosis": False,
                     "diagnosis_info": None,
-                    "timings": res["timings"],
+                    "timings": timings,
                 })
                 return
 
@@ -2072,6 +2055,10 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 history = body.get("history") if isinstance(body.get("history"), list) else None
                 mode = _normalize_mode(body.get("mode"))
                 guided_context = body.get("guided_context") if isinstance(body.get("guided_context"), dict) else None
+                if not effective_api_key:
+                    self._send_json(401, {"detail": missing_key_msg})
+                    return
+
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "text/event-stream; charset=utf-8")
                 self.send_header("Cache-Control", "no-cache")
@@ -2084,163 +2071,99 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                     self.wfile.write(_sse_bytes(event_type, data))
                     self.wfile.flush()
 
-                if req_api_key:
-                    # Stateless single-request HTTPS relay (key never persisted or logged)
-                    ctx = state.build_rag_prompt(
-                        question, history=history, mode=mode, guided_context=guided_context
-                    )
-                    base_url = str(body.get("llm_base_url") or _DEFAULT_LLM_BASE_URL)
-                    model = str(body.get("llm_model") or _DEFAULT_LLM_MODEL)
-                    t_llm = time.perf_counter()
-                    emit("thought", {
-                        "step": "analysis",
-                        "title": f"学段与学科分析：{ctx['analysis']['stage']} · {ctx['analysis']['subject']}",
-                        "description": f"自带 API Key 真实问答（{mode} 模式 · 单次 HTTPS 临时转发）",
-                    })
-                    emit("thought", {
-                        "step": "retrieval",
-                        "title": f"教材讲义检索完成（命中 {len(ctx['sources'])} 条证据）",
-                        "description": "基于内置 475 篇本地教材讲义实时检索",
-                        "sources": [s.get("display_name") or "教材片段" for s in ctx["sources"]],
-                    })
-                    full_answer = ""
-                    try:
-                        with _open_llm_stream(
-                            base_url=base_url,
-                            model=model,
-                            api_key=req_api_key,
-                            system_prompt=ctx["system_prompt"],
-                            user_prompt=ctx["user_prompt"],
-                            stream=True,
-                        ) as upstream:
-                            for raw_line in upstream:
-                                line = raw_line.decode("utf-8", errors="replace").strip()
-                                if not line or not line.startswith("data:"):
-                                    continue
-                                payload = line[5:].strip()
-                                if payload == "[DONE]":
-                                    break
-                                try:
-                                    obj = json.loads(payload)
-                                except json.JSONDecodeError:
-                                    continue
-                                delta = ((obj.get("choices") or [{}])[0]).get("delta") or {}
-                                if show_reasoning and delta.get("reasoning_content"):
-                                    emit("reasoning_delta", {"content": str(delta["reasoning_content"])})
-                                if delta.get("content"):
-                                    piece = str(delta["content"])
-                                    full_answer += piece
-                                    emit("answer_delta", {"content": piece})
-                        quiz_card = None
-                        if mode == "guided":
-                            full_answer, quiz_card = _extract_quiz_card(
-                                full_answer,
-                                default_kp_id=(ctx.get("guided_state") or {}).get("kp_id", ""),
-                            )
-                        timings = dict(ctx["timings"])
-                        timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
-                        timings["total_ms"] = round(sum(timings.values()), 1)
-                        emit("thought", {
-                            "step": "verification",
-                            "title": f"单次 HTTPS 转发完成（{model}）",
-                            "description": "本次仅使用请求头临时转发，服务端未落盘、未记录 API Key。",
-                        })
-                        emit("meta", {
-                            "stage": ctx["stage"],
-                            "mode": mode,
-                            "answer": full_answer,
-                            "sources": ctx["sources"],
-                            "citations": ctx["citations"],
-                            "quiz_card": quiz_card,
-                            "guided_state": ctx.get("guided_state"),
-                            "verification": None,
-                            "analysis": ctx["analysis"],
-                            "kg_enrichment": ctx["kg_enrichment"],
-                            "timings": timings,
-                            "cache_hit": False,
-                            "clarification": False,
-                        })
-                        emit("done", {})
-                    except urllib.error.HTTPError as http_err:
-                        err_body = ""
-                        try:
-                            err_body = http_err.read().decode("utf-8", errors="replace")[:240]
-                        except Exception:
-                            pass
-                        emit("error", {"message": _redact_secret(f"上游模型返回 HTTP {http_err.code}: {err_body}", req_api_key)})
-                    except Exception as llm_exc:
-                        emit("error", {"message": _redact_secret(f"真实问答转发失败：{llm_exc}", req_api_key)})
-                    return
-
-                if mode == "direct":
-                    diag = state.try_diagnose(question)
-                    if diag is not None:
-                        emit("thought", {
-                            "step": "analysis",
-                            "title": "识别为错题归因诊断（演示模式）",
-                            "description": f"定位学段：{diag['stage']}，已提取作答并执行错因归类",
-                        })
-                        emit("diagnosis", diag)
-                        emit("done", {})
-                        return
-
-                res = state.build_demo_qa(
-                    question, mode=mode, history=history, guided_context=guided_context
+                # Stateless single-request HTTPS relay (key never persisted or logged)
+                ctx = state.build_rag_prompt(
+                    question, history=history, mode=mode, guided_context=guided_context
                 )
-                analysis = res["analysis"]
-                sources = res["sources"]
-                kg_info = res["kg_enrichment"]
-
+                base_url = str(
+                    body.get("llm_base_url")
+                    or os.getenv("OPENAI_BASE_URL")
+                    or _DEFAULT_LLM_BASE_URL
+                )
+                model = str(
+                    body.get("llm_model")
+                    or os.getenv("LLM_MODEL")
+                    or _DEFAULT_LLM_MODEL
+                )
+                t_llm = time.perf_counter()
                 emit("thought", {
                     "step": "analysis",
-                    "title": f"学段与学科分析：{analysis['stage']} · {analysis['subject']}",
-                    "description": analysis["reason"],
+                    "title": f"学段与学科分析：{ctx['analysis']['stage']} · {ctx['analysis']['subject']}",
+                    "description": f"问答模式：{'引导学习' if mode == 'guided' else '速答'}",
                 })
                 emit("thought", {
                     "step": "retrieval",
-                    "title": f"教材讲义检索完成（命中 {len(sources)} 条证据）",
-                    "description": "基于内置 475 篇本地教材讲义 BM25 实时检索",
-                    "sources": [s.get("display_name") or "教材片段" for s in sources],
+                    "title": f"教材讲义检索完成（命中 {len(ctx['sources'])} 条证据）",
+                    "description": "基于内置教材讲义实时检索",
+                    "sources": [s.get("display_name") or "教材片段" for s in ctx["sources"]],
                 })
-                if kg_info.get("entities") or kg_info.get("prerequisites"):
-                    ent_names = "、".join(e["name"] for e in kg_info.get("entities", [])[:4])
+                full_answer = ""
+                try:
+                    with _open_llm_stream(
+                        base_url=base_url,
+                        model=model,
+                        api_key=effective_api_key,
+                        system_prompt=ctx["system_prompt"],
+                        user_prompt=ctx["user_prompt"],
+                        stream=True,
+                    ) as upstream:
+                        for raw_line in upstream:
+                            line = raw_line.decode("utf-8", errors="replace").strip()
+                            if not line or not line.startswith("data:"):
+                                continue
+                            payload = line[5:].strip()
+                            if payload == "[DONE]":
+                                break
+                            try:
+                                obj = json.loads(payload)
+                            except json.JSONDecodeError:
+                                continue
+                            delta = ((obj.get("choices") or [{}])[0]).get("delta") or {}
+                            if show_reasoning and delta.get("reasoning_content"):
+                                emit("reasoning_delta", {"content": str(delta["reasoning_content"])})
+                            if delta.get("content"):
+                                piece = str(delta["content"])
+                                full_answer += piece
+                                emit("answer_delta", {"content": piece})
+                    quiz_card = None
+                    if mode == "guided":
+                        full_answer, quiz_card = _extract_quiz_card(
+                            full_answer,
+                            default_kp_id=(ctx.get("guided_state") or {}).get("kp_id", ""),
+                        )
+                    timings = dict(ctx["timings"])
+                    timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
+                    timings["total_ms"] = round(sum(timings.values()), 1)
                     emit("thought", {
-                        "step": "kg_enrichment",
-                        "title": "知识图谱增强完成",
-                        "description": f"命中实体：{ent_names or '学科关联概念'}，已提取前置知识链与高频易错点",
+                        "step": "verification",
+                        "title": f"回答生成完成（{model}）",
+                        "description": "已完成教材依据对齐与角标整理。",
                     })
-
-                if show_reasoning and res["reasoning"]:
-                    for line in res["reasoning"].splitlines(keepends=True):
-                        emit("reasoning_delta", {"content": line})
-                        time.sleep(0.015)
-
-                ans = res["answer"]
-                for i in range(0, len(ans), 28):
-                    emit("answer_delta", {"content": ans[i : i + 28]})
-                    time.sleep(0.008)
-
-                emit("thought", {
-                    "step": "verification",
-                    "title": f"事实核验完成（{res['verification']['verdict']} · {int(res['verification']['faith_score'] * 100)}%）",
-                    "description": res["verification"]["details"],
-                })
-                emit("meta", {
-                    "stage": res["stage"],
-                    "mode": res["mode"],
-                    "answer": ans,
-                    "sources": sources,
-                    "citations": res["citations"],
-                    "quiz_card": res["quiz_card"],
-                    "guided_state": res["guided_state"],
-                    "verification": res["verification"],
-                    "analysis": analysis,
-                    "kg_enrichment": kg_info,
-                    "timings": res["timings"],
-                    "cache_hit": False,
-                    "clarification": False,
-                })
-                emit("done", {})
+                    emit("meta", {
+                        "stage": ctx["stage"],
+                        "mode": mode,
+                        "answer": full_answer,
+                        "sources": ctx["sources"],
+                        "citations": ctx["citations"],
+                        "quiz_card": quiz_card,
+                        "guided_state": ctx.get("guided_state"),
+                        "verification": None,
+                        "analysis": ctx["analysis"],
+                        "kg_enrichment": ctx["kg_enrichment"],
+                        "timings": timings,
+                        "cache_hit": False,
+                        "clarification": False,
+                    })
+                    emit("done", {})
+                except urllib.error.HTTPError as http_err:
+                    err_body = ""
+                    try:
+                        err_body = http_err.read().decode("utf-8", errors="replace")[:240]
+                    except Exception:
+                        pass
+                    emit("error", {"message": _redact_secret(f"上游模型返回 HTTP {http_err.code}: {err_body}", effective_api_key)})
+                except Exception as llm_exc:
+                    emit("error", {"message": _redact_secret(f"请求模型失败：{llm_exc}", effective_api_key)})
                 return
 
             if path == "/api/generate-paper":
@@ -2270,50 +2193,25 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/vqa":
+                if not effective_api_key:
+                    self._send_json(401, {"detail": missing_key_msg})
+                    return
                 image_id = str(body.get("image_id") or "")
                 if state.find_uploaded_image(image_id) is None:
                     self._send_json(404, {"detail": f"Image not found: {image_id}"})
                     return
-                q = str(body.get("question") or "").strip() or "图像题目解析（演示模式）"
-                res = state.build_demo_qa(q)
-                self._send_json(200, {
-                    "question": q,
-                    "answer": (
-                        "【演示模式 · 图解问答模拟】\n\n"
-                        "已接收上传图片。当前演示环境未配置外部视觉模型 API Key（VISION_MODEL / OPENAI_API_KEY），"
-                        "因此返回离线演示闭环结果：\n\n" + res["answer"]
-                    ),
-                    "stage": res["stage"],
-                    "mode": res["mode"],
-                    "sources": res["sources"],
-                    "citations": res["citations"],
-                    "verification": res["verification"],
-                    "analysis": res["analysis"],
-                    "kg_enrichment": res["kg_enrichment"],
-                    "related_images": [],
-                    "image_analysis": {"demo_mode": True, "image_id": image_id},
-                    "is_visual_query": True,
-                    "is_diagnosis": False,
-                    "diagnosis_info": None,
-                    "timings": res["timings"],
-                })
+                self._send_json(501, {"detail": "当前云端轻量化环境暂未启用图像视觉模型接口，请改用文字提问。"})
                 return
 
             if path == "/api/v2/photo-problem":
+                if not effective_api_key:
+                    self._send_json(401, {"detail": missing_key_msg})
+                    return
                 image_id = str(body.get("image_id") or "")
                 if state.find_uploaded_image(image_id) is None:
                     self._send_json(404, {"detail": f"Image not found: {image_id}"})
                     return
-                self._send_json(200, {
-                    "success": True,
-                    "problem": {
-                        "question": "【演示模式拍题识别】已知函数 $f(x) = x^3 - 3x$，求 $f(x)$ 的单调递增区间与极值。",
-                        "subject": "数学",
-                        "stage": "高中",
-                        "type": "解答题",
-                        "conditions": ["演示模式模拟识别结果（未调用在线视觉 API）"],
-                    },
-                })
+                self._send_json(501, {"detail": "当前云端轻量化环境暂未启用拍题视觉模型接口，请直接输入题目文字。"})
                 return
 
             if path in ("/api/search-similar-images", "/api/search-images-by-text"):
@@ -2322,12 +2220,12 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
 
             if path == "/api/v2/reindex":
                 count = state.textbook_index.rebuild()
-                self._send_json(200, {"status": "ok", "indexed": count, "demo_mode": True})
+                self._send_json(200, {"status": "ok", "indexed": count})
                 return
 
             self._send_json(404, {"detail": "Not Found"})
         except Exception as exc:
-            self._send_json(500, {"detail": _redact_secret(str(exc), req_api_key)})
+            self._send_json(500, {"detail": _redact_secret(str(exc), effective_api_key)})
 
 
 def main() -> None:
@@ -2342,13 +2240,14 @@ def main() -> None:
             uvicorn.run(full_app, host=host, port=port)
             return
         except Exception as exc:
-            print(f"[cloudrun_entry] Full server unavailable ({exc}); starting Demo Mode", file=sys.stderr)
+            print(f"[cloudrun_entry] Full server unavailable ({exc}); starting Cloud Run lightweight server", file=sys.stderr)
 
     profile = get_active_edition_profile()
     state = get_state()
     print(
-        f"[cloudrun_entry] KAG-Pro Demo Mode listening on {host}:{port} "
+        f"[cloudrun_entry] KAG-Pro listening on {host}:{port} "
         f"(edition={profile['profile_id']} [{profile['region']}], "
+        f"api_configured={bool(os.getenv('OPENAI_API_KEY', '').strip())}, "
         f"indexed {len(state.textbook_index.chunks)} textbook chunks, "
         f"{state.kg.entity_count()} KG entities)",
         flush=True,

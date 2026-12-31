@@ -1,4 +1,4 @@
-import { BookOpen, Compass, GitBranch, Stethoscope } from 'lucide-react';
+import { BookOpen, Compass, GitBranch, Settings, Stethoscope } from 'lucide-react';
 
 interface QuickPrompt {
   icon: typeof BookOpen;
@@ -36,9 +36,15 @@ const QUICK_PROMPTS: QuickPrompt[] = [
 
 interface EmptyWelcomeProps {
   onSelectPrompt: (prompt: string) => void;
+  needsApiKey?: boolean;
+  onOpenSettings?: () => void;
 }
 
-export function EmptyWelcome({ onSelectPrompt }: EmptyWelcomeProps) {
+export function EmptyWelcome({
+  onSelectPrompt,
+  needsApiKey = false,
+  onOpenSettings,
+}: EmptyWelcomeProps) {
   return (
     <div className="mx-auto flex w-full max-w-[var(--chat-max-width)] flex-1 flex-col justify-center px-4 py-10 sm:px-6">
       <div className="mb-8 text-center">
@@ -64,6 +70,44 @@ export function EmptyWelcome({ onSelectPrompt }: EmptyWelcomeProps) {
         >
           结合知识图谱检索、分步推理链与教材事实核验，帮助你扎实理解每一个概念。
         </p>
+
+        {needsApiKey ? (
+          <div
+            role="status"
+            className="mx-auto mt-5 flex max-w-[540px] flex-col items-center gap-3 rounded-[var(--radius-lg)] border px-5 py-4 text-left sm:flex-row sm:justify-between"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--accent-border)',
+            }}
+          >
+            <div className="min-w-0 flex-1 space-y-1">
+              <div
+                className="text-[14px] font-semibold"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                开始前请先在设置中配置 API
+              </div>
+              <p
+                className="text-[12.5px] leading-relaxed"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                请先在左下角「设置」中填写你的 API Key、接口地址和模型名称，保存后即可开始提问（Key 仅存浏览器 sessionStorage，不落服务端）。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] px-3.5 py-2 text-[13px] font-semibold transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--accent-primary)',
+                color: 'var(--text-on-accent)',
+              }}
+            >
+              <Settings className="h-3.5 w-3.5" strokeWidth={2} />
+              <span>前往设置</span>
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -73,7 +117,9 @@ export function EmptyWelcome({ onSelectPrompt }: EmptyWelcomeProps) {
             <button
               key={item.title}
               type="button"
-              onClick={() => onSelectPrompt(item.prompt)}
+              onClick={() =>
+                needsApiKey ? onOpenSettings?.() : onSelectPrompt(item.prompt)
+              }
               className="group flex flex-col items-start gap-2 rounded-[var(--radius-lg)] border p-4 text-left transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-surface)]"
               style={{
                 backgroundColor: 'var(--bg-elevated)',

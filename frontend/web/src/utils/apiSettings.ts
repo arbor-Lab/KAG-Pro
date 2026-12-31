@@ -1,65 +1,65 @@
 /**
- * Cloud Run BYOK (Bring Your Own Key) browser-only sessionStorage helper.
+ * Browser-only sessionStorage helper for user-configured API credentials.
  *
  * Security invariants:
- * - Keys are stored strictly in `window.sessionStorage` (cleared when tab closes).
- * - Never written to `localStorage`, URLs, cookies, or server disk.
+ * - API key is stored strictly in `window.sessionStorage` (cleared when tab closes).
+ * - Never written to `localStorage`, cookies, URLs, or server storage.
  */
 
-const SK_KEY = 'kag_byok_api_key';
-const SK_BASE = 'kag_byok_base_url';
-const SK_MODEL = 'kag_byok_model';
-const CHANGE_EVENT = 'kag-byok-changed';
+const SK_KEY = 'kag_api_key';
+const SK_BASE = 'kag_api_base_url';
+const SK_MODEL = 'kag_api_model';
+const CHANGE_EVENT = 'kag-api-settings-changed';
 
-export const DEFAULT_BYOK_BASE_URL = 'https://api.deepseek.com/v1';
-export const DEFAULT_BYOK_MODEL = 'deepseek-chat';
+export const DEFAULT_API_BASE_URL = 'https://api.deepseek.com/v1';
+export const DEFAULT_API_MODEL = 'deepseek-chat';
 
-export interface ByokConfig {
+export interface ApiSettingsConfig {
   apiKey: string;
   baseUrl: string;
   model: string;
 }
 
-export function getByokConfig(): ByokConfig {
+export function getApiSettings(): ApiSettingsConfig {
   if (typeof window === 'undefined') {
     return {
       apiKey: '',
-      baseUrl: DEFAULT_BYOK_BASE_URL,
-      model: DEFAULT_BYOK_MODEL,
+      baseUrl: DEFAULT_API_BASE_URL,
+      model: DEFAULT_API_MODEL,
     };
   }
   try {
     const apiKey = (window.sessionStorage.getItem(SK_KEY) || '').trim();
     const baseUrl =
       (window.sessionStorage.getItem(SK_BASE) || '').trim() ||
-      DEFAULT_BYOK_BASE_URL;
+      DEFAULT_API_BASE_URL;
     const model =
       (window.sessionStorage.getItem(SK_MODEL) || '').trim() ||
-      DEFAULT_BYOK_MODEL;
+      DEFAULT_API_MODEL;
     return { apiKey, baseUrl, model };
   } catch {
     return {
       apiKey: '',
-      baseUrl: DEFAULT_BYOK_BASE_URL,
-      model: DEFAULT_BYOK_MODEL,
+      baseUrl: DEFAULT_API_BASE_URL,
+      model: DEFAULT_API_MODEL,
     };
   }
 }
 
-export function hasByokKey(): boolean {
-  return getByokConfig().apiKey.length > 0;
+export function hasUserApiKey(): boolean {
+  return getApiSettings().apiKey.length > 0;
 }
 
-export function saveByokConfig(input: Partial<ByokConfig>): ByokConfig {
-  const prev = getByokConfig();
-  const next: ByokConfig = {
+export function saveApiSettings(input: Partial<ApiSettingsConfig>): ApiSettingsConfig {
+  const prev = getApiSettings();
+  const next: ApiSettingsConfig = {
     apiKey: input.apiKey !== undefined ? input.apiKey.trim() : prev.apiKey,
     baseUrl:
       (input.baseUrl !== undefined ? input.baseUrl.trim() : prev.baseUrl) ||
-      DEFAULT_BYOK_BASE_URL,
+      DEFAULT_API_BASE_URL,
     model:
       (input.model !== undefined ? input.model.trim() : prev.model) ||
-      DEFAULT_BYOK_MODEL,
+      DEFAULT_API_MODEL,
   };
 
   if (typeof window !== 'undefined') {
@@ -79,7 +79,7 @@ export function saveByokConfig(input: Partial<ByokConfig>): ByokConfig {
   return next;
 }
 
-export function clearByokConfig(): void {
+export function clearApiKey(): void {
   if (typeof window === 'undefined') return;
   try {
     window.sessionStorage.removeItem(SK_KEY);
@@ -89,7 +89,7 @@ export function clearByokConfig(): void {
   }
 }
 
-export function subscribeByokChange(listener: () => void): () => void {
+export function subscribeApiSettingsChange(listener: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
   window.addEventListener(CHANGE_EVENT, listener);
   return () => window.removeEventListener(CHANGE_EVENT, listener);

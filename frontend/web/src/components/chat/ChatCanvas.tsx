@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { api } from '../../api/endpoints';
+import { useApiConfigStatus } from '../../hooks/useApiConfigStatus';
 import { useChatStore } from '../../stores/chatStore';
 import { useUiStore } from '../../stores/uiStore';
 import type { ChatMessage, SupportingPaneTab } from '../../types/chat';
@@ -33,6 +34,8 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   const setTutorMode = useUiStore((s) => s.setTutorMode);
   const openSupportingPane = useUiStore((s) => s.openSupportingPane);
   const openLightbox = useUiStore((s) => s.openLightbox);
+  const openSettings = useUiStore((s) => s.openSettings);
+  const { needsApiKey } = useApiConfigStatus();
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) ?? null;
   const messages = activeSession?.messages ?? [];
@@ -133,6 +136,10 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   ]);
 
   const handleSend = (text: string) => {
+    if (needsApiKey) {
+      openSettings();
+      return;
+    }
     stickToBottomRef.current = true;
     setShowJumpToBottom(false);
     void sendMessage(text, {
@@ -143,6 +150,10 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   };
 
   const handleContinueGuided = (text: string) => {
+    if (needsApiKey) {
+      openSettings();
+      return;
+    }
     stickToBottomRef.current = true;
     setShowJumpToBottom(false);
     void sendMessage(text, {
@@ -157,6 +168,10 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   };
 
   const handleRequestFullExplanation = (assistantMsg: ChatMessage) => {
+    if (needsApiKey) {
+      openSettings();
+      return;
+    }
     if (!activeSession) return;
     const idx = activeSession.messages.findIndex((m) => m.id === assistantMsg.id);
     // Find the original problem question from the preceding user turn(s)
@@ -188,6 +203,10 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   };
 
   const handleSendVisual = (payload: ComposerVisualSubmit) => {
+    if (needsApiKey) {
+      openSettings();
+      return;
+    }
     stickToBottomRef.current = true;
     setShowJumpToBottom(false);
     void sendVisualMessage({
@@ -200,6 +219,10 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   };
 
   const handleRegenerate = (messageId: string) => {
+    if (needsApiKey) {
+      openSettings();
+      return;
+    }
     stickToBottomRef.current = true;
     setShowJumpToBottom(false);
     void regenerateMessage(messageId, { showReasoning, verify: true });
@@ -275,7 +298,11 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
         className="chat-scroll-region flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
         {messages.length === 0 ? (
-          <EmptyWelcome onSelectPrompt={handleSend} />
+          <EmptyWelcome
+            onSelectPrompt={handleSend}
+            needsApiKey={needsApiKey}
+            onOpenSettings={openSettings}
+          />
         ) : (
           <div className="mx-auto w-full max-w-[var(--chat-max-width)] px-4 pb-10 pt-4 sm:px-6">
             {messages.map((msg) => (
@@ -323,6 +350,8 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
         isStreaming={isStreaming}
         showReasoning={showReasoning}
         tutorMode={tutorMode}
+        needsApiKey={needsApiKey}
+        onOpenSettings={openSettings}
         onToggleReasoning={toggleShowReasoning}
         onChangeTutorMode={setTutorMode}
         onSend={handleSend}

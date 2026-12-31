@@ -7,6 +7,7 @@ import {
   ImagePlus,
   Loader2,
   ScanText,
+  Settings,
   ShieldCheck,
   Sparkles,
   Square,
@@ -51,6 +52,8 @@ interface ComposerBarProps {
   isStreaming: boolean;
   showReasoning: boolean;
   tutorMode: TutorMode;
+  needsApiKey?: boolean;
+  onOpenSettings?: () => void;
   onToggleReasoning: () => void;
   onChangeTutorMode: (mode: TutorMode) => void;
   onSend: (text: string) => void;
@@ -64,6 +67,8 @@ export function ComposerBar({
   isStreaming,
   showReasoning,
   tutorMode,
+  needsApiKey = false,
+  onOpenSettings,
   onToggleReasoning,
   onChangeTutorMode,
   onSend,
@@ -186,11 +191,16 @@ export function ComposerBar({
 
   const isUploading = uploadingFile !== null;
   const canSend =
+    !needsApiKey &&
     !isStreaming &&
     !isUploading &&
     (value.trim().length > 0 || attachment !== null);
 
   const handleSubmit = () => {
+    if (needsApiKey) {
+      onOpenSettings?.();
+      return;
+    }
     if (!canSend) return;
 
     if (attachment) {
@@ -481,26 +491,59 @@ export function ComposerBar({
           ) : null}
         </div>
 
+        {/* API key required inline gate strip (neutral styling, no demo banner) */}
+        {needsApiKey ? (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2 text-[12.5px] sm:px-4"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <span className="min-w-0 flex-1">
+              请先在左下角「设置」中填写 API Key、接口地址和模型名称后再开始提问。
+            </span>
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--radius-sm)] border px-2.5 py-1 text-[12px] font-medium transition-colors hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--accent-soft)',
+                borderColor: 'var(--accent-border)',
+                color: 'var(--accent-primary)',
+              }}
+            >
+              <Settings className="h-3.5 w-3.5" strokeWidth={1.85} />
+              <span>打开设置</span>
+            </button>
+          </div>
+        ) : null}
+
         {/* Main textarea */}
         <div className="px-4 pt-3 pb-2">
           <textarea
             ref={textareaRef}
             rows={1}
             value={value}
+            disabled={needsApiKey}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
             onPaste={handlePaste}
             placeholder={
-              attachment
-                ? attachmentMode === 'photo-problem'
-                  ? '可直接发送识别图片题干，或补充说明…'
-                  : '针对这张图片提问（可留空直接解析）…'
-                : tutorMode === 'guided'
-                  ? '引导模式：输入题目、你的想法或卡住的地方…'
-                  : '速答模式：输入学科问题、粘贴题目图片（Ctrl/Cmd+V）或提交错题…'
+              needsApiKey
+                ? '请先在左下角「设置」填写 API Key 后开始提问…'
+                : attachment
+                  ? attachmentMode === 'photo-problem'
+                    ? '可直接发送识别图片题干，或补充说明…'
+                    : '针对这张图片提问（可留空直接解析）…'
+                  : tutorMode === 'guided'
+                    ? '引导模式：输入题目、你的想法或卡住的地方…'
+                    : '速答模式：输入学科问题、粘贴题目图片（Ctrl/Cmd+V）或提交错题…'
             }
             aria-label="输入问题"
-            className="w-full resize-none border-0 bg-transparent text-[15.5px] leading-[1.6] outline-none placeholder:text-[var(--text-tertiary)]"
+            className="w-full resize-none border-0 bg-transparent text-[15.5px] leading-[1.6] outline-none placeholder:text-[var(--text-tertiary)] disabled:cursor-not-allowed disabled:opacity-65"
             style={{
               color: 'var(--text-primary)',
               maxHeight: '180px',
@@ -563,7 +606,7 @@ export function ComposerBar({
 
             <button
               type="button"
-              disabled={isStreaming || isUploading}
+              disabled={needsApiKey || isStreaming || isUploading}
               onClick={() => fileInputRef.current?.click()}
               title="上传题目图片或示意图（支持拖拽或 Ctrl/Cmd+V 粘贴，≤10MB）"
               aria-label="上传图片"

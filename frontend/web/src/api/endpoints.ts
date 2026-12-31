@@ -27,7 +27,7 @@ import type {
 } from '../types/api';
 import { apiFetch } from './client';
 import { streamQuery } from './stream';
-import { getByokConfig } from '../utils/cloudByok';
+import { getApiSettings } from '../utils/apiSettings';
 
 export const api = {
   // Health
@@ -37,13 +37,13 @@ export const api = {
 
   // Core Query & Streaming
   query: (req: QueryRequest) => {
-    const byok = getByokConfig();
+    const apiSettings = getApiSettings();
     const payload: Record<string, unknown> = { ...req };
     const headers: Record<string, string> = {};
-    if (byok.apiKey) {
-      headers['X-LLM-API-Key'] = byok.apiKey;
-      payload.llm_base_url = byok.baseUrl;
-      payload.llm_model = byok.model;
+    if (apiSettings.apiKey) {
+      headers['X-LLM-API-Key'] = apiSettings.apiKey;
+      payload.llm_base_url = apiSettings.baseUrl;
+      payload.llm_model = apiSettings.model;
     }
     return apiFetch<QueryResponse>('/api/query', {
       method: 'POST',

@@ -245,6 +245,9 @@ export interface HealthV2Response {
   document_count?: number;
   error_history_count?: number;
   services?: string[];
+  edition_profile?: string;
+  edition_region?: string;
+  api_configured?: boolean;
   detail?: string;
 }
 
