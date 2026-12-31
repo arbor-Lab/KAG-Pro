@@ -1,0 +1,11 @@
+{
+  "profile_id": "zhejiang_hangzhou",
+  "region": "浙江杭州",
+  "extends": "zhejiang_wenzhou",
+  "notes": "余杭等部分区县小学数学使用北师大版，本配置按市级主流口径（人教版）登记，不单独建区县 profile。",
+  "editions": {
+    "初中": {
+      "英语": "人教版"
+    }
+  }
+}

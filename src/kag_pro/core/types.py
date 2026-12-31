@@ -57,6 +57,10 @@ class QueryResult:
     cache_hit: bool = False
     # Per-stage latency (ms): analysis / retrieval / kg / llm / verifier / total.
     timings: dict = field(default_factory=dict)
+    mode: str = "direct"
+    citations: list[dict] = field(default_factory=list)
+    quiz_card: dict | None = None
+    guided_state: dict | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -70,6 +74,10 @@ class QueryResult:
             "clarification": self.clarification,
             "cache_hit": self.cache_hit,
             "timings": self.timings,
+            "mode": self.mode,
+            "citations": self.citations,
+            "quiz_card": self.quiz_card,
+            "guided_state": self.guided_state,
         }
 
 

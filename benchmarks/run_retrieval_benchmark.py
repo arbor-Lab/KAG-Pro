@@ -45,6 +45,7 @@ def run_retrieval_benchmark(
     kg_merged_path: str | None = None,
     output_path: str = "benchmarks/results/retrieval_hybrid_ablation.json",
     variants: list[str] | None = None,
+    kg_extra_specs: list[str] | None = None,
 ) -> dict:
     items = load_eval_jsonl(dataset_path)
     answerable = [item for item in items if not item.get("is_unanswerable", False)]
@@ -167,6 +168,47 @@ def run_retrieval_benchmark(
     else:
         print(f"[SKIP kg_ppr_auto] No auto-extracted graph at {kg_auto_path}")
 
+    kg_extra_stats: dict[str, dict] = {}
+    for spec in kg_extra_specs or []:
+        # Format: label=path or label=path@related_to_weight
+        if "=" not in spec:
+            print(f"[SKIP kg_extra] Invalid spec (expected label=path[@rel_weight]): {spec}")
+            continue
+        label, path_part = spec.split("=", 1)
+        rel_weights = None
+        if "@" in path_part:
+            path_str, weight_str = path_part.rsplit("@", 1)
+            rel_weights = {"related_to": float(weight_str)}
+        else:
+            path_str = path_part
+        if not Path(path_str).exists():
+            print(f"[SKIP {label}] No graph file at {path_str}")
+            continue
+        try:
+            kg_extra = KnowledgeGraph.load(path_str)
+            kg_ppr_extra = KGRetriever(
+                kg=kg_extra,
+                vector_store=store,
+                use_ppr=True,
+                graph_boost=0.08,
+                base_retriever=dense_lexical,
+                relation_weights=rel_weights,
+            )
+            retrievers.append((label, lambda q, r=kg_ppr_extra: r.retrieve(q, top_k=top_k, threshold=0.0)))
+            kg_extra_stats[label] = {
+                "path": str(path_str),
+                "entities": kg_extra.entity_count(),
+                "relations": kg_extra.relation_count(),
+                "relation_weights": rel_weights,
+            }
+            print(
+                f"Loaded extra KG [{label}]: {kg_extra.entity_count()} entities / "
+                f"{kg_extra.relation_count()} relations from {path_str}"
+                + (f" (relation_weights={rel_weights})" if rel_weights else "")
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"[SKIP {label}] Failed to load {path_str}: {exc}")
+
     report: dict = {
         "timestamp": datetime.now().isoformat(),
         "dataset": str(dataset_path),
@@ -180,6 +222,7 @@ def run_retrieval_benchmark(
         "cold_cache_isolated": True,
         "kg_auto": kg_auto_stats,
         "kg_merged": kg_merged_stats,
+        "kg_extra": kg_extra_stats or None,
         "variants": {},
     }
 
@@ -242,6 +285,10 @@ if __name__ == "__main__":
         "--variants", nargs="*", default=None,
         help="只跑指定变体，如 --variants dense_only dense_lexical kg_ppr_lexical",
     )
+    parser.add_argument(
+        "--kg-extra", nargs="*", default=None,
+        help="额外加载 KG+PPR 变体，格式 label=path 或 label=path@related_to_weight",
+    )
     args = parser.parse_args()
     run_retrieval_benchmark(
         dataset_path=args.dataset,
@@ -252,4 +299,5 @@ if __name__ == "__main__":
         kg_merged_path=args.kg_merged,
         output_path=args.output,
         variants=args.variants,
+        kg_extra_specs=args.kg_extra,
     )

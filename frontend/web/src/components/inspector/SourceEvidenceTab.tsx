@@ -1,21 +1,29 @@
 import { useEffect, useRef } from 'react';
 import { BookOpen, FileText } from 'lucide-react';
 import type { SourceItem } from '../../types/api';
+import {
+  resolveDisplaySource,
+  type SourceFormattingContext,
+} from '../../utils/textbookSourceMeta';
 
 interface SourceEvidenceTabProps {
   sources?: SourceItem[];
   highlightedIndex: number | null;
+  sourceContext?: SourceFormattingContext;
 }
 
 export function SourceEvidenceTab({
   sources = [],
   highlightedIndex,
+  sourceContext,
 }: SourceEvidenceTabProps) {
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   useEffect(() => {
-    if (highlightedIndex !== null && itemRefs.current[highlightedIndex]) {
-      itemRefs.current[highlightedIndex]?.scrollIntoView({
+    const target =
+      highlightedIndex !== null ? itemRefs.current[highlightedIndex] : null;
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({
         behavior: 'smooth',
         block: 'nearest',
       });
@@ -52,9 +60,10 @@ export function SourceEvidenceTab({
         {sources.map((src, idx) => {
           const isHighlighted = highlightedIndex === idx;
           const scorePct = Math.round((src.score ?? 0) * 100);
+          const formatted = resolveDisplaySource(src, sourceContext);
           return (
             <li
-              key={`${src.source}-${idx}`}
+              key={`evidence-${idx}`}
               ref={(el) => {
                 itemRefs.current[idx] = el;
               }}
@@ -81,7 +90,7 @@ export function SourceEvidenceTab({
                         : 'var(--accent-primary)',
                     }}
                   >
-                    {idx + 1}
+                    {src.citation_index ?? idx + 1}
                   </span>
                   <div className="flex min-w-0 items-center gap-1.5">
                     <FileText
@@ -91,9 +100,9 @@ export function SourceEvidenceTab({
                     <span
                       className="truncate text-[13px] font-semibold"
                       style={{ color: 'var(--text-primary)' }}
-                      title={src.source}
+                      title={formatted.fullLabel}
                     >
-                      {src.source || '教材原文'}
+                      {formatted.fullLabel}
                     </span>
                   </div>
                 </div>

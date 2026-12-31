@@ -1,13 +1,17 @@
 import type {
+  CitationItem,
   DiagnosisInfo,
+  GuidedState,
   KgEnrichment,
   NormalizedVerification,
   PhotoProblemData,
   PipelineTimings,
   ProactiveImageItem,
   QueryAnalysis,
+  QuizCard,
   SourceItem,
   ThoughtEventData,
+  TutorMode,
 } from './api';
 
 export interface ThoughtStep extends ThoughtEventData {
@@ -75,6 +79,18 @@ export interface ChatMessage {
   isVisualQuery?: boolean;
   /** Saved into /api/favorites */
   favorited?: boolean;
+  /** Tutor mode used for this message (direct or guided) */
+  mode?: TutorMode;
+  /** Ordered lightweight [1]/[2] citations metadata from backend */
+  citations?: CitationItem[];
+  /** Optional structured quiz card returned in guided mode */
+  quizCard?: QuizCard | null;
+  /** Lightweight guided tutoring state returned from backend */
+  guidedState?: GuidedState | null;
+  /** User's selected option on this message's quiz card (persisted locally) */
+  quizSelectedOption?: string | null;
+  /** Number of wrong attempts made on this message's quiz card */
+  quizWrongAttempts?: number;
 }
 
 export interface ChatSession {

@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
+  BookOpenCheck,
   Check,
+  Compass,
   Copy,
   GitBranch,
   RefreshCw,
@@ -16,10 +18,21 @@ import type {
   LightboxImageItem,
   SupportingPaneTab,
 } from '../../types/chat';
+import {
+  buildUnifiedReferences,
+  parseDirectAnswer,
+  parseGuidedAnswer,
+  stripQuizCardMarkup,
+} from '../../utils/studyFormatter';
+import type { SourceFormattingContext } from '../../utils/textbookSourceMeta';
 import { PhotoProblemCard } from '../multimodal/PhotoProblemCard';
 import { ProactiveImageStrip } from '../multimodal/ProactiveImageStrip';
+import { CitationSourceList } from './CitationSourceList';
 import { DiagnosisCard } from './DiagnosisCard';
+import { GuidedQuestionCard } from './GuidedQuestionCard';
+import { GuidedStatusBar } from './GuidedStatusBar';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { QuizCardPanel } from './QuizCardPanel';
 import { ReasoningTraceAccordion } from './ReasoningTraceAccordion';
 
 interface MessageBubbleProps {
@@ -39,6 +52,9 @@ interface MessageBubbleProps {
   onOpenLightbox: (images: LightboxImageItem[], startIndex?: number) => void;
   onSolveProblem: (prompt: string) => void;
   onFavoriteMessage: (message: ChatMessage) => Promise<void>;
+  onSelectQuizOption?: (messageId: string, option: string, isCorrect: boolean) => void;
+  onRequestFullExplanation?: (message: ChatMessage) => void;
+  onContinueGuided?: (prompt: string) => void;
 }
 
 export function MessageBubble({
@@ -50,10 +66,50 @@ export function MessageBubble({
   onOpenLightbox,
   onSolveProblem,
   onFavoriteMessage,
+  onSelectQuizOption,
+  onRequestFullExplanation,
+  onContinueGuided,
 }: MessageBubbleProps) {
   const [copied, setCopied] = useState(false);
   const [favoriting, setFavoriting] = useState(false);
   const [favoriteHint, setFavoriteHint] = useState<string | null>(null);
+  const [activeRefIndex, setActiveRefIndex] = useState<number | null>(null);
+
+  const sourceContext = useMemo<SourceFormattingContext>(
+    () => ({
+      stage: message.stage,
+      analysis: message.analysis,
+      kgEnrichment: message.kgEnrichment,
+      kpId: message.guidedState?.kp_id,
+    }),
+    [
+      message.stage,
+      message.analysis,
+      message.kgEnrichment,
+      message.guidedState?.kp_id,
+    ],
+  );
+
+  const references = useMemo(
+    () => buildUnifiedReferences(message.sources, message.citations, sourceContext),
+    [message.sources, message.citations, sourceContext],
+  );
+
+  const isGuided = message.mode === 'guided';
+  const cleanedContent = useMemo(
+    () => stripQuizCardMarkup(message.content),
+    [message.content],
+  );
+
+  const parsedDirect = useMemo(() => {
+    if (isGuided || message.isDiagnosis || message.clarification) return null;
+    return parseDirectAnswer(cleanedContent);
+  }, [cleanedContent, isGuided, message.isDiagnosis, message.clarification]);
+
+  const parsedGuided = useMemo(() => {
+    if (!isGuided) return null;
+    return parseGuidedAnswer(cleanedContent, message.guidedState);
+  }, [cleanedContent, isGuided, message.guidedState]);
 
   if (message.role === 'user') {
     const attachments = message.attachments ?? [];
@@ -64,7 +120,7 @@ export function MessageBubble({
     }));
 
     return (
-      <div className="flex flex-col items-end gap-2 py-2">
+      <div className="flex flex-col items-end gap-2 py-2.5">
         {attachments.length > 0 ? (
           <div className="flex flex-wrap justify-end gap-2">
             {attachments.map((att, idx) => (
@@ -91,7 +147,7 @@ export function MessageBubble({
 
         {message.content ? (
           <div
-            className="max-w-[85%] rounded-[var(--radius-xl)] rounded-br-[var(--radius-xs)] px-4 py-2.5 text-[15.5px] leading-[1.65] whitespace-pre-wrap break-words sm:max-w-[78%]"
+            className="max-w-[88%] rounded-[var(--radius-xl)] rounded-br-[var(--radius-xs)] px-4 py-2.5 text-[16px] leading-[1.68] whitespace-pre-wrap break-words sm:max-w-[78%]"
             style={{
               backgroundColor: 'var(--bg-user-bubble)',
               color: 'var(--text-primary)',
@@ -105,9 +161,9 @@ export function MessageBubble({
   }
 
   const handleCopy = async () => {
-    if (!message.content) return;
+    if (!cleanedContent) return;
     try {
-      await navigator.clipboard.writeText(message.content);
+      await navigator.clipboard.writeText(cleanedContent);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -131,7 +187,15 @@ export function MessageBubble({
     }
   };
 
-  const sourcesCount = message.sources?.length ?? 0;
+  const handleCitationClick = (sourceArrayIndex: number) => {
+    const matched = references.find((r) => r.sourceArrayIndex === sourceArrayIndex);
+    if (matched) {
+      setActiveRefIndex(matched.index);
+    }
+    onOpenInspector(message.id, 'sources', sourceArrayIndex);
+  };
+
+  const sourcesCount = references.length;
   const kgCount =
     (message.kgEnrichment?.prerequisites?.length ?? 0) +
     (message.kgEnrichment?.related?.length ?? 0) +
@@ -139,6 +203,13 @@ export function MessageBubble({
   const verification = message.verification;
   const verdict = verification?.verdict;
   const faithPct = verification ? Math.round(verification.faith_score * 100) : null;
+
+  const baseStuckCount = message.guidedState?.stuck_count ?? 0;
+  const wrongQuizAttempts = message.quizWrongAttempts ?? 0;
+  const effectiveStuckCount = baseStuckCount + wrongQuizAttempts;
+  const fallbackUnlocked = Boolean(message.guidedState?.fallback_full_explanation);
+  // Strictly gate "查看完整解析" entry to 2+ consecutive stalls
+  const canRevealFullExplanation = fallbackUnlocked || effectiveStuckCount >= 2;
 
   const verificationStyle =
     verdict === 'HIGH'
@@ -162,10 +233,12 @@ export function MessageBubble({
             label: `核验偏低 ${faithPct}%`,
           };
 
+  const activeFootnote = isGuided ? parsedGuided?.footnote : parsedDirect?.footnote;
+
   return (
-    <article className="py-4" aria-label="助教回答">
+    <article className="py-5" aria-label="助教回答">
       {/* Assistant header meta */}
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-2.5 flex flex-wrap items-center gap-2">
         <div
           className="flex h-6 w-6 items-center justify-center rounded-[var(--radius-full)] border"
           style={{
@@ -174,7 +247,11 @@ export function MessageBubble({
             color: 'var(--accent-primary)',
           }}
         >
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={1.85} />
+          {isGuided ? (
+            <Compass className="h-3.5 w-3.5" strokeWidth={1.85} />
+          ) : (
+            <Sparkles className="h-3.5 w-3.5" strokeWidth={1.85} />
+          )}
         </div>
         <span
           className="text-[13px] font-semibold"
@@ -182,6 +259,20 @@ export function MessageBubble({
         >
           KAG-Pro
         </span>
+
+        {isGuided ? (
+          <span
+            className="inline-flex items-center gap-1 rounded-[var(--radius-full)] border px-2 py-0.5 text-[11.5px] font-medium"
+            style={{
+              backgroundColor: 'var(--accent-soft)',
+              borderColor: 'var(--accent-border)',
+              color: 'var(--accent-primary)',
+            }}
+          >
+            引导模式
+          </span>
+        ) : null}
+
         {message.stage ? (
           <span
             className="rounded-[var(--radius-full)] border px-2 py-0.5 text-[11.5px] font-medium"
@@ -194,6 +285,7 @@ export function MessageBubble({
             {message.stage}
           </span>
         ) : null}
+
         {message.wasRevised ? (
           <span
             className="inline-flex items-center gap-1 rounded-[var(--radius-full)] border px-2 py-0.5 text-[11.5px] font-medium"
@@ -209,6 +301,14 @@ export function MessageBubble({
         ) : null}
       </div>
 
+      {/* Guided mode low-key state & progress indicator */}
+      {isGuided && message.guidedState ? (
+        <GuidedStatusBar
+          guidedState={message.guidedState}
+          effectiveStuckCount={effectiveStuckCount}
+        />
+      ) : null}
+
       {/* Reasoning trace accordion */}
       <ReasoningTraceAccordion
         thoughts={message.thoughts ?? []}
@@ -217,23 +317,146 @@ export function MessageBubble({
         aborted={message.aborted}
         durationMs={message.durationMs}
         sources={message.sources}
+        sourceContext={sourceContext}
         verification={verification}
         timings={message.timings}
       />
 
       {/* Answer editorial body */}
-      {message.content ? (
-        <MarkdownRenderer
-          content={message.content}
-          sources={message.sources}
-          isStreaming={Boolean(message.isStreaming)}
-          onCitationClick={(idx) => onOpenInspector(message.id, 'sources', idx)}
-        />
+      {cleanedContent ? (
+        isGuided && parsedGuided ? (
+          <div>
+            {parsedGuided.scaffoldingMarkdown ? (
+              <MarkdownRenderer
+                content={parsedGuided.scaffoldingMarkdown}
+                sources={message.sources}
+                citations={message.citations}
+                sourceContext={sourceContext}
+                isStreaming={Boolean(message.isStreaming) && !parsedGuided.trailingQuestion}
+                onCitationClick={handleCitationClick}
+                onCitationHover={setActiveRefIndex}
+              />
+            ) : null}
+
+            {parsedGuided.trailingQuestion ? (
+              <GuidedQuestionCard
+                question={parsedGuided.trailingQuestion}
+                sources={message.sources}
+                citations={message.citations}
+                sourceContext={sourceContext}
+                isStreaming={Boolean(message.isStreaming)}
+                canRevealFullExplanation={canRevealFullExplanation}
+                isBusy={isBusy}
+                onCitationClick={handleCitationClick}
+                onCitationHover={setActiveRefIndex}
+                onRequestFullExplanation={
+                  onRequestFullExplanation
+                    ? () => onRequestFullExplanation(message)
+                    : undefined
+                }
+              />
+            ) : null}
+
+            {/* When stuck >= 2 and no trailing question or quiz card carries the entry */}
+            {!parsedGuided.trailingQuestion &&
+            !message.quizCard &&
+            canRevealFullExplanation &&
+            !fallbackUnlocked &&
+            !message.isStreaming &&
+            onRequestFullExplanation ? (
+              <div className="mt-3 flex justify-end">
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() => onRequestFullExplanation(message)}
+                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-[12.5px] font-medium transition-colors hover:bg-[var(--accent-soft)] disabled:opacity-50"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--accent-border)',
+                    color: 'var(--accent-primary)',
+                  }}
+                >
+                  <BookOpenCheck className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  <span>查看完整解析</span>
+                </button>
+              </div>
+            ) : null}
+          </div>
+        ) : parsedDirect ? (
+          <div>
+            {parsedDirect.leadSentence ? (
+              <div className="study-lead-callout" data-testid="direct-lead-conclusion">
+                <MarkdownRenderer
+                  content={parsedDirect.leadSentence}
+                  sources={message.sources}
+                  citations={message.citations}
+                  sourceContext={sourceContext}
+                  isStreaming={Boolean(message.isStreaming) && !parsedDirect.bodyMarkdown}
+                  onCitationClick={handleCitationClick}
+                  onCitationHover={setActiveRefIndex}
+                />
+              </div>
+            ) : null}
+
+            {parsedDirect.bodyMarkdown ? (
+              <MarkdownRenderer
+                content={parsedDirect.bodyMarkdown}
+                sources={message.sources}
+                citations={message.citations}
+                sourceContext={sourceContext}
+                isStreaming={Boolean(message.isStreaming)}
+                onCitationClick={handleCitationClick}
+                onCitationHover={setActiveRefIndex}
+              />
+            ) : null}
+          </div>
+        ) : (
+          <MarkdownRenderer
+            content={cleanedContent}
+            sources={message.sources}
+            citations={message.citations}
+            sourceContext={sourceContext}
+            isStreaming={Boolean(message.isStreaming)}
+            onCitationClick={handleCitationClick}
+            onCitationHover={setActiveRefIndex}
+          />
+        )
       ) : message.isStreaming ? null : message.error ? null : (
         <p className="text-sm" style={{ color: 'var(--text-tertiary)' }}>
           {message.aborted ? '已停止本次生成。' : '暂无回复内容。'}
         </p>
       )}
+
+      {/* Subtle secondary footnote for textbook-uncovered general supplement */}
+      {activeFootnote ? (
+        <p
+          className="mt-3 text-[12.5px] leading-relaxed"
+          style={{ color: 'var(--text-tertiary)' }}
+        >
+          {activeFootnote}
+        </p>
+      ) : null}
+
+      {/* Guided mode structured interactive quiz card */}
+      {isGuided && message.quizCard && !message.isStreaming ? (
+        <QuizCardPanel
+          quizCard={message.quizCard}
+          selectedOption={message.quizSelectedOption}
+          wrongAttempts={wrongQuizAttempts}
+          baseStuckCount={baseStuckCount}
+          fallbackUnlocked={fallbackUnlocked}
+          isBusy={isBusy}
+          onSelectOption={(option, isCorrect) =>
+            onSelectQuizOption?.(message.id, option, isCorrect)
+          }
+          onRequestFullExplanation={
+            onRequestFullExplanation
+              ? () => onRequestFullExplanation(message)
+              : undefined
+          }
+          onContinueGuided={onContinueGuided}
+        />
+      ) : null}
 
       {/* Photo problem extraction card */}
       {message.photoProblem ? (
@@ -245,7 +468,7 @@ export function MessageBubble({
       ) : null}
 
       {/* Aborted note when partial text exists */}
-      {message.aborted && message.content ? (
+      {message.aborted && cleanedContent ? (
         <p className="mt-2 text-xs" style={{ color: 'var(--text-tertiary)' }}>
           已按你的要求停止生成，以上为已输出内容。
         </p>
@@ -262,11 +485,20 @@ export function MessageBubble({
         />
       ) : null}
 
-      {/* Proactive / VQA related images strip (above action bar; silent when empty) */}
+      {/* Proactive / VQA related images strip (above sources & action bar; silent when empty) */}
       {!message.isStreaming ? (
         <ProactiveImageStrip
           images={message.relatedImages}
           onOpenLightbox={onOpenLightbox}
+        />
+      ) : null}
+
+      {/* Visually layered end-of-message source list */}
+      {!message.isStreaming && references.length > 0 ? (
+        <CitationSourceList
+          references={references}
+          activeReferenceIndex={activeRefIndex}
+          onSelectReference={handleCitationClick}
         />
       ) : null}
 
@@ -304,7 +536,7 @@ export function MessageBubble({
       {/* Compact editorial action bar */}
       {!message.isStreaming ? (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {message.content ? (
+          {cleanedContent ? (
             <button
               type="button"
               onClick={handleCopy}
@@ -326,7 +558,7 @@ export function MessageBubble({
             </button>
           ) : null}
 
-          {message.content ? (
+          {cleanedContent ? (
             <button
               type="button"
               disabled={favoriting}

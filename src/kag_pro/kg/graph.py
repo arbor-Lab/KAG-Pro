@@ -22,7 +22,7 @@ class KnowledgeGraph:
         self._relations: list[tuple[str, str, str]] = []
         self._adj_out: dict[str, list[tuple[str, str]]] = defaultdict(list)
         self._adj_in: dict[str, list[tuple[str, str]]] = defaultdict(list)
-        self._nx_cache: dict[bool, object] = {}
+        self._nx_cache: dict[tuple, object] = {}
 
     def add_entity(self, entity_id: str, name: str, entity_type: str, metadata: dict | None = None) -> None:
         self._entities[entity_id] = {
@@ -52,13 +52,24 @@ class KnowledgeGraph:
         "common_mistake": 0.5,
     }
 
-    def to_networkx(self, drop_mistake_leaves: bool = False):
+    def to_networkx(
+        self,
+        drop_mistake_leaves: bool = False,
+        relation_weights: dict[str, float] | None = None,
+    ):
         """Build (and cache) an undirected weighted NetworkX graph for PPR traversal.
 
         ``drop_mistake_leaves`` removes `common_mistake` targets that have no other edge:
         they are useful prompt material (`get_enrichment`) but act as noise sinks for PPR.
+        ``relation_weights`` optionally overrides edge weights per relation type.
         """
-        cache_key = bool(drop_mistake_leaves)
+        weights = (
+            {**self._RELATION_WEIGHTS, **{k: float(v) for k, v in relation_weights.items()}}
+            if relation_weights
+            else self._RELATION_WEIGHTS
+        )
+        weight_key = tuple(sorted(weights.items())) if relation_weights else None
+        cache_key = (bool(drop_mistake_leaves), weight_key)
         cached = self._nx_cache.get(cache_key)
         if cached is not None:
             return cached
@@ -68,7 +79,9 @@ class KnowledgeGraph:
         for eid, entity in self._entities.items():
             g.add_node(eid, name=entity["name"], entity_type=entity["type"])
         for src, rel, tgt in self._relations:
-            w = self._RELATION_WEIGHTS.get(rel, 0.5)
+            w = weights.get(rel, 0.5)
+            if w <= 0.0:
+                continue
             if g.has_edge(src, tgt):
                 g[src][tgt]["weight"] = max(g[src][tgt]["weight"], w)
             else:
@@ -89,6 +102,7 @@ class KnowledgeGraph:
         top_n: int = 20,
         hops: int | None = None,
         drop_mistake_leaves: bool = False,
+        relation_weights: dict[str, float] | None = None,
     ) -> dict[str, float]:
         """Compute Personalized PageRank (HippoRAG-style) centered on query seed entities.
 
@@ -103,7 +117,7 @@ class KnowledgeGraph:
             return {}
         import networkx as nx
 
-        g = self.to_networkx(drop_mistake_leaves=drop_mistake_leaves)
+        g = self.to_networkx(drop_mistake_leaves=drop_mistake_leaves, relation_weights=relation_weights)
         if g.number_of_nodes() == 0:
             return {}
         seeds_present = [eid for eid in valid_seeds if g.has_node(eid)]

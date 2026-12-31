@@ -82,6 +82,8 @@ def get_config() -> dict:
         "error_history_file": os.getenv("ERROR_HISTORY_FILE", "data/error_history.json"),
         # JSON file persisting BKT mastery state across processes/sessions.
         "mastery_state_file": os.getenv("MASTERY_STATE_FILE", "data/knowledge_state.json"),
+        # Active textbook edition profile (under textbooks/edition_profiles/, default zhejiang_wenzhou)
+        "textbook_edition_profile": os.getenv("TEXTBOOK_EDITION_PROFILE", "zhejiang_wenzhou"),
         "chroma_persist_dir": os.getenv("CHROMA_PERSIST_DIR", "data/chroma_db"),
     }
 

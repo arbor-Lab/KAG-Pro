@@ -1,0 +1,10 @@
+{
+  "profile_id": "zhejiang_quzhou",
+  "region": "浙江衢州",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "小学": {
+      "数学": "北师大版"
+    }
+  }
+}

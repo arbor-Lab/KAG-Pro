@@ -1,11 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useRef, useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { Highlight, type PrismTheme } from 'prism-react-renderer';
 import { Check, Copy } from 'lucide-react';
-import type { SourceItem } from '../../types/api';
+import type { CitationItem, SourceItem } from '../../types/api';
+import {
+  buildUnifiedReferences,
+  type UnifiedReferenceItem,
+} from '../../utils/studyFormatter';
+import type { SourceFormattingContext } from '../../utils/textbookSourceMeta';
 
 /**
  * Token-backed Prism theme — zero hardcoded hex values in component code.
@@ -67,7 +72,7 @@ function CodeBlock({ language, code }: CodeBlockProps) {
 
   return (
     <div
-      className="my-3 overflow-hidden rounded-[var(--radius-md)] border"
+      className="my-5 overflow-hidden rounded-[var(--radius-md)] border"
       style={{
         backgroundColor: 'var(--bg-code-block)',
         borderColor: 'var(--border-subtle)',
@@ -131,119 +136,366 @@ function CodeBlock({ language, code }: CodeBlockProps) {
   );
 }
 
+interface InlineCitationProps {
+  reference: UnifiedReferenceItem;
+  onClick?: (sourceArrayIndex: number) => void;
+  onHover?: (refIndex: number | null) => void;
+}
+
 /**
- * Replaces inline numeric citations like `[1]` or `[来源1]` in text children
- * with interactive citation chips when matching sources exist.
+ * Small muted superscript citation [1]/[2] with hover/focus source preview popover
+ * and click-to-inspect action.
+ */
+function InlineCitation({ reference, onClick, onHover }: InlineCitationProps) {
+  const [open, setOpen] = useState(false);
+  const [align, setAlign] = useState<'left' | 'center' | 'right'>('center');
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const tooltipId = useId();
+  const scorePct = Math.round((reference.score ?? 0) * 100);
+
+  const handleOpen = () => {
+    const el = triggerRef.current;
+    if (el && typeof window !== 'undefined') {
+      const rect = el.getBoundingClientRect();
+      // Keep the 240px tooltip safely inside both the reading column and viewport
+      const container = el.closest('.markdown-body, .study-lead-callout, .study-question-card');
+      const bounds = container
+        ? container.getBoundingClientRect()
+        : { left: 16, right: window.innerWidth - 16 };
+      const distLeft = rect.left - bounds.left;
+      const distRight = bounds.right - rect.right;
+      if (distLeft < 130) {
+        setAlign('left');
+      } else if (distRight < 130) {
+        setAlign('right');
+      } else {
+        setAlign('center');
+      }
+    }
+    setOpen(true);
+    onHover?.(reference.index);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    onHover?.(null);
+  };
+
+  const alignClass =
+    align === 'left'
+      ? 'left-0'
+      : align === 'right'
+        ? 'right-0'
+        : 'left-1/2 -translate-x-1/2';
+
+  return (
+    <sup
+      className="study-citation-sup"
+      onMouseEnter={handleOpen}
+      onMouseLeave={handleClose}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => onClick?.(reference.sourceArrayIndex)}
+        onFocus={handleOpen}
+        onBlur={handleClose}
+        aria-label={`查看来源 [${reference.index}]：${reference.displayName}`}
+        aria-describedby={open ? tooltipId : undefined}
+        className="study-citation-btn"
+      >
+        {reference.index}
+      </button>
+
+      {open ? (
+        <span
+          id={tooltipId}
+          role="tooltip"
+          className={`pointer-events-none absolute bottom-full z-30 mb-1.5 block w-72 max-w-[78vw] rounded-[var(--radius-md)] border px-3 py-2 text-left text-[12px] font-normal leading-[1.5] whitespace-normal ${alignClass}`}
+          style={{
+            backgroundColor: 'var(--bg-elevated)',
+            borderColor: 'var(--border-default)',
+            color: 'var(--text-primary)',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <span className="flex items-start justify-between gap-2">
+            <span
+              className="font-semibold leading-snug"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              [{reference.index}] {reference.displayName}
+            </span>
+            {scorePct > 0 ? (
+              <span
+                className="shrink-0 text-[11px] tabular-nums"
+                style={{ color: 'var(--text-tertiary)' }}
+              >
+                {scorePct}%
+              </span>
+            ) : null}
+          </span>
+          {reference.text ? (
+            <span
+              className="mt-1 line-clamp-2 text-[11.5px]"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {reference.text}
+            </span>
+          ) : null}
+          <span
+            className="mt-1 block text-[11px]"
+            style={{ color: 'var(--accent-primary)' }}
+          >
+            点击查看教材原文
+          </span>
+        </span>
+      ) : null}
+    </sup>
+  );
+}
+
+const CITE_CLUSTER_RE =
+  /((?:\[(?:来源|教材|参考|资料)?\d{1,2}\][ \t]*)+)([。！？，；：、.,!?;:）”’》」』】]*)/g;
+const SINGLE_CITE_RE = /\[(?:来源|教材|参考|资料)?(\d{1,2})\]/g;
+const ANCHOR_TAIL_RE =
+  /(?:[A-Za-z0-9._%+-]{1,14}|[\u4e00-\u9fff]{1,2})[）”’》」』】]*$/;
+
+/**
+ * Split trailing anchor token (last word or 1–2 CJK chars + closing bracket)
+ * so it binds atomically with inline citation superscripts and trailing punctuation.
+ */
+function splitCitationAnchor(beforeText: string): {
+  prefix: string;
+  anchor: string;
+} {
+  const trimmedRight = beforeText.replace(/[ \t]+$/, '');
+  if (!trimmedRight) {
+    return { prefix: '', anchor: '' };
+  }
+  const anchorMatch = ANCHOR_TAIL_RE.exec(trimmedRight);
+  if (!anchorMatch) {
+    return { prefix: trimmedRight, anchor: '' };
+  }
+  const anchor = anchorMatch[0];
+  const prefix = trimmedRight.slice(0, trimmedRight.length - anchor.length);
+  return { prefix, anchor };
+}
+
+/**
+ * Replaces inline numeric citations like `[1]` or `[1][2]` in text children
+ * with subtle superscript citations bound atomically with their preceding word
+ * and trailing punctuation inside `.study-citation-group` (preventing orphan
+ * citations or punctuation wrapping alone onto a new line).
  */
 function renderWithCitations(
   children: React.ReactNode,
-  sourceCount: number,
-  onCitationClick?: (index: number) => void,
+  refMap: Map<number, UnifiedReferenceItem>,
+  onCitationClick?: (sourceArrayIndex: number) => void,
+  onCitationHover?: (refIndex: number | null) => void,
 ): React.ReactNode {
-  if (!sourceCount || !onCitationClick) return children;
+  if (refMap.size === 0) return children;
 
-  return React.Children.map(children, (child) => {
-    if (typeof child !== 'string') return child;
+  const childArray = React.Children.toArray(children);
+  const output: React.ReactNode[] = [];
 
-    const regex = /\[(?:来源|教材|参考)?(\d{1,2})\]/g;
-    if (!regex.test(child)) return child;
-    regex.lastIndex = 0;
+  for (let cIdx = 0; cIdx < childArray.length; cIdx += 1) {
+    const child = childArray[cIdx];
 
-    const nodes: React.ReactNode[] = [];
-    let lastIndex = 0;
-    let match: RegExpExecArray | null;
+    if (typeof child === 'string') {
+      CITE_CLUSTER_RE.lastIndex = 0;
+      if (!CITE_CLUSTER_RE.test(child)) {
+        output.push(child);
+        continue;
+      }
+      CITE_CLUSTER_RE.lastIndex = 0;
 
-    while ((match = regex.exec(child)) !== null) {
-      const idx = Number.parseInt(match[1], 10);
-      if (idx < 1 || idx > sourceCount) continue;
+      let lastIndex = 0;
+      let match: RegExpExecArray | null;
 
-      if (match.index > lastIndex) {
-        nodes.push(child.slice(lastIndex, match.index));
+      while ((match = CITE_CLUSTER_RE.exec(child)) !== null) {
+        const rawCluster = match[1];
+        const trailingPunct = match[2] || '';
+
+        const matchedRefs: UnifiedReferenceItem[] = [];
+        SINGLE_CITE_RE.lastIndex = 0;
+        let single: RegExpExecArray | null;
+        while ((single = SINGLE_CITE_RE.exec(rawCluster)) !== null) {
+          const idx = Number.parseInt(single[1], 10);
+          const refItem = refMap.get(idx);
+          if (refItem) {
+            matchedRefs.push(refItem);
+          }
+        }
+
+        if (matchedRefs.length === 0) {
+          continue;
+        }
+
+        const beforeSlice = child.slice(lastIndex, match.index);
+        const { prefix, anchor } = splitCitationAnchor(beforeSlice);
+
+        if (prefix) {
+          output.push(prefix);
+        }
+
+        // If the citation immediately follows an inline element (e.g. KaTeX math or <code>),
+        // bind that preceding inline node into the atomic no-wrap citation group.
+        let boundPrevNode: React.ReactNode = null;
+        if (!anchor && !prefix && output.length > 0) {
+          const prev = output[output.length - 1];
+          if (React.isValidElement(prev)) {
+            boundPrevNode = output.pop() ?? null;
+          }
+        }
+
+        output.push(
+          <span
+            key={`cg-${cIdx}-${match.index}`}
+            className="study-citation-group"
+          >
+            {boundPrevNode}
+            {anchor}
+            {matchedRefs.map((refItem, rIdx) => (
+              <InlineCitation
+                key={`${match!.index}-${refItem.index}-${rIdx}`}
+                reference={refItem}
+                onClick={onCitationClick}
+                onHover={onCitationHover}
+              />
+            ))}
+            {trailingPunct}
+          </span>,
+        );
+
+        lastIndex = match.index + match[0].length;
       }
 
-      nodes.push(
-        <button
-          key={`${match.index}-${idx}`}
-          type="button"
-          onClick={() => onCitationClick(idx - 1)}
-          title={`查看教材溯源 #${idx}`}
-          className="mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[var(--radius-full)] border px-1 align-super text-[11px] font-semibold leading-none tabular-nums transition-colors hover:bg-[var(--accent-soft-hover)]"
-          style={{
-            backgroundColor: 'var(--accent-soft)',
-            borderColor: 'var(--accent-border)',
-            color: 'var(--accent-primary)',
-          }}
-        >
-          {idx}
-        </button>,
-      );
-
-      lastIndex = match.index + match[0].length;
+      if (lastIndex === 0) {
+        output.push(child);
+      } else if (lastIndex < child.length) {
+        output.push(child.slice(lastIndex));
+      }
+      continue;
     }
 
-    if (lastIndex === 0) return child;
-    if (lastIndex < child.length) {
-      nodes.push(child.slice(lastIndex));
+    if (React.isValidElement<{ children?: React.ReactNode; className?: string }>(child)) {
+      const className = child.props?.className ?? '';
+      // Never walk into KaTeX math DOM or inline code
+      if (
+        typeof className === 'string' &&
+        (className.includes('katex') || className.includes('math'))
+      ) {
+        output.push(child);
+        continue;
+      }
+      if (child.type === 'code' || child.type === 'pre') {
+        output.push(child);
+        continue;
+      }
+      if (child.props && child.props.children !== undefined) {
+        output.push(
+          React.cloneElement(child, {
+            children: renderWithCitations(
+              child.props.children,
+              refMap,
+              onCitationClick,
+              onCitationHover,
+            ),
+          }),
+        );
+        continue;
+      }
     }
-    return nodes;
-  });
+
+    output.push(child);
+  }
+
+  return output;
 }
 
 export interface MarkdownRendererProps {
   content: string;
   sources?: SourceItem[];
+  citations?: CitationItem[];
+  sourceContext?: SourceFormattingContext;
   isStreaming?: boolean;
   onCitationClick?: (sourceIndex: number) => void;
+  onCitationHover?: (refIndex: number | null) => void;
 }
 
 export function MarkdownRenderer({
   content,
   sources,
+  citations,
+  sourceContext,
   isStreaming = false,
   onCitationClick,
+  onCitationHover,
 }: MarkdownRendererProps) {
-  const sourceCount = sources?.length ?? 0;
+  const onCitationClickRef = useRef(onCitationClick);
+  onCitationClickRef.current = onCitationClick;
+  const onCitationHoverRef = useRef(onCitationHover);
+  onCitationHoverRef.current = onCitationHover;
+
+  const refMap = useMemo(() => {
+    const unified = buildUnifiedReferences(sources, citations, sourceContext);
+    const map = new Map<number, UnifiedReferenceItem>();
+    for (const item of unified) {
+      map.set(item.index, item);
+    }
+    return map;
+  }, [sources, citations, sourceContext]);
 
   const components = useMemo<Components>(
-    () => ({
-      pre({ children }) {
-        return <>{children}</>;
-      },
-      code({ className, children, ...props }) {
-        const match = /language-([\w-]+)/.exec(className || '');
-        const rawCode = String(children ?? '').replace(/\n$/, '');
-        const isBlock = Boolean(match) || rawCode.includes('\n');
-        if (isBlock) {
-          return <CodeBlock language={match?.[1] || 'text'} code={rawCode} />;
-        }
-        return (
-          <code className={className} {...props}>
-            {children}
-          </code>
-        );
-      },
-      table({ children }) {
-        return (
-          <div className="table-scroll-wrap">
-            <table>{children}</table>
-          </div>
-        );
-      },
-      p({ children }) {
-        return <p>{renderWithCitations(children, sourceCount, onCitationClick)}</p>;
-      },
-      li({ children }) {
-        return <li>{renderWithCitations(children, sourceCount, onCitationClick)}</li>;
-      },
-      blockquote({ children }) {
-        return (
-          <blockquote>
-            {renderWithCitations(children, sourceCount, onCitationClick)}
-          </blockquote>
-        );
-      },
-    }),
-    [sourceCount, onCitationClick],
+    () => {
+      const stableClick = (idx: number) => onCitationClickRef.current?.(idx);
+      const stableHover = (idx: number | null) => onCitationHoverRef.current?.(idx);
+
+      return {
+        pre({ children }) {
+          return <>{children}</>;
+        },
+        code({ className, children, ...props }) {
+          const match = /language-([\w-]+)/.exec(className || '');
+          const rawCode = String(children ?? '').replace(/\n$/, '');
+          const isBlock = Boolean(match) || rawCode.includes('\n');
+          if (isBlock) {
+            return <CodeBlock language={match?.[1] || 'text'} code={rawCode} />;
+          }
+          return (
+            <code className={className} {...props}>
+              {children}
+            </code>
+          );
+        },
+        table({ children }) {
+          return (
+            <div className="table-scroll-wrap">
+              <table>{children}</table>
+            </div>
+          );
+        },
+        p({ children }) {
+          return (
+            <p>{renderWithCitations(children, refMap, stableClick, stableHover)}</p>
+          );
+        },
+        li({ children }) {
+          return (
+            <li>{renderWithCitations(children, refMap, stableClick, stableHover)}</li>
+          );
+        },
+        blockquote({ children }) {
+          return (
+            <blockquote>
+              {renderWithCitations(children, refMap, stableClick, stableHover)}
+            </blockquote>
+          );
+        },
+      };
+    },
+    [refMap],
   );
 
   return (

@@ -1,0 +1,10 @@
+{
+  "profile_id": "zhejiang_huzhou",
+  "region": "浙江湖州",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "初中": {
+      "英语": "人教版"
+    }
+  }
+}

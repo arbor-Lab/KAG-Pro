@@ -5,6 +5,8 @@ publishing events at each stage of the query/diagnosis/recommendation flow.
 """
 
 
+import copy
+import inspect
 import json
 import re
 import sys
@@ -12,12 +14,35 @@ import time
 from datetime import UTC, datetime
 
 from kag_pro.core.event_bus import EventBus, Events
+from kag_pro.core.generator import (
+    DEFAULT_TUTOR_MODE,
+    build_citations,
+    extract_quiz_card,
+    infer_guided_state,
+    normalize_tutor_mode,
+)
 from kag_pro.core.registry import PluginRegistry
+from kag_pro.core.source_metadata import resolve_source_display_metadata
 from kag_pro.core.types import DiagnosisResult, QueryResult
 from kag_pro.diagnosis.knowledge_tracing import build_tracer
 from kag_pro.utils.config import get_config, get_project_root
 
 _OPTION_PATTERN = re.compile(r"[A-E]\s*[.、．)]")
+
+
+def _filter_supported_kwargs(fn, optional_kwargs: dict) -> dict:
+    """Pass only optional keyword arguments accepted by ``fn`` (backward compatible)."""
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return {}
+    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+        return {k: v for k, v in optional_kwargs.items() if v is not None}
+    return {
+        k: v
+        for k, v in optional_kwargs.items()
+        if v is not None and k in params
+    }
 
 
 class EducationOrchestrator:
@@ -152,16 +177,27 @@ class EducationOrchestrator:
     # === Core pipeline methods ===
 
     def query(
-        self, question: str, verify: bool = False, history: list[dict] | None = None,
+        self,
+        question: str,
+        verify: bool = False,
+        history: list[dict] | None = None,
+        mode: str = DEFAULT_TUTOR_MODE,
+        guided_context: dict | None = None,
     ) -> QueryResult:
         """Process a student question through the full RAG + KG pipeline.
 
         Args:
             history: Optional multi-turn dialogue history [{role, content}] to
                      keep regenerated/edited questions contextual.
+            mode: Tutor mode — ``"direct"`` (default fast answer with inline
+                  ``[1]``/``[2]`` citations) or ``"guided"`` (heuristic tutoring).
+            guided_context: Optional lightweight state hints for ``guided`` mode
+                            (e.g. ``stuck_count``, ``attempt_status``, ``kp_id``,
+                            ``include_quiz_card``, ``mastery``).
         """
+        resolved_mode = normalize_tutor_mode(mode)
         bus = self._bus
-        bus.publish(Events.QUERY_RECEIVED, {"question": question})
+        bus.publish(Events.QUERY_RECEIVED, {"question": question, "mode": resolved_mode})
         timings: dict[str, float] = {}
         t_total = time.perf_counter()
 
@@ -205,6 +241,29 @@ class EducationOrchestrator:
             "question": question, "hits": hits, "enrichment": enrichment,
         })
 
+        citations = build_citations(hits)
+        guided_state = (
+            infer_guided_state(
+                question,
+                history=history,
+                mastery=self.mastery,
+                guided_context=guided_context,
+                enrichment=enrichment,
+                analysis=analysis,
+            )
+            if resolved_mode == "guided"
+            else None
+        )
+        effective_guided_ctx = (
+            {
+                **(guided_context or {}),
+                **guided_state,
+                "mastery": (guided_context or {}).get("mastery") or self.mastery,
+            }
+            if guided_state is not None
+            else None
+        )
+
         # Step 3: Answer generation (retrieval-quality gate + answer cache)
         t0 = time.perf_counter()
         best_score = max((h.get("score", 0.0) for h in hits), default=0.0)
@@ -212,6 +271,7 @@ class EducationOrchestrator:
         store = None
         cached = None
         vote_info: dict = {}
+        quiz_card: dict | None = None
         if clarification:
             bus.publish(Events.RETRIEVAL_WEAK, {
                 "question": question, "best_score": best_score,
@@ -228,7 +288,9 @@ class EducationOrchestrator:
             )
         else:
             store = self._registry.resolve("vector-store")
-            cached = self._cache_lookup(store, question, stage)
+            # Guided tutoring is conversational and must not reuse cached direct answers
+            if resolved_mode == "direct":
+                cached = self._cache_lookup(store, question, stage)
             if cached:
                 answer = cached["answer"]
                 bus.publish(Events.ANSWER_CACHE_HIT, {
@@ -236,38 +298,47 @@ class EducationOrchestrator:
                 })
             else:
                 gen = self._registry.resolve("generator")
-                # Objective questions: self-consistency majority vote
+                # Objective questions in direct mode: self-consistency majority vote
                 sc = getattr(gen, "generate_self_consistent", None)
-                if self._is_objective_question(question) and callable(sc):
-                    if history:
-                        answer, vote_info = sc(
-                            question, hits, enrichment=enrichment,
-                            n=self._sc_samples, history=history,
-                        )
-                    else:
-                        answer, vote_info = sc(
-                            question, hits, enrichment=enrichment, n=self._sc_samples,
-                        )
-                elif history:
-                    answer = gen.generate(
-                        question, hits, enrichment=enrichment, history=history,
+                if (
+                    resolved_mode == "direct"
+                    and self._is_objective_question(question)
+                    and callable(sc)
+                ):
+                    sc_kwargs = _filter_supported_kwargs(
+                        sc,
+                        {
+                            "history": history if history else None,
+                            "mode": resolved_mode if resolved_mode != DEFAULT_TUTOR_MODE else None,
+                        },
+                    )
+                    answer, vote_info = sc(
+                        question, hits, enrichment=enrichment,
+                        n=self._sc_samples, **sc_kwargs,
                     )
                 else:
-                    answer = gen.generate(question, hits, enrichment=enrichment)
+                    gen_kwargs = _filter_supported_kwargs(
+                        gen.generate,
+                        {
+                            "history": history if history else None,
+                            "mode": resolved_mode if resolved_mode != DEFAULT_TUTOR_MODE else None,
+                            "guided_context": effective_guided_ctx,
+                        },
+                    )
+                    answer = gen.generate(
+                        question, hits, enrichment=enrichment, **gen_kwargs,
+                    )
+                if resolved_mode == "guided":
+                    answer, quiz_card = extract_quiz_card(
+                        answer,
+                        default_kp_id=(guided_state or {}).get("kp_id", ""),
+                    )
         timings["llm_ms"] = round((time.perf_counter() - t0) * 1000, 1)
-        # Format sources for output
-        sources = [
-            {
-                "text": h["text"][:200] + ("..." if len(h["text"]) > 200 else ""),
-                "source": h.get("metadata", {}).get("source", "unknown"),
-                "score": h.get("score", 0),
-                "vector_score": h.get("vector_score"),
-                "graph_score": h.get("graph_score"),
-            }
-            for h in hits
-        ]
+        # Format sources for output (1-based citation_index matches [1], [2] markers)
+        sources = self._format_sources(hits)
         bus.publish(Events.ANSWER_GENERATED, {
             "question": question, "answer": answer, "sources": sources,
+            "mode": resolved_mode, "citations": citations,
         })
 
         # Step 4: Factual verification + self-correction loop (optional)
@@ -292,13 +363,15 @@ class EducationOrchestrator:
                 bus.publish(Events.ANSWER_VERIFIED, {
                     "question": question, "verification": verification,
                 })
-                answer, verification = self._maybe_revise(
-                    question, answer, hits, verification,
-                )
+                if resolved_mode == "direct":
+                    answer, verification = self._maybe_revise(
+                        question, answer, hits, verification,
+                    )
                 if vote_info:
                     verification["self_consistency"] = vote_info
-                # Only verified-HIGH answers are worth caching
-                self._cache_store(store, question, answer, stage, verification)
+                # Only verified-HIGH direct answers are cached
+                if resolved_mode == "direct":
+                    self._cache_store(store, question, answer, stage, verification)
 
         # Step 5: Composite confidence + low-confidence sample collection
         if verification is not None:
@@ -322,6 +395,10 @@ class EducationOrchestrator:
             clarification=clarification,
             cache_hit=cached is not None,
             timings=timings,
+            mode=resolved_mode,
+            citations=citations,
+            quiz_card=quiz_card,
+            guided_state=guided_state,
         )
 
     def _cache_lookup(self, store, question: str, stage: str) -> dict | None:
@@ -457,21 +534,38 @@ class EducationOrchestrator:
     # === Streaming pipeline (SSE) ===
 
     def query_stream(
-        self, question: str, verify: bool = True, show_reasoning: bool = False,
+        self,
+        question: str,
+        verify: bool = True,
+        show_reasoning: bool = False,
         history: list[dict] | None = None,
+        mode: str = DEFAULT_TUTOR_MODE,
+        guided_context: dict | None = None,
     ):
         """Streaming version of query() — yields {"type": ..., "data": ...} dicts.
 
-        Events (in order):
-          thought (analysis) → thought (retrieval) → thought (kg_enrichment)?
-          → reasoning_delta* → thought (reasoning)?
-          → answer_delta* → thought (verification)?
-          → meta → done
-
-        Args:
-            history: Optional multi-turn dialogue history [{role, content}] to
-                     keep regenerated/edited questions contextual.
+        Validates ``mode`` eagerly before returning the stream iterator.
         """
+        resolved_mode = normalize_tutor_mode(mode)
+        return self._query_stream_iter(
+            question=question,
+            verify=verify,
+            show_reasoning=show_reasoning,
+            history=history,
+            resolved_mode=resolved_mode,
+            guided_context=guided_context,
+        )
+
+    def _query_stream_iter(
+        self,
+        question: str,
+        verify: bool,
+        show_reasoning: bool,
+        history: list[dict] | None,
+        resolved_mode: str,
+        guided_context: dict | None,
+    ):
+        """Internal generator backing query_stream()."""
         timings: dict[str, float] = {}
         t_total = time.perf_counter()
 
@@ -495,10 +589,37 @@ class EducationOrchestrator:
         # Step 2: Retrieval
         enrichment, hits = self._retrieve(question, stage, subject, timings)
         sources = self._format_sources(hits)
-        src_names = [s["source"] for s in sources if s.get("source")]
+        citations = build_citations(hits)
+        guided_state = (
+            infer_guided_state(
+                question,
+                history=history,
+                mastery=self.mastery,
+                guided_context=guided_context,
+                enrichment=enrichment,
+                analysis=analysis,
+            )
+            if resolved_mode == "guided"
+            else None
+        )
+        effective_guided_ctx = (
+            {
+                **(guided_context or {}),
+                **guided_state,
+                "mastery": (guided_context or {}).get("mastery") or self.mastery,
+            }
+            if guided_state is not None
+            else None
+        )
+        src_names = [
+            s.get("display_name") or s["source"]
+            for s in sources
+            if s.get("display_name") or s.get("source")
+        ]
         score_detail = "；".join(
-            f"{s['source']}({s['score']:.2f})"
-            for s in sources if s.get("source")
+            f"{s.get('display_name') or s['source']}({s['score']:.2f})"
+            for s in sources
+            if s.get("display_name") or s.get("source")
         )
         yield {"type": "thought", "data": {
             "step": "retrieval", "title": "知识检索",
@@ -518,7 +639,11 @@ class EducationOrchestrator:
                 question,
                 best_score,
                 subject,
-                top_sources=[s["source"] for s in sources[:3] if s.get("source")],
+                top_sources=[
+                    s.get("display_name") or s["source"]
+                    for s in sources[:3]
+                    if s.get("display_name") or s.get("source")
+                ],
             )
             yield {"type": "thought", "data": {
                 "step": "clarification", "title": "检索质量不足",
@@ -531,6 +656,10 @@ class EducationOrchestrator:
             yield {"type": "meta", "data": {
                 "stage": stage,
                 "sources": sources,
+                "citations": citations,
+                "mode": resolved_mode,
+                "quiz_card": None,
+                "guided_state": guided_state,
                 "verification": None,
                 "analysis": analysis,
                 "kg_enrichment": enrichment,
@@ -541,9 +670,13 @@ class EducationOrchestrator:
             yield {"type": "done", "data": {}}
             return
 
-        # Step 4: Semantic answer cache — reuse verified answers instantly
+        # Step 4: Semantic answer cache — reuse verified answers instantly (direct mode only)
         store = self._registry.resolve("vector-store")
-        cached = self._cache_lookup(store, question, stage)
+        cached = (
+            self._cache_lookup(store, question, stage)
+            if resolved_mode == "direct"
+            else None
+        )
         if cached:
             verification = None
             if verify:
@@ -566,6 +699,10 @@ class EducationOrchestrator:
             yield {"type": "meta", "data": {
                 "stage": stage,
                 "sources": sources,
+                "citations": citations,
+                "mode": resolved_mode,
+                "quiz_card": None,
+                "guided_state": guided_state,
                 "verification": verification,
                 "analysis": analysis,
                 "kg_enrichment": enrichment,
@@ -596,17 +733,28 @@ class EducationOrchestrator:
         answer = ""
         generator = self._registry.resolve("generator")
         # Deep copy history to prevent external modification during generation
-        import copy
         safe_history = copy.deepcopy(history) if history else None
-        if safe_history:
-            gen_stream = generator.generate_stream(
-                question, hits, enrichment=enrichment, history=safe_history,
-            )
-        else:
-            gen_stream = generator.generate_stream(question, hits, enrichment=enrichment)
+        stream_kwargs = _filter_supported_kwargs(
+            generator.generate_stream,
+            {
+                "history": safe_history,
+                "mode": resolved_mode if resolved_mode != DEFAULT_TUTOR_MODE else None,
+                "guided_context": effective_guided_ctx,
+            },
+        )
+        gen_stream = generator.generate_stream(
+            question, hits, enrichment=enrichment, **stream_kwargs,
+        )
         for chunk in gen_stream:
             answer += chunk
             yield {"type": "answer_delta", "data": {"content": chunk}}
+
+        quiz_card: dict | None = None
+        if resolved_mode == "guided":
+            answer, quiz_card = extract_quiz_card(
+                answer,
+                default_kp_id=(guided_state or {}).get("kp_id", ""),
+            )
 
         timings["llm_ms"] = round((time.perf_counter() - t0) * 1000, 1)
         # Step 7: Verification (optional)
@@ -620,22 +768,23 @@ class EducationOrchestrator:
                 "data": self._build_verification_step(verification),
             }
 
-            # Step 7.5: Self-correction loop on LOW verdict
-            answer, verification = self._maybe_revise(
-                question, answer, hits, verification,
-            )
-            if verification.get("revised"):
-                yield {"type": "thought", "data": {
-                    "step": "answer_revision", "title": "答案修正",
-                    "description": (
-                        f"初版可信度 {verification.get('previous_faith_score', 0):.0%} "
-                        f"过低，已基于教材自动重写；修正后可信度 "
-                        f"{verification.get('faith_score', 0):.0%}"
-                    ),
-                }}
-                yield {"type": "answer_revised", "data": {
-                    "content": answer, "verification": verification,
-                }}
+            # Step 7.5: Self-correction loop on LOW verdict (direct mode only)
+            if resolved_mode == "direct":
+                answer, verification = self._maybe_revise(
+                    question, answer, hits, verification,
+                )
+                if verification.get("revised"):
+                    yield {"type": "thought", "data": {
+                        "step": "answer_revision", "title": "答案修正",
+                        "description": (
+                            f"初版可信度 {verification.get('previous_faith_score', 0):.0%} "
+                            f"过低，已基于教材自动重写；修正后可信度 "
+                            f"{verification.get('faith_score', 0):.0%}"
+                        ),
+                    }}
+                    yield {"type": "answer_revised", "data": {
+                        "content": answer, "verification": verification,
+                    }}
 
             # Composite confidence + low-confidence sample collection
             confidence = self._composite_confidence(best_score, verification, enrichment)
@@ -644,8 +793,9 @@ class EducationOrchestrator:
             if verification["low_confidence"]:
                 self._log_low_confidence(question, answer, stage, best_score, verification)
 
-            # Cache verified-HIGH answers for future semantic hits
-            self._cache_store(store, question, answer, stage, verification)
+            # Cache verified-HIGH direct answers for future semantic hits
+            if resolved_mode == "direct":
+                self._cache_store(store, question, answer, stage, verification)
         timings["verifier_ms"] = round((time.perf_counter() - t0) * 1000, 1)
 
         # Final metadata
@@ -654,6 +804,10 @@ class EducationOrchestrator:
             "data": {
                 "stage": stage,
                 "sources": sources,
+                "citations": citations,
+                "mode": resolved_mode,
+                "quiz_card": quiz_card,
+                "guided_state": guided_state,
                 "verification": verification,
                 "analysis": analysis,
                 "kg_enrichment": enrichment,
@@ -729,17 +883,33 @@ class EducationOrchestrator:
 
     @staticmethod
     def _format_sources(hits: list[dict]) -> list[dict]:
-        """Format retrieval hits into output source dicts."""
-        return [
-            {
-                "text": h["text"][:200] + ("..." if len(h["text"]) > 200 else ""),
-                "source": h.get("metadata", {}).get("source", "unknown"),
+        """Format retrieval hits into output source dicts (1-based citation_index)
+        with additive display metadata resolved from the centralized manifest."""
+        formatted: list[dict] = []
+        for idx, h in enumerate(hits, 1):
+            meta = h.get("metadata") if isinstance(h.get("metadata"), dict) else {}
+            raw_source = str(meta.get("source") or h.get("source") or "unknown")
+            raw_text = str(h.get("text") or "")
+            display = resolve_source_display_metadata(
+                raw_source,
+                raw_text,
+                stage_hint=str(meta.get("stage") or ""),
+                subject_hint=str(meta.get("subject") or ""),
+            )
+            formatted.append({
+                "citation_index": idx,
+                "text": raw_text[:200] + ("..." if len(raw_text) > 200 else ""),
+                "source": raw_source,
                 "score": h.get("score", 0),
                 "vector_score": h.get("vector_score"),
                 "graph_score": h.get("graph_score"),
-            }
-            for h in hits
-        ]
+                "stage": display["stage"],
+                "subject": display["subject"],
+                "edition": display["edition"],
+                "knowledge_point": display["knowledge_point"],
+                "display_name": display["display_name"],
+            })
+        return formatted
 
     @staticmethod
     def _build_kg_step(enrichment: dict) -> dict:

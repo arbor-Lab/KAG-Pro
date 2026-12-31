@@ -1,0 +1,10 @@
+{
+  "profile_id": "zhejiang_zhoushan",
+  "region": "浙江舟山",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "初中": {
+      "英语": "人教版"
+    }
+  }
+}

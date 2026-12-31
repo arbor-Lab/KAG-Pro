@@ -1,0 +1,10 @@
+{
+  "profile_id": "zhejiang_jinhua",
+  "region": "浙江金华",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "小学": {
+      "数学": "北师大版"
+    }
+  }
+}

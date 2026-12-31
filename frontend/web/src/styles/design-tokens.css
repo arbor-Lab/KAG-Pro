@@ -147,8 +147,21 @@
   --syntax-operator: var(--p-slate-600);
   --syntax-punctuation: var(--p-gray-600);
 
+  /* Study typography & visual guidance tokens (Light) */
+  --study-lead-bg: rgba(26, 115, 232, 0.045);
+  --study-lead-border: var(--p-blue-600);
+  --study-prompt-bg: #f4f7fc;
+  --study-prompt-border: var(--p-blue-200);
+  --study-citation-bg: var(--p-gray-100);
+  --study-citation-border: var(--p-gray-200);
+  --study-citation-text: var(--p-gray-500);
+
   /* ---- Layer 3: Component Tokens ---- */
-  --chat-max-width: 760px;
+  --reading-width: 720px;
+  --chat-max-width: 768px;
+  --prose-font-size: 16.5px;
+  --prose-line-height: 1.72;
+  --prose-para-gap: 1.28em;
   --sidebar-width: 260px;
   --sidebar-collapsed-width: 64px;
   --supporting-pane-width: 380px;
@@ -212,4 +225,13 @@
   --syntax-function: var(--p-blue-400);
   --syntax-operator: var(--p-slate-300);
   --syntax-punctuation: var(--p-slate-400);
+
+  /* Study typography & visual guidance tokens (Dark) */
+  --study-lead-bg: rgba(96, 165, 250, 0.08);
+  --study-lead-border: var(--p-blue-400);
+  --study-prompt-bg: rgba(96, 165, 250, 0.09);
+  --study-prompt-border: rgba(96, 165, 250, 0.28);
+  --study-citation-bg: var(--p-slate-800);
+  --study-citation-border: var(--p-slate-700);
+  --study-citation-text: var(--p-slate-400);
 }

@@ -9,7 +9,9 @@ Supports multimodal visual question answering (VQA) with image upload and analys
 import json
 import re
 import sys
+import threading
 import uuid
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
@@ -24,13 +26,28 @@ from pydantic import BaseModel  # noqa: E402
 from kag_pro.core.bootstrap import create_default_registry
 from kag_pro.core.event_bus import EventBus
 from kag_pro.core.favorite_store import FavoriteStore
+from kag_pro.core.generator import DEFAULT_TUTOR_MODE, normalize_tutor_mode
 from kag_pro.core.multimodal_pipeline import MultimodalRAGPipeline, create_multimodal_pipeline
 from kag_pro.core.paper_generator import KnowledgeTreeExtractor
 from kag_pro.core.paper_store import PaperStore, validate_paper_id
+from kag_pro.core.source_metadata import (
+    get_active_edition_profile,
+    resolve_source_display_metadata,
+)
 from kag_pro.orchestration.orchestrator import EducationOrchestrator
 from kag_pro.utils.config import get_config
 
-app = FastAPI(title="KAG-Pro Chat", version="2.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    """Fail fast on invalid TEXTBOOK_EDITION_PROFILE at server startup."""
+    profile = get_active_edition_profile()
+    print(
+        f"Active textbook edition profile: {profile['profile_id']} ({profile['region']})"
+    )
+    yield
+
+
+app = FastAPI(title="KAG-Pro Chat", version="2.0", lifespan=_lifespan)
 
 # Static assets (KaTeX for LaTeX math rendering, etc.)
 _frontend_dir = Path(__file__).resolve().parent
@@ -53,6 +70,7 @@ if _dist_assets_dir.is_dir():
 # === Singleton accessors ===
 
 _orchestrator: EducationOrchestrator | None = None
+_orchestrator_lock = threading.Lock()
 _knowledge_tree: KnowledgeTreeExtractor | None = None
 _paper_store: PaperStore | None = None
 _favorite_store: FavoriteStore | None = None
@@ -62,21 +80,25 @@ _vl_pipeline: MultimodalRAGPipeline | None = None
 
 def get_orchestrator() -> EducationOrchestrator:
     global _orchestrator
-    if _orchestrator is None:
-        registry = create_default_registry(use_kg=True)
-        bus = EventBus()
-        _orchestrator = EducationOrchestrator(registry, bus)
-        # 持久化索引已存在时跳过全量重建（首次全量重建约需 3-13 分钟）；
-        # 教材更新后可通过 POST /api/v2/reindex 手动重建。
-        try:
-            existing = _orchestrator.document_count
-        except Exception:
-            existing = 0
-        if existing > 0:
-            print(f"Existing index found ({existing} chunks), skip reindexing")
-        else:
-            data_dir = Path(__file__).resolve().parent.parent / "src" / "kag_pro" / "data" / "textbooks"
-            _orchestrator.index_documents(str(data_dir))
+    if _orchestrator is not None:
+        return _orchestrator
+    with _orchestrator_lock:
+        if _orchestrator is None:
+            registry = create_default_registry(use_kg=True)
+            bus = EventBus()
+            orch = EducationOrchestrator(registry, bus)
+            # 持久化索引已存在时跳过全量重建（首次全量重建约需 3-13 分钟）；
+            # 教材更新后可通过 POST /api/v2/reindex 手动重建。
+            try:
+                existing = orch.document_count
+            except Exception:
+                existing = 0
+            if existing > 0:
+                print(f"Existing index found ({existing} chunks), skip reindexing")
+            else:
+                data_dir = Path(__file__).resolve().parent.parent / "src" / "kag_pro" / "data" / "textbooks"
+                orch.index_documents(str(data_dir))
+            _orchestrator = orch
     return _orchestrator
 
 
@@ -146,12 +168,62 @@ class QueryRequest(BaseModel):
     verify: bool = False
     # 多轮对话历史 [{role: user|bot, content}]，编辑/重新生成时携带以便上下文连续
     history: list[dict] = []
+    # 教学模式：direct（默认速答，带轻量角标）或 guided（启发式分步引导）
+    mode: str | None = DEFAULT_TUTOR_MODE
+    # 引导模式可选轻量状态参数（stuck_count / attempt_status / kp_id / include_quiz_card / mastery）
+    guided_context: dict | None = None
 
 
 class SourceItem(BaseModel):
     text: str = ""
     source: str = ""
     score: float = 0.0
+    citation_index: int | None = None
+    # Additive user-facing display metadata from centralized manifest
+    stage: str | None = None
+    subject: str | None = None
+    edition: str | None = None
+    knowledge_point: str | None = None
+    display_name: str | None = None
+
+
+def _build_source_item(raw: dict, idx: int) -> SourceItem:
+    """Build backward-compatible SourceItem enriched with manifest display metadata."""
+    raw_source = str(raw.get("source") or "")
+    raw_text = str(raw.get("text") or "")
+    has_display = bool(raw.get("display_name"))
+    display = (
+        {
+            "stage": raw.get("stage"),
+            "subject": raw.get("subject"),
+            "edition": raw.get("edition"),
+            "knowledge_point": raw.get("knowledge_point"),
+            "display_name": raw.get("display_name"),
+        }
+        if has_display
+        else resolve_source_display_metadata(raw_source, raw_text)
+    )
+    return SourceItem(
+        text=raw_text,
+        source=raw_source,
+        score=raw.get("score", 0) or 0,
+        citation_index=raw.get("citation_index", idx),
+        stage=display.get("stage"),
+        subject=display.get("subject"),
+        edition=display.get("edition"),
+        knowledge_point=display.get("knowledge_point"),
+        display_name=display.get("display_name"),
+    )
+
+
+class QuizCard(BaseModel):
+    """引导模式可选结构化自检卡片（前端按需渲染）。"""
+
+    question: str
+    options: list[str] = []
+    answer: str = ""
+    explanation: str = ""
+    kp_id: str = ""
 
 
 class VerificationInfo(BaseModel):
@@ -289,6 +361,10 @@ class QueryResponse(BaseModel):
     is_diagnosis: bool = False
     diagnosis_info: dict | None = None
     timings: dict = {}
+    mode: str = DEFAULT_TUTOR_MODE
+    citations: list[dict] = []
+    quiz_card: QuizCard | None = None
+    guided_state: dict | None = None
 
 
 class VisualQueryResponse(QueryResponse):
@@ -589,12 +665,8 @@ def visual_question_answering(req: VisualQueryRequest):
             )
 
         sources = [
-            SourceItem(
-                text=src.get("text", ""),
-                source=src.get("source", ""),
-                score=src.get("score", 0) or 0,
-            )
-            for src in (result.sources or [])[:5]
+            _build_source_item(src, idx)
+            for idx, src in enumerate((result.sources or [])[:5], 1)
         ]
 
         verification = build_verification_info(result.verification)
@@ -803,23 +875,34 @@ def search_images_by_text(req: SearchImagesByTextRequest):
 def query(req: QueryRequest):
     """Smart query: auto-detects diagnosis requests and routes accordingly."""
     try:
+        resolved_mode = normalize_tutor_mode(req.mode)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+    try:
         orch = get_orchestrator()
 
-        # Auto-detect diagnosis requests from user input
-        diag_response = _try_diagnose(orch, req.question)
-        if diag_response is not None:
-            return diag_response
+        # Auto-detect diagnosis requests from user input (direct mode only;
+        # guided mode handles student attempts interactively without spoiling)
+        if resolved_mode == "direct":
+            diag_response = _try_diagnose(orch, req.question)
+            if diag_response is not None:
+                return diag_response
 
         # Regular RAG query via orchestrator (verify 可选，默认关闭以降低延迟)
-        result = orch.query(req.question, verify=req.verify, history=req.history or None)
-        sources = []
-        for s in result.sources[:3]:
-            sources.append(SourceItem(
-                text=s.get("text", ""),
-                source=s.get("source", ""),
-                score=s.get("score", 0),
-            ))
+        result = orch.query(
+            req.question,
+            verify=req.verify,
+            history=req.history or None,
+            mode=resolved_mode,
+            guided_context=req.guided_context,
+        )
+        sources = [
+            _build_source_item(s, idx)
+            for idx, s in enumerate(result.sources, 1)
+        ]
         verification = build_verification_info(result.verification)
+        quiz_card = QuizCard(**result.quiz_card) if isinstance(result.quiz_card, dict) else None
         return QueryResponse(
             question=result.question,
             answer=result.answer,
@@ -829,7 +912,13 @@ def query(req: QueryRequest):
             analysis=result.analysis,
             kg_enrichment=result.kg_enrichment,
             timings=getattr(result, "timings", {}) or {},
+            mode=getattr(result, "mode", resolved_mode) or resolved_mode,
+            citations=getattr(result, "citations", []) or [],
+            quiz_card=quiz_card,
+            guided_state=getattr(result, "guided_state", None),
         )
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e)) from e
 
@@ -853,16 +942,22 @@ def query_stream(req: QueryRequest):
 
     If the input is a diagnosis request, emits a single `diagnosis` event.
     """
+    try:
+        resolved_mode = normalize_tutor_mode(req.mode)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
     def event_stream():
         try:
             orch = get_orchestrator()
 
-            # Auto-detect diagnosis requests (non-streaming, one-shot)
-            diag_response = _try_diagnose(orch, req.question)
-            if diag_response is not None:
-                yield sse_format("diagnosis", diag_response.model_dump())
-                yield sse_format("done", {})
-                return
+            # Auto-detect diagnosis requests (non-streaming, direct mode only)
+            if resolved_mode == "direct":
+                diag_response = _try_diagnose(orch, req.question)
+                if diag_response is not None:
+                    yield sse_format("diagnosis", diag_response.model_dump())
+                    yield sse_format("done", {})
+                    return
 
             # Stream pipeline events from orchestrator
             for event in orch.query_stream(
@@ -870,6 +965,8 @@ def query_stream(req: QueryRequest):
                 verify=True,
                 show_reasoning=req.show_reasoning,
                 history=req.history or None,
+                mode=resolved_mode,
+                guided_context=req.guided_context,
             ):
                 yield sse_format(event["type"], event["data"])
         except Exception as e:
@@ -1109,11 +1206,14 @@ def health_v2():
     """Health check with orchestrator status."""
     try:
         orch = get_orchestrator()
+        profile = get_active_edition_profile()
         return {
             "status": "ok",
             "document_count": orch.document_count,
             "error_history_count": len(orch.error_history),
             "services": orch.registry.list_services(),
+            "edition_profile": profile["profile_id"],
+            "edition_region": profile["region"],
         }
     except Exception as e:
         return {"status": "error", "detail": str(e)}

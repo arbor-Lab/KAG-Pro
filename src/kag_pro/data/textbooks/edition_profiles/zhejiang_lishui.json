@@ -1,0 +1,13 @@
+{
+  "profile_id": "zhejiang_lishui",
+  "region": "浙江丽水",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "小学": {
+      "数学": "北师大版"
+    },
+    "初中": {
+      "英语": "人教版"
+    }
+  }
+}
