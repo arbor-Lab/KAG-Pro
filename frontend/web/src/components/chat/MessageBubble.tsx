@@ -13,6 +13,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
+import { useSmoothStreamText } from '../../hooks/useSmoothStreamText';
 import type {
   ChatMessage,
   LightboxImageItem,
@@ -100,16 +101,20 @@ export function MessageBubble({
     () => stripQuizCardMarkup(message.content),
     [message.content],
   );
+  const displayedContent = useSmoothStreamText(
+    cleanedContent,
+    Boolean(message.isStreaming),
+  );
 
   const parsedDirect = useMemo(() => {
     if (isGuided || message.isDiagnosis || message.clarification) return null;
-    return parseDirectAnswer(cleanedContent);
-  }, [cleanedContent, isGuided, message.isDiagnosis, message.clarification]);
+    return parseDirectAnswer(displayedContent);
+  }, [displayedContent, isGuided, message.isDiagnosis, message.clarification]);
 
   const parsedGuided = useMemo(() => {
     if (!isGuided) return null;
-    return parseGuidedAnswer(cleanedContent, message.guidedState);
-  }, [cleanedContent, isGuided, message.guidedState]);
+    return parseGuidedAnswer(displayedContent, message.guidedState);
+  }, [displayedContent, isGuided, message.guidedState]);
 
   if (message.role === 'user') {
     const attachments = message.attachments ?? [];
@@ -323,7 +328,7 @@ export function MessageBubble({
       />
 
       {/* Answer editorial body */}
-      {cleanedContent ? (
+      {displayedContent ? (
         isGuided && parsedGuided ? (
           <div>
             {parsedGuided.scaffoldingMarkdown ? (
@@ -412,7 +417,7 @@ export function MessageBubble({
           </div>
         ) : (
           <MarkdownRenderer
-            content={cleanedContent}
+            content={displayedContent}
             sources={message.sources}
             citations={message.citations}
             sourceContext={sourceContext}
