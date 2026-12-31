@@ -15,6 +15,7 @@ from typing import Any
 
 from openai import OpenAI
 
+from kag_pro.core.source_metadata import resolve_source_display_metadata
 from kag_pro.utils.config import get_config
 
 DEFAULT_TUTOR_MODE = "direct"
@@ -170,18 +171,34 @@ def normalize_tutor_mode(mode: str | None = None) -> str:
 
 
 def build_citations(context_chunks: list[dict] | None) -> list[dict]:
-    """Build 1-based ordered citation metadata matching passed context chunks."""
+    """Build 1-based ordered citation metadata matching passed context chunks.
+
+    Preserves legacy fields (`index`, `marker`, `source`, `score`) and adds
+    optional user-facing display metadata (`stage`, `subject`, `edition`,
+    `knowledge_point`, `display_name`) resolved from the centralized manifest.
+    """
     if not context_chunks:
         return []
     citations: list[dict] = []
     for i, chunk in enumerate(context_chunks, 1):
         meta = chunk.get("metadata") if isinstance(chunk.get("metadata"), dict) else {}
         source = meta.get("source") or chunk.get("source") or "未知"
+        display = resolve_source_display_metadata(
+            str(source),
+            str(chunk.get("text") or ""),
+            stage_hint=str(meta.get("stage") or ""),
+            subject_hint=str(meta.get("subject") or ""),
+        )
         citations.append({
             "index": i,
             "marker": f"[{i}]",
             "source": str(source),
             "score": float(chunk.get("score", 0.0) or 0.0),
+            "stage": display["stage"],
+            "subject": display["subject"],
+            "edition": display["edition"],
+            "knowledge_point": display["knowledge_point"],
+            "display_name": display["display_name"],
         })
     return citations
 

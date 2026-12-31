@@ -237,7 +237,7 @@ function InlineCitation({ reference, onClick, onHover }: InlineCitationProps) {
           </span>
           {reference.text ? (
             <span
-              className="mt-1 line-clamp-2 block text-[11.5px]"
+              className="mt-1 line-clamp-2 text-[11.5px]"
               style={{ color: 'var(--text-secondary)' }}
             >
               {reference.text}

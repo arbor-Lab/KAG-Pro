@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { BookOpen, FileText } from 'lucide-react';
 import type { SourceItem } from '../../types/api';
 import {
-  formatTextbookSource,
+  resolveDisplaySource,
   type SourceFormattingContext,
 } from '../../utils/textbookSourceMeta';
 
@@ -60,7 +60,7 @@ export function SourceEvidenceTab({
         {sources.map((src, idx) => {
           const isHighlighted = highlightedIndex === idx;
           const scorePct = Math.round((src.score ?? 0) * 100);
-          const formatted = formatTextbookSource(src.source, src.text, sourceContext);
+          const formatted = resolveDisplaySource(src, sourceContext);
           return (
             <li
               key={`evidence-${idx}`}

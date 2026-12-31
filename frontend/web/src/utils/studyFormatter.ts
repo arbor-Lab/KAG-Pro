@@ -1,6 +1,6 @@
 import type { CitationItem, GuidedState, SourceItem } from '../types/api';
 import {
-  formatTextbookSource,
+  resolveDisplaySource,
   type SourceFormattingContext,
 } from './textbookSourceMeta';
 
@@ -494,20 +494,21 @@ export interface UnifiedReferenceItem {
 }
 
 /**
- * Format raw textbook identifiers into user-facing "学段学科 · 版本 — 知识点" labels.
+ * Format a source record into a user-facing display label using backend
+ * manifest metadata (with safe broad-category fallback).
  */
 export function formatSourceDisplayName(
   source: string,
   chunkText = '',
   context?: SourceFormattingContext,
 ): string {
-  return formatTextbookSource(source, chunkText, context).fullLabel;
+  return resolveDisplaySource({ source, text: chunkText }, context).fullLabel;
 }
 
 /**
  * Merge `sources` and `citations` into a single 1-based ordered reference list
- * matching inline `[1]` / `[2]` markers 1-to-1, with all user-facing names
- * packaged via the centralized Wenzhou textbook edition mapping.
+ * matching inline `[1]` / `[2]` markers 1-to-1, reading backend-provided display
+ * metadata (`display_name`, `stage`, `subject`, `edition`, `knowledge_point`).
  */
 export function buildUnifiedReferences(
   sources?: SourceItem[],
@@ -522,7 +523,18 @@ export function buildUnifiedReferences(
       const refIdx = src.citation_index ?? idx + 1;
       const matchingCite = citeList.find((c) => c.index === refIdx);
       const rawSource = src.source || matchingCite?.source || '';
-      const formatted = formatTextbookSource(rawSource, src.text || '', context);
+      const formatted = resolveDisplaySource(
+        {
+          source: rawSource,
+          text: src.text || '',
+          stage: src.stage ?? matchingCite?.stage,
+          subject: src.subject ?? matchingCite?.subject,
+          edition: src.edition ?? matchingCite?.edition,
+          knowledge_point: src.knowledge_point ?? matchingCite?.knowledge_point,
+          display_name: src.display_name ?? matchingCite?.display_name,
+        },
+        context,
+      );
       return {
         index: refIdx,
         source: rawSource,
@@ -539,7 +551,17 @@ export function buildUnifiedReferences(
   if (citeList.length > 0) {
     return citeList.map((cite, idx) => {
       const rawSource = cite.source || '';
-      const formatted = formatTextbookSource(rawSource, '', context);
+      const formatted = resolveDisplaySource(
+        {
+          source: rawSource,
+          stage: cite.stage,
+          subject: cite.subject,
+          edition: cite.edition,
+          knowledge_point: cite.knowledge_point,
+          display_name: cite.display_name,
+        },
+        context,
+      );
       return {
         index: cite.index || idx + 1,
         source: rawSource,

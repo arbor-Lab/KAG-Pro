@@ -3,8 +3,8 @@ import { Image as ImageIcon, ZoomIn } from 'lucide-react';
 import type { ProactiveImageItem } from '../../types/api';
 import type { LightboxImageItem } from '../../types/chat';
 import {
-  formatTextbookSource,
   isRawSourceIdentifier,
+  resolveDisplaySource,
 } from '../../utils/textbookSourceMeta';
 
 const VISUAL_CONCEPT_PATTERNS: RegExp[] = [
@@ -64,7 +64,7 @@ export function ProactiveImageStrip({
   const formatImageSource = (raw?: string, caption?: string) => {
     if (!raw) return '教材图库';
     return isRawSourceIdentifier(raw)
-      ? formatTextbookSource(raw, caption || '').fullLabel
+      ? resolveDisplaySource({ source: raw, text: caption || '' }).fullLabel
       : raw;
   };
 

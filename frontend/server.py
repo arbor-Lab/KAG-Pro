@@ -9,6 +9,7 @@ Supports multimodal visual question answering (VQA) with image upload and analys
 import json
 import re
 import sys
+import threading
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -28,6 +29,7 @@ from kag_pro.core.generator import DEFAULT_TUTOR_MODE, normalize_tutor_mode
 from kag_pro.core.multimodal_pipeline import MultimodalRAGPipeline, create_multimodal_pipeline
 from kag_pro.core.paper_generator import KnowledgeTreeExtractor
 from kag_pro.core.paper_store import PaperStore, validate_paper_id
+from kag_pro.core.source_metadata import resolve_source_display_metadata
 from kag_pro.orchestration.orchestrator import EducationOrchestrator
 from kag_pro.utils.config import get_config
 
@@ -54,6 +56,7 @@ if _dist_assets_dir.is_dir():
 # === Singleton accessors ===
 
 _orchestrator: EducationOrchestrator | None = None
+_orchestrator_lock = threading.Lock()
 _knowledge_tree: KnowledgeTreeExtractor | None = None
 _paper_store: PaperStore | None = None
 _favorite_store: FavoriteStore | None = None
@@ -63,21 +66,25 @@ _vl_pipeline: MultimodalRAGPipeline | None = None
 
 def get_orchestrator() -> EducationOrchestrator:
     global _orchestrator
-    if _orchestrator is None:
-        registry = create_default_registry(use_kg=True)
-        bus = EventBus()
-        _orchestrator = EducationOrchestrator(registry, bus)
-        # 持久化索引已存在时跳过全量重建（首次全量重建约需 3-13 分钟）；
-        # 教材更新后可通过 POST /api/v2/reindex 手动重建。
-        try:
-            existing = _orchestrator.document_count
-        except Exception:
-            existing = 0
-        if existing > 0:
-            print(f"Existing index found ({existing} chunks), skip reindexing")
-        else:
-            data_dir = Path(__file__).resolve().parent.parent / "src" / "kag_pro" / "data" / "textbooks"
-            _orchestrator.index_documents(str(data_dir))
+    if _orchestrator is not None:
+        return _orchestrator
+    with _orchestrator_lock:
+        if _orchestrator is None:
+            registry = create_default_registry(use_kg=True)
+            bus = EventBus()
+            orch = EducationOrchestrator(registry, bus)
+            # 持久化索引已存在时跳过全量重建（首次全量重建约需 3-13 分钟）；
+            # 教材更新后可通过 POST /api/v2/reindex 手动重建。
+            try:
+                existing = orch.document_count
+            except Exception:
+                existing = 0
+            if existing > 0:
+                print(f"Existing index found ({existing} chunks), skip reindexing")
+            else:
+                data_dir = Path(__file__).resolve().parent.parent / "src" / "kag_pro" / "data" / "textbooks"
+                orch.index_documents(str(data_dir))
+            _orchestrator = orch
     return _orchestrator
 
 
@@ -158,6 +165,41 @@ class SourceItem(BaseModel):
     source: str = ""
     score: float = 0.0
     citation_index: int | None = None
+    # Additive user-facing display metadata from centralized manifest
+    stage: str | None = None
+    subject: str | None = None
+    edition: str | None = None
+    knowledge_point: str | None = None
+    display_name: str | None = None
+
+
+def _build_source_item(raw: dict, idx: int) -> SourceItem:
+    """Build backward-compatible SourceItem enriched with manifest display metadata."""
+    raw_source = str(raw.get("source") or "")
+    raw_text = str(raw.get("text") or "")
+    has_display = bool(raw.get("display_name"))
+    display = (
+        {
+            "stage": raw.get("stage"),
+            "subject": raw.get("subject"),
+            "edition": raw.get("edition"),
+            "knowledge_point": raw.get("knowledge_point"),
+            "display_name": raw.get("display_name"),
+        }
+        if has_display
+        else resolve_source_display_metadata(raw_source, raw_text)
+    )
+    return SourceItem(
+        text=raw_text,
+        source=raw_source,
+        score=raw.get("score", 0) or 0,
+        citation_index=raw.get("citation_index", idx),
+        stage=display.get("stage"),
+        subject=display.get("subject"),
+        edition=display.get("edition"),
+        knowledge_point=display.get("knowledge_point"),
+        display_name=display.get("display_name"),
+    )
 
 
 class QuizCard(BaseModel):
@@ -609,12 +651,8 @@ def visual_question_answering(req: VisualQueryRequest):
             )
 
         sources = [
-            SourceItem(
-                text=src.get("text", ""),
-                source=src.get("source", ""),
-                score=src.get("score", 0) or 0,
-            )
-            for src in (result.sources or [])[:5]
+            _build_source_item(src, idx)
+            for idx, src in enumerate((result.sources or [])[:5], 1)
         ]
 
         verification = build_verification_info(result.verification)
@@ -845,14 +883,10 @@ def query(req: QueryRequest):
             mode=resolved_mode,
             guided_context=req.guided_context,
         )
-        sources = []
-        for idx, s in enumerate(result.sources, 1):
-            sources.append(SourceItem(
-                text=s.get("text", ""),
-                source=s.get("source", ""),
-                score=s.get("score", 0),
-                citation_index=s.get("citation_index", idx),
-            ))
+        sources = [
+            _build_source_item(s, idx)
+            for idx, s in enumerate(result.sources, 1)
+        ]
         verification = build_verification_info(result.verification)
         quiz_card = QuizCard(**result.quiz_card) if isinstance(result.quiz_card, dict) else None
         return QueryResponse(

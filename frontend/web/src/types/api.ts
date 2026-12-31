@@ -12,7 +12,15 @@ export interface GuidedContext {
   mastery?: Record<string, unknown>;
 }
 
-export interface CitationItem {
+export interface SourceDisplayMetadata {
+  stage?: string | null;
+  subject?: string | null;
+  edition?: string | null;
+  knowledge_point?: string | null;
+  display_name?: string | null;
+}
+
+export interface CitationItem extends SourceDisplayMetadata {
   index: number;
   marker: string;
   source: string;
@@ -59,7 +67,7 @@ export interface QueryRequest {
   guided_context?: GuidedContext;
 }
 
-export interface SourceItem {
+export interface SourceItem extends SourceDisplayMetadata {
   text: string;
   source: string;
   score: number;

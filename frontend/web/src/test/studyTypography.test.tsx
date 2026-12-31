@@ -15,10 +15,9 @@ import {
   stripQuizCardMarkup,
 } from '../utils/studyFormatter';
 import {
-  formatTextbookSource,
-  lookupTextbookEdition,
+  assembleDisplayLabel,
+  resolveDisplaySource,
   sanitizeReasoningDetail,
-  WENZHOU_TEXTBOOK_EDITIONS,
 } from '../utils/textbookSourceMeta';
 
 function createSseResponse(frames: string[]): Response {
@@ -107,17 +106,47 @@ describe('Direct mode typography, muted superscript citations, and source layeri
           source: 'gen_hig_che_04.txt',
           score: 0.93,
           text: '原电池负极失去电子发生氧化反应。',
+          stage: '高中',
+          subject: '化学',
+          edition: '苏教版',
+          knowledge_point: '原电池原理',
+          display_name: '高中化学 · 苏教版 — 原电池原理',
         },
         {
           citation_index: 2,
           source: 'gen_hig_che_05.txt',
           score: 0.87,
           text: '原电池正极得到电子发生还原反应。',
+          stage: '高中',
+          subject: '化学',
+          edition: '苏教版',
+          knowledge_point: '原电池电极反应',
+          display_name: '高中化学 · 苏教版 — 原电池电极反应',
         },
       ],
       citations: [
-        { index: 1, marker: '[1]', source: 'gen_hig_che_04.txt', score: 0.93 },
-        { index: 2, marker: '[2]', source: 'gen_hig_che_05.txt', score: 0.87 },
+        {
+          index: 1,
+          marker: '[1]',
+          source: 'gen_hig_che_04.txt',
+          score: 0.93,
+          stage: '高中',
+          subject: '化学',
+          edition: '苏教版',
+          knowledge_point: '原电池原理',
+          display_name: '高中化学 · 苏教版 — 原电池原理',
+        },
+        {
+          index: 2,
+          marker: '[2]',
+          source: 'gen_hig_che_05.txt',
+          score: 0.87,
+          stage: '高中',
+          subject: '化学',
+          edition: '苏教版',
+          knowledge_point: '原电池电极反应',
+          display_name: '高中化学 · 苏教版 — 原电池电极反应',
+        },
       ],
     };
 
@@ -384,82 +413,58 @@ describe('chatStore guided mode SSE pass-through', () => {
   });
 });
 
-describe('Wenzhou textbook edition mapping & zero raw-filename leakage', () => {
-  it('maps all Zhejiang Wenzhou elementary, middle, and high school editions accurately', () => {
-    // 小学
-    expect(lookupTextbookEdition('小学', '语文')).toBe('统编版');
-    expect(lookupTextbookEdition('小学', '道德与法治')).toBe('统编版');
-    expect(lookupTextbookEdition('小学', '数学')).toBe('人教版');
-    expect(lookupTextbookEdition('小学', '英语')).toBe('人教版（PEP）');
-    expect(lookupTextbookEdition('小学', '科学')).toBe('教科版');
+describe('Frontend consumption of backend display metadata & zero raw-filename leakage', () => {
+  it('prefers backend display metadata, assembles structured fields, and falls back safely without hardcoded editions', () => {
+    // 1. Uses backend display_name directly (manifest single source of truth)
+    const fromBackend = resolveDisplaySource({
+      source: 'gen_hig_bio_02.txt',
+      stage: '高中',
+      subject: '生物',
+      edition: '浙科版',
+      knowledge_point: '细胞的结构与功能',
+      display_name: '高中生物 · 浙科版 — 细胞的结构与功能',
+    });
+    expect(fromBackend.fullLabel).toBe('高中生物 · 浙科版 — 细胞的结构与功能');
+    expect(fromBackend.edition).toBe('浙科版');
 
-    // 初中（温州英语必须为外研版，不是人教版）
-    expect(lookupTextbookEdition('初中', '语文')).toBe('统编版');
-    expect(lookupTextbookEdition('初中', '道德与法治')).toBe('统编版');
-    expect(lookupTextbookEdition('初中', '历史')).toBe('统编版');
-    expect(lookupTextbookEdition('初中', '数学')).toBe('浙教版');
-    expect(lookupTextbookEdition('初中', '科学')).toBe('浙教版');
-    expect(lookupTextbookEdition('初中', '英语')).toBe('外研版');
-    expect(lookupTextbookEdition('初中', '历史与社会')).toBe('人教版');
-    expect(lookupTextbookEdition('初中', '地理')).toBe('人教版');
+    // 2. Assembles from structured backend fields when display_name is absent
+    const assembled = assembleDisplayLabel('初中', '英语', '外研版', '一般过去时');
+    expect(assembled.fullLabel).toBe('初中英语 · 外研版 — 一般过去时');
 
-    // 高中
-    expect(lookupTextbookEdition('高中', '语文')).toBe('统编版');
-    expect(lookupTextbookEdition('高中', '思想政治')).toBe('统编版');
-    expect(lookupTextbookEdition('高中', '历史')).toBe('统编版');
-    expect(lookupTextbookEdition('高中', '数学')).toBe('人教A版');
-    expect(lookupTextbookEdition('高中', '英语')).toBe('人教版（2019新版）');
-    expect(lookupTextbookEdition('高中', '物理')).toBe('人教版');
-    expect(lookupTextbookEdition('高中', '化学')).toBe('苏教版');
-    expect(lookupTextbookEdition('高中', '生物')).toBe('浙科版');
-    expect(lookupTextbookEdition('高中', '地理')).toBe('湘教版');
-    expect(lookupTextbookEdition('高中', '信息技术')).toBe('浙教版');
-    expect(lookupTextbookEdition('高中', '通用技术')).toBe('苏教版');
+    const unmapped = resolveDisplaySource({
+      source: 'gen_ele_oly_16.txt',
+      stage: '小学',
+      subject: '奥数',
+      edition: null,
+      knowledge_point: '浓度问题',
+      display_name: '小学奥数 — 浓度问题',
+    });
+    expect(unmapped.edition).toBeNull();
+    expect(unmapped.fullLabel).toBe('小学奥数 — 浓度问题');
 
-    expect(Object.keys(WENZHOU_TEXTBOOK_EDITIONS)).toEqual(['小学', '初中', '高中']);
-  });
+    // 3. Fallback when backend metadata is absent: broad stage+subject only, NO hardcoded edition, NO raw filename
+    const legacyFallback = resolveDisplaySource({
+      source: 'gen_hig_bio_02.txt',
+    });
+    expect(legacyFallback.edition).toBeNull();
+    expect(legacyFallback.fullLabel).toBe('高中生物 — 生物知识点');
+    expect(legacyFallback.fullLabel).not.toMatch(/gen_|\.txt/);
 
-  it('formats mapped & unmapped corpus sources without exposing filenames or fabricating chapters/pages', () => {
-    // High school biology (mapped → 浙科版)
-    const bio = formatTextbookSource(
-      'gen_hig_bio_02.txt',
-      '核酸是细胞内携带遗传信息的物质，包括 DNA 和 RNA。',
-    );
-    expect(bio.fullLabel).toBe('高中生物 · 浙科版 — 核酸与遗传信息');
-    expect(bio.fullLabel).not.toMatch(/gen_|\.txt|第.*章|必修|册|P\d+/);
-
-    // Elementary science (mapped → 教科版)
-    const eleSci = formatTextbookSource(
-      'gen_ele_sci_11.txt',
-      '计算盐水浓度时最常见错误是把水的质量当成盐水总质量。',
-    );
-    expect(eleSci.fullLabel).toBe('小学科学 · 教科版 — 盐水浓度');
-
-    // Middle school English (mapped → 外研版)
-    const midEng = formatTextbookSource(
-      'gen_mid_eng_03.txt',
-      '初中英语 - 一般过去时\n\n一、不规则动词变化',
-    );
-    expect(midEng.fullLabel).toBe('初中英语 · 外研版 — 一般过去时');
-
-    // Unmapped pair (小学奥数) → fallback to stage+subject without edition, NEVER filename
-    const oly = formatTextbookSource(
-      'gen_ele_oly_16.txt',
-      '小学奥数 - 浓度问题\n\n一、浓度问题是什么',
-    );
-    expect(oly.edition).toBeNull();
-    expect(oly.fullLabel).toBe('小学奥数 — 浓度问题');
-    expect(oly.fullLabel).not.toMatch(/gen_|\.txt/);
-
-    // Reasoning detail sanitization strips raw filenames
+    // 4. Reasoning detail sanitization uses backend display_name when available
     const sanitized = sanitizeReasoningDetail(
       'gen_hig_bio_02.txt(0.93)；gen_ele_oly_16.txt(0.88)',
       [
-        { source: 'gen_hig_bio_02.txt', text: '核酸是细胞内携带遗传信息的物质。' },
-        { source: 'gen_ele_oly_16.txt', text: '小学奥数 - 浓度问题' },
+        {
+          source: 'gen_hig_bio_02.txt',
+          display_name: '高中生物 · 浙科版 — 细胞的结构与功能',
+        },
+        {
+          source: 'gen_ele_oly_16.txt',
+          display_name: '小学奥数 — 浓度问题',
+        },
       ],
     );
-    expect(sanitized).toContain('高中生物 · 浙科版 — 核酸与遗传信息');
+    expect(sanitized).toContain('高中生物 · 浙科版 — 细胞的结构与功能');
     expect(sanitized).toContain('小学奥数 — 浓度问题');
     expect(sanitized).not.toMatch(/gen_|\.txt/);
   });
@@ -471,12 +476,22 @@ describe('Wenzhou textbook edition mapping & zero raw-filename leakage', () => {
         source: 'gen_hig_bio_02.txt',
         score: 0.93,
         text: '核酸是细胞内携带遗传信息的物质，包括 DNA 和 RNA。',
+        stage: '高中',
+        subject: '生物',
+        edition: '浙科版',
+        knowledge_point: '细胞的结构与功能',
+        display_name: '高中生物 · 浙科版 — 细胞的结构与功能',
       },
       {
         citation_index: 2,
         source: 'gen_hig_bio_06.txt',
         score: 0.88,
         text: '细胞核是遗传信息库，是细胞代谢和遗传的控制中心。',
+        stage: '高中',
+        subject: '生物',
+        edition: '浙科版',
+        knowledge_point: '细胞核的结构与功能',
+        display_name: '高中生物 · 浙科版 — 细胞核的结构与功能',
       },
     ];
 
@@ -490,8 +505,20 @@ describe('Wenzhou textbook edition mapping & zero raw-filename leakage', () => {
         '在细胞结构层面，存放并控制遗传信息的是细胞核 [1][2]。\n你能区分“遗传信息的携带者”和“控制中心”吗 [1]？',
       sources,
       citations: [
-        { index: 1, marker: '[1]', source: 'gen_hig_bio_02.txt', score: 0.93 },
-        { index: 2, marker: '[2]', source: 'gen_hig_bio_06.txt', score: 0.88 },
+        {
+          index: 1,
+          marker: '[1]',
+          source: 'gen_hig_bio_02.txt',
+          score: 0.93,
+          display_name: '高中生物 · 浙科版 — 细胞的结构与功能',
+        },
+        {
+          index: 2,
+          marker: '[2]',
+          source: 'gen_hig_bio_06.txt',
+          score: 0.88,
+          display_name: '高中生物 · 浙科版 — 细胞核的结构与功能',
+        },
       ],
       guidedState: {
         stuck_count: 0,
@@ -530,7 +557,7 @@ describe('Wenzhou textbook edition mapping & zero raw-filename leakage', () => {
 
     // Every rendered label (evidence tab, source list, aria-labels, titles) has ZERO raw filenames
     expect(container.innerHTML).not.toMatch(/gen_hig_bio_|\.txt/i);
-    expect(container.textContent).toContain('高中生物 · 浙科版 — 核酸与遗传信息');
-    expect(container.textContent).toContain('高中生物 · 浙科版 — 细胞核与遗传控制');
+    expect(container.textContent).toContain('高中生物 · 浙科版 — 细胞的结构与功能');
+    expect(container.textContent).toContain('高中生物 · 浙科版 — 细胞核的结构与功能');
   });
 });

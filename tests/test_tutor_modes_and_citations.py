@@ -133,10 +133,24 @@ class TestCitationsFormattingAndSanitization:
         assert "[资料1]" not in formatted
 
         citations = build_citations(chunks)
-        assert citations == [
-            {"index": 1, "marker": "[1]", "source": "gen_mid_che_02.txt", "score": 0.92},
-            {"index": 2, "marker": "[2]", "source": "gen_hig_geo_03.txt", "score": 0.85},
-        ]
+        assert len(citations) == 2
+        assert citations[0]["index"] == 1
+        assert citations[0]["marker"] == "[1]"
+        assert citations[0]["source"] == "gen_mid_che_02.txt"
+        assert citations[0]["score"] == 0.92
+        assert citations[0]["stage"] == "初中"
+        assert citations[0]["subject"] == "化学"
+        assert citations[0]["display_name"]
+        assert "gen_" not in citations[0]["display_name"]
+
+        assert citations[1]["index"] == 2
+        assert citations[1]["marker"] == "[2]"
+        assert citations[1]["source"] == "gen_hig_geo_03.txt"
+        assert citations[1]["score"] == 0.85
+        assert citations[1]["stage"] == "高中"
+        assert citations[1]["subject"] == "地理"
+        assert citations[1]["edition"] == "湘教版"
+        assert "高中地理 · 湘教版" in citations[1]["display_name"]
 
     def test_sanitize_citations_normalizes_and_strips_out_of_range(self):
         text = "氧气约占21% [资料1]，氮气约占78% [2][2]，且不含虚假引用 [3] 和 [0]。"

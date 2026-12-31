@@ -22,6 +22,7 @@ from kag_pro.core.generator import (
     normalize_tutor_mode,
 )
 from kag_pro.core.registry import PluginRegistry
+from kag_pro.core.source_metadata import resolve_source_display_metadata
 from kag_pro.core.types import DiagnosisResult, QueryResult
 from kag_pro.diagnosis.knowledge_tracing import build_tracer
 from kag_pro.utils.config import get_config, get_project_root
@@ -610,10 +611,15 @@ class EducationOrchestrator:
             if guided_state is not None
             else None
         )
-        src_names = [s["source"] for s in sources if s.get("source")]
+        src_names = [
+            s.get("display_name") or s["source"]
+            for s in sources
+            if s.get("display_name") or s.get("source")
+        ]
         score_detail = "；".join(
-            f"{s['source']}({s['score']:.2f})"
-            for s in sources if s.get("source")
+            f"{s.get('display_name') or s['source']}({s['score']:.2f})"
+            for s in sources
+            if s.get("display_name") or s.get("source")
         )
         yield {"type": "thought", "data": {
             "step": "retrieval", "title": "知识检索",
@@ -633,7 +639,11 @@ class EducationOrchestrator:
                 question,
                 best_score,
                 subject,
-                top_sources=[s["source"] for s in sources[:3] if s.get("source")],
+                top_sources=[
+                    s.get("display_name") or s["source"]
+                    for s in sources[:3]
+                    if s.get("display_name") or s.get("source")
+                ],
             )
             yield {"type": "thought", "data": {
                 "step": "clarification", "title": "检索质量不足",
@@ -873,18 +883,33 @@ class EducationOrchestrator:
 
     @staticmethod
     def _format_sources(hits: list[dict]) -> list[dict]:
-        """Format retrieval hits into output source dicts (1-based citation_index)."""
-        return [
-            {
+        """Format retrieval hits into output source dicts (1-based citation_index)
+        with additive display metadata resolved from the centralized manifest."""
+        formatted: list[dict] = []
+        for idx, h in enumerate(hits, 1):
+            meta = h.get("metadata") if isinstance(h.get("metadata"), dict) else {}
+            raw_source = str(meta.get("source") or h.get("source") or "unknown")
+            raw_text = str(h.get("text") or "")
+            display = resolve_source_display_metadata(
+                raw_source,
+                raw_text,
+                stage_hint=str(meta.get("stage") or ""),
+                subject_hint=str(meta.get("subject") or ""),
+            )
+            formatted.append({
                 "citation_index": idx,
-                "text": h["text"][:200] + ("..." if len(h["text"]) > 200 else ""),
-                "source": h.get("metadata", {}).get("source", "unknown"),
+                "text": raw_text[:200] + ("..." if len(raw_text) > 200 else ""),
+                "source": raw_source,
                 "score": h.get("score", 0),
                 "vector_score": h.get("vector_score"),
                 "graph_score": h.get("graph_score"),
-            }
-            for idx, h in enumerate(hits, 1)
-        ]
+                "stage": display["stage"],
+                "subject": display["subject"],
+                "edition": display["edition"],
+                "knowledge_point": display["knowledge_point"],
+                "display_name": display["display_name"],
+            })
+        return formatted
 
     @staticmethod
     def _build_kg_step(enrichment: dict) -> dict:
