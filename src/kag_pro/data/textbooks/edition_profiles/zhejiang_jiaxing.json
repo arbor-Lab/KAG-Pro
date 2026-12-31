@@ -1,0 +1,7 @@
+{
+  "profile_id": "zhejiang_jiaxing",
+  "region": "浙江嘉兴",
+  "extends": "zhejiang_wenzhou",
+  "notes": "小学数学（人教版）、初中科学（浙教版）、初中英语（外研版）、高中地理（湘教版）及其他学科均与温州基准一致。",
+  "editions": {}
+}

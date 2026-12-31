@@ -15,6 +15,7 @@ Architecture:
 from __future__ import annotations
 
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -24,7 +25,9 @@ DEFAULT_TEXTBOOKS_DIR = (
     Path(__file__).resolve().parent.parent / "data" / "textbooks"
 )
 DEFAULT_PROFILES_DIR = DEFAULT_TEXTBOOKS_DIR / "edition_profiles"
+DEFAULT_REGISTRY_PATH = DEFAULT_PROFILES_DIR / "registry.json"
 DEFAULT_EDITION_PROFILE = "zhejiang_wenzhou"
+EDITION_PROFILE_ENV_VAR = "TEXTBOOK_EDITION_PROFILE"
 DEFAULT_MANIFEST_PATH = DEFAULT_TEXTBOOKS_DIR / "source_metadata_manifest.json"
 
 _STAGE_CODE_MAP: dict[str, str] = {
@@ -407,9 +410,84 @@ def load_source_metadata_manifest(
     return _load_manifest_index_cached(str(resolved))
 
 
+def load_edition_profile_registry(
+    registry_path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Load the centralized region profile registry (`edition_profiles/registry.json`)."""
+    path = Path(registry_path) if registry_path is not None else DEFAULT_REGISTRY_PATH
+    if not path.is_file():
+        raise FileNotFoundError(f"Edition profile registry not found: {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or not isinstance(raw.get("profiles"), list):
+        raise ValueError(f"Invalid edition profile registry format: {path}")
+    return raw
+
+
+def list_registered_profile_ids(
+    registry_path: Path | str | None = None,
+) -> list[str]:
+    """Return ordered list of registered profile IDs from `registry.json`."""
+    try:
+        reg = load_edition_profile_registry(registry_path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return [DEFAULT_EDITION_PROFILE]
+    return [
+        str(item.get("profile_id")).strip()
+        for item in reg.get("profiles", [])
+        if isinstance(item, dict) and str(item.get("profile_id") or "").strip()
+    ]
+
+
+def get_active_edition_profile_id() -> str:
+    """Read active profile ID from `TEXTBOOK_EDITION_PROFILE` (default: `zhejiang_wenzhou`)."""
+    raw = (os.getenv(EDITION_PROFILE_ENV_VAR) or "").strip()
+    return raw or DEFAULT_EDITION_PROFILE
+
+
+@lru_cache(maxsize=16)
+def _load_edition_profile_cached(
+    profile_key: str,
+    profiles_dir_str: str,
+) -> dict[str, Any]:
+    return load_edition_profile(
+        profile_key,
+        profiles_dir=Path(profiles_dir_str),
+    )
+
+
+def get_active_edition_profile(
+    profile: dict[str, Any] | str | Path | None = None,
+    *,
+    profiles_dir: Path = DEFAULT_PROFILES_DIR,
+) -> dict[str, Any]:
+    """Resolve and validate the active runtime textbook edition profile.
+
+    Fail-fast policy: if an explicit invalid/unknown profile is configured via
+    `TEXTBOOK_EDITION_PROFILE` (or passed directly), raises `ValueError` listing
+    all valid registered profiles instead of silently serving the wrong region.
+    """
+    if isinstance(profile, dict):
+        return profile
+
+    target = str(profile).strip() if profile is not None else get_active_edition_profile_id()
+    if not target:
+        target = DEFAULT_EDITION_PROFILE
+
+    try:
+        return _load_edition_profile_cached(target, str(profiles_dir.resolve()))
+    except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
+        available = ", ".join(list_registered_profile_ids())
+        raise ValueError(
+            f"Invalid textbook edition profile {target!r} "
+            f"(env {EDITION_PROFILE_ENV_VAR}): {exc}. "
+            f"Available profiles: {available}"
+        ) from exc
+
+
 def clear_manifest_cache() -> None:
-    """Clear cached manifest entries (useful for unit tests)."""
+    """Clear cached manifest and profile entries (useful for unit tests)."""
     _load_manifest_index_cached.cache_clear()
+    _load_edition_profile_cached.cache_clear()
 
 
 def resolve_source_display_metadata(
@@ -419,11 +497,16 @@ def resolve_source_display_metadata(
     stage_hint: str = "",
     subject_hint: str = "",
     manifest_path: Path | str | None = None,
+    edition_profile: dict[str, Any] | str | Path | None = None,
 ) -> dict[str, Any]:
     """Resolve user-facing display metadata for a corpus source.
 
-    1. Looks up `source_id` in the centralized manifest (single source of truth).
-    2. When the manifest is missing or `source_id` is unregistered, falls back
+    1. Looks up region-independent fields (`stage`, `subject`, `knowledge_point`)
+       from the centralized manifest (single source of truth).
+    2. Overlays `edition` dynamically from the active runtime region profile
+       (`TEXTBOOK_EDITION_PROFILE`, default `zhejiang_wenzhou`), so switching
+       regions at startup requires no manifest regeneration.
+    3. When the manifest is missing or `source_id` is unregistered, falls back
        deterministically to a broad stage+subject category — NEVER exposing
        raw filenames (`gen_*`, `*.txt`, etc.) as `display_name`.
     """
@@ -435,11 +518,10 @@ def resolve_source_display_metadata(
     if entry:
         stage = str(entry.get("stage") or "")
         subject = str(entry.get("subject") or "")
-        edition = entry.get("edition")
         kp = str(entry.get("knowledge_point") or "")
-        display_name = str(entry.get("display_name") or "").strip()
-        if not display_name or _RAW_ID_RE.search(display_name):
-            display_name = format_display_name(stage, subject, edition, kp)
+        active_profile = get_active_edition_profile(edition_profile)
+        edition = lookup_edition_in_profile(stage, subject, active_profile)
+        display_name = format_display_name(stage, subject, edition, kp)
         return {
             "stage": stage,
             "subject": subject,

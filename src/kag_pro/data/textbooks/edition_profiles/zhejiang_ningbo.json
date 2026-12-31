@@ -1,0 +1,14 @@
+{
+  "profile_id": "zhejiang_ningbo",
+  "region": "浙江宁波",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "初中": {
+      "科学": "华师大版",
+      "英语": "人教版"
+    },
+    "高中": {
+      "地理": "人教版"
+    }
+  }
+}

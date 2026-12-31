@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "province": "浙江省",
+  "default_profile": "zhejiang_wenzhou",
+  "env_var": "TEXTBOOK_EDITION_PROFILE",
+  "profiles": [
+    {
+      "profile_id": "zhejiang_wenzhou",
+      "region": "浙江温州",
+      "file": "zhejiang_wenzhou.json",
+      "is_default": true,
+      "diff_from_wenzhou": "默认基准（小学数学人教、初中科学浙教、初中英语外研、高中地理湘教）"
+    },
+    {
+      "profile_id": "zhejiang_hangzhou",
+      "region": "浙江杭州",
+      "file": "zhejiang_hangzhou.json",
+      "is_default": false,
+      "diff_from_wenzhou": "初中英语：人教版",
+      "notes": "余杭等部分区县小学数学使用北师大版，不单独建区县 profile"
+    },
+    {
+      "profile_id": "zhejiang_ningbo",
+      "region": "浙江宁波",
+      "file": "zhejiang_ningbo.json",
+      "is_default": false,
+      "diff_from_wenzhou": "初中科学：华师大版；初中英语：人教版；高中地理：人教版"
+    },
+    {
+      "profile_id": "zhejiang_shaoxing",
+      "region": "浙江绍兴",
+      "file": "zhejiang_shaoxing.json",
+      "is_default": false,
+      "diff_from_wenzhou": "初中英语：人教版"
+    },
+    {
+      "profile_id": "zhejiang_huzhou",
+      "region": "浙江湖州",
+      "file": "zhejiang_huzhou.json",
+      "is_default": false,
+      "diff_from_wenzhou": "初中英语：人教版"
+    },
+    {
+      "profile_id": "zhejiang_jiaxing",
+      "region": "浙江嘉兴",
+      "file": "zhejiang_jiaxing.json",
+      "is_default": false,
+      "diff_from_wenzhou": "无差异（与温州基准一致）"
+    },
+    {
+      "profile_id": "zhejiang_jinhua",
+      "region": "浙江金华",
+      "file": "zhejiang_jinhua.json",
+      "is_default": false,
+      "diff_from_wenzhou": "小学数学：北师大版"
+    },
+    {
+      "profile_id": "zhejiang_quzhou",
+      "region": "浙江衢州",
+      "file": "zhejiang_quzhou.json",
+      "is_default": false,
+      "diff_from_wenzhou": "小学数学：北师大版"
+    },
+    {
+      "profile_id": "zhejiang_zhoushan",
+      "region": "浙江舟山",
+      "file": "zhejiang_zhoushan.json",
+      "is_default": false,
+      "diff_from_wenzhou": "初中英语：人教版"
+    },
+    {
+      "profile_id": "zhejiang_taizhou",
+      "region": "浙江台州",
+      "file": "zhejiang_taizhou.json",
+      "is_default": false,
+      "diff_from_wenzhou": "初中英语：人教版"
+    },
+    {
+      "profile_id": "zhejiang_lishui",
+      "region": "浙江丽水",
+      "file": "zhejiang_lishui.json",
+      "is_default": false,
+      "diff_from_wenzhou": "小学数学：北师大版；初中英语：人教版"
+    }
+  ]
+}

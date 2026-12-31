@@ -1,0 +1,10 @@
+{
+  "profile_id": "zhejiang_shaoxing",
+  "region": "浙江绍兴",
+  "extends": "zhejiang_wenzhou",
+  "editions": {
+    "初中": {
+      "英语": "人教版"
+    }
+  }
+}

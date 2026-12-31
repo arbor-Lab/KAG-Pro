@@ -11,6 +11,7 @@ import re
 import sys
 import threading
 import uuid
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
@@ -29,11 +30,24 @@ from kag_pro.core.generator import DEFAULT_TUTOR_MODE, normalize_tutor_mode
 from kag_pro.core.multimodal_pipeline import MultimodalRAGPipeline, create_multimodal_pipeline
 from kag_pro.core.paper_generator import KnowledgeTreeExtractor
 from kag_pro.core.paper_store import PaperStore, validate_paper_id
-from kag_pro.core.source_metadata import resolve_source_display_metadata
+from kag_pro.core.source_metadata import (
+    get_active_edition_profile,
+    resolve_source_display_metadata,
+)
 from kag_pro.orchestration.orchestrator import EducationOrchestrator
 from kag_pro.utils.config import get_config
 
-app = FastAPI(title="KAG-Pro Chat", version="2.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    """Fail fast on invalid TEXTBOOK_EDITION_PROFILE at server startup."""
+    profile = get_active_edition_profile()
+    print(
+        f"Active textbook edition profile: {profile['profile_id']} ({profile['region']})"
+    )
+    yield
+
+
+app = FastAPI(title="KAG-Pro Chat", version="2.0", lifespan=_lifespan)
 
 # Static assets (KaTeX for LaTeX math rendering, etc.)
 _frontend_dir = Path(__file__).resolve().parent
@@ -1192,11 +1206,14 @@ def health_v2():
     """Health check with orchestrator status."""
     try:
         orch = get_orchestrator()
+        profile = get_active_edition_profile()
         return {
             "status": "ok",
             "document_count": orch.document_count,
             "error_history_count": len(orch.error_history),
             "services": orch.registry.list_services(),
+            "edition_profile": profile["profile_id"],
+            "edition_region": profile["region"],
         }
     except Exception as e:
         return {"status": "error", "detail": str(e)}
