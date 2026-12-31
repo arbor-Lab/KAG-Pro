@@ -81,7 +81,7 @@ export function SourceEvidenceTab({
                         : 'var(--accent-primary)',
                     }}
                   >
-                    {idx + 1}
+                    {src.citation_index ?? idx + 1}
                   </span>
                   <div className="flex min-w-0 items-center gap-1.5">
                     <FileText

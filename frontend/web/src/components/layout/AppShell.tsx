@@ -18,6 +18,7 @@ export function AppShell() {
   const activeView = useUiStore((s) => s.activeView);
   const setActiveView = useUiStore((s) => s.setActiveView);
   const showReasoning = useUiStore((s) => s.showReasoning);
+  const tutorMode = useUiStore((s) => s.tutorMode);
   const supportingPaneOpen = useUiStore((s) => s.supportingPaneOpen);
   const supportingPaneTab = useUiStore((s) => s.supportingPaneTab);
   const inspectedMessageId = useUiStore((s) => s.inspectedMessageId);
@@ -63,6 +64,7 @@ export function AppShell() {
     void sendMessage(prompt, {
       showReasoning,
       verify: true,
+      mode: tutorMode,
     });
   };
 

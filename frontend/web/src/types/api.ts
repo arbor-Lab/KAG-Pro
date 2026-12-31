@@ -2,6 +2,49 @@
  * TypeScript contracts mirroring frontend/server.py & EducationOrchestrator.
  */
 
+export type TutorMode = 'direct' | 'guided';
+
+export interface GuidedContext {
+  stuck_count?: number;
+  attempt_status?: 'initial' | 'correct' | 'incorrect' | 'stuck' | 'attempt' | string;
+  kp_id?: string;
+  include_quiz_card?: boolean;
+  mastery?: Record<string, unknown>;
+}
+
+export interface CitationItem {
+  index: number;
+  marker: string;
+  source: string;
+  score: number;
+}
+
+export interface QuizCard {
+  question: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+  kp_id?: string;
+}
+
+export type GuidedAction =
+  | 'probe'
+  | 'advance'
+  | 'hint_first_step'
+  | 'evaluate_attempt'
+  | 'fallback_full'
+  | string;
+
+export interface GuidedState {
+  stuck_count: number;
+  attempt_status: string;
+  action: GuidedAction;
+  fallback_full_explanation: boolean;
+  mastery_summary?: string;
+  kp_id?: string;
+  include_quiz_card?: boolean;
+}
+
 export interface HistoryTurn {
   role: 'user' | 'bot';
   content: string;
@@ -12,12 +55,15 @@ export interface QueryRequest {
   show_reasoning?: boolean;
   verify?: boolean;
   history?: HistoryTurn[];
+  mode?: TutorMode;
+  guided_context?: GuidedContext;
 }
 
 export interface SourceItem {
   text: string;
   source: string;
   score: number;
+  citation_index?: number | null;
   vector_score?: number | null;
   graph_score?: number | null;
 }
@@ -124,6 +170,10 @@ export interface QueryResponse {
   is_diagnosis?: boolean;
   diagnosis_info?: DiagnosisInfo | null;
   timings?: PipelineTimings;
+  mode?: TutorMode;
+  citations?: CitationItem[];
+  quiz_card?: QuizCard | null;
+  guided_state?: GuidedState | null;
 }
 
 export interface VisualQueryRequest {
@@ -350,6 +400,10 @@ export interface ThoughtEventData {
 export interface StreamMetaEventData {
   stage?: string;
   sources?: SourceItem[];
+  citations?: CitationItem[];
+  mode?: TutorMode;
+  quiz_card?: QuizCard | null;
+  guided_state?: GuidedState | null;
   verification?: VerificationPayload | null;
   analysis?: QueryAnalysis;
   kg_enrichment?: KgEnrichment;

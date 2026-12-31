@@ -202,18 +202,26 @@ export async function streamQuery(
 ): Promise<{ aborted: boolean }> {
   let response: Response;
   try {
+    const bodyPayload: Record<string, unknown> = {
+      question: request.question,
+      show_reasoning: Boolean(request.show_reasoning),
+      verify: request.verify ?? true,
+      history: request.history ?? [],
+    };
+    if (request.mode) {
+      bodyPayload.mode = request.mode;
+    }
+    if (request.guided_context) {
+      bodyPayload.guided_context = request.guided_context;
+    }
+
     response = await fetch('/api/query/stream', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'text/event-stream',
       },
-      body: JSON.stringify({
-        question: request.question,
-        show_reasoning: Boolean(request.show_reasoning),
-        verify: request.verify ?? true,
-        history: request.history ?? [],
-      }),
+      body: JSON.stringify(bodyPayload),
       signal,
     });
   } catch (err) {

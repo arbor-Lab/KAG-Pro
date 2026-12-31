@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { TutorMode } from '../types/api';
 import type {
   LightboxImageItem,
   SupportingPaneTab,
@@ -14,6 +15,7 @@ export interface UiState {
   mobileSidebarOpen: boolean;
   activeView: WorkspaceView;
   showReasoning: boolean;
+  tutorMode: TutorMode;
   supportingPaneOpen: boolean;
   supportingPaneTab: SupportingPaneTab;
   inspectedMessageId: string | null;
@@ -29,6 +31,8 @@ export interface UiState {
   setActiveView: (view: WorkspaceView) => void;
   setShowReasoning: (enabled: boolean) => void;
   toggleShowReasoning: () => void;
+  setTutorMode: (mode: TutorMode) => void;
+  toggleTutorMode: () => void;
   openSupportingPane: (
     messageId: string,
     tab?: SupportingPaneTab,
@@ -59,6 +63,7 @@ export const useUiStore = create<UiState>()(
       mobileSidebarOpen: false,
       activeView: 'chat',
       showReasoning: true,
+      tutorMode: 'direct',
       supportingPaneOpen: false,
       supportingPaneTab: 'sources',
       inspectedMessageId: null,
@@ -94,6 +99,13 @@ export const useUiStore = create<UiState>()(
 
       toggleShowReasoning: () =>
         set((state) => ({ showReasoning: !state.showReasoning })),
+
+      setTutorMode: (mode) => set({ tutorMode: mode }),
+
+      toggleTutorMode: () =>
+        set((state) => ({
+          tutorMode: state.tutorMode === 'direct' ? 'guided' : 'direct',
+        })),
 
       openSupportingPane: (messageId, tab = 'sources', highlightSourceIndex = null) =>
         set({
@@ -140,6 +152,7 @@ export const useUiStore = create<UiState>()(
         theme: state.theme,
         sidebarCollapsed: state.sidebarCollapsed,
         showReasoning: state.showReasoning,
+        tutorMode: state.tutorMode,
       }),
       onRehydrateStorage: () => (state) => {
         if (state?.theme) {

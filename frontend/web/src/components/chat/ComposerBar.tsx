@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowUp,
   Brain,
+  Compass,
   ImagePlus,
   Loader2,
   ScanText,
@@ -10,8 +11,10 @@ import {
   Sparkles,
   Square,
   X,
+  Zap,
 } from 'lucide-react';
 import { api } from '../../api/endpoints';
+import type { TutorMode } from '../../types/api';
 import type { AttachmentMode, UploadedImageAttachment } from '../../types/chat';
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -47,7 +50,9 @@ export interface ComposerVisualSubmit {
 interface ComposerBarProps {
   isStreaming: boolean;
   showReasoning: boolean;
+  tutorMode: TutorMode;
   onToggleReasoning: () => void;
+  onChangeTutorMode: (mode: TutorMode) => void;
   onSend: (text: string) => void;
   onSendVisual: (payload: ComposerVisualSubmit) => void;
   onStop: () => void;
@@ -58,7 +63,9 @@ interface ComposerBarProps {
 export function ComposerBar({
   isStreaming,
   showReasoning,
+  tutorMode,
   onToggleReasoning,
+  onChangeTutorMode,
   onSend,
   onSendVisual,
   onStop,
@@ -220,7 +227,7 @@ export function ComposerBar({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[var(--chat-max-width)] px-3 pb-3 pt-2 sm:px-5 sm:pb-5">
+    <div className="mx-auto w-full min-w-0 max-w-[var(--chat-max-width)] px-3 pb-3 pt-2 sm:px-5 sm:pb-5">
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -228,7 +235,7 @@ export function ComposerBar({
         }}
         onDragLeave={() => setIsDragOver(false)}
         onDrop={handleDrop}
-        className="rounded-[var(--radius-composer)] border transition-colors focus-within:border-[var(--accent-primary)]"
+        className="min-w-0 overflow-hidden rounded-[var(--radius-composer)] border transition-colors focus-within:border-[var(--accent-primary)]"
         style={{
           backgroundColor: 'var(--bg-elevated)',
           borderColor: isDragOver ? 'var(--accent-primary)' : 'var(--border-default)',
@@ -407,8 +414,75 @@ export function ComposerBar({
           </div>
         ) : null}
 
+        {/* Active tutor mode banner inside input card (ChatGPT Study Mode style pill) */}
+        <div
+          className="flex flex-nowrap items-center justify-between gap-2 border-b px-3.5 py-2 text-[12px] sm:px-4"
+          style={{
+            borderColor: 'var(--border-subtle)',
+            backgroundColor:
+              tutorMode === 'guided' ? 'var(--study-prompt-bg)' : 'transparent',
+            borderTopLeftRadius: 'var(--radius-composer)',
+            borderTopRightRadius: 'var(--radius-composer)',
+          }}
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <span
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--radius-full)] border px-2 py-0.5 text-[11.5px] font-medium"
+              style={
+                tutorMode === 'guided'
+                  ? {
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--accent-border)',
+                      color: 'var(--accent-primary)',
+                    }
+                  : {
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--text-secondary)',
+                    }
+              }
+            >
+              {tutorMode === 'guided' ? (
+                <>
+                  <Compass className="h-3 w-3 shrink-0" strokeWidth={2} />
+                  <span>引导学习</span>
+                </>
+              ) : (
+                <>
+                  <Zap className="h-3 w-3 shrink-0" strokeWidth={2} />
+                  <span>速答模式</span>
+                </>
+              )}
+            </span>
+            <span
+              className="min-w-0 flex-1 truncate text-[12px]"
+              style={{ color: 'var(--text-tertiary)' }}
+            >
+              <span className="sm:hidden">
+                {tutorMode === 'guided' ? '分步启发不剧透' : '结论先行附溯源'}
+              </span>
+              <span className="hidden sm:inline">
+                {tutorMode === 'guided'
+                  ? '分步启发提问，先帮你理清思路、不直接剧透答案'
+                  : '结论先行、短步展开，附轻量教材角标溯源'}
+              </span>
+            </span>
+          </div>
+
+          {tutorMode === 'guided' ? (
+            <button
+              type="button"
+              onClick={() => onChangeTutorMode('direct')}
+              className="shrink-0 whitespace-nowrap rounded-[var(--radius-xs)] px-1.5 py-0.5 text-[11.5px] font-medium transition-colors hover:bg-[var(--bg-elevated)]"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              切回速答
+            </button>
+          ) : null}
+        </div>
+
         {/* Main textarea */}
-        <div className="px-4 pt-3.5 pb-2">
+        <div className="px-4 pt-3 pb-2">
           <textarea
             ref={textareaRef}
             rows={1}
@@ -421,7 +495,9 @@ export function ComposerBar({
                 ? attachmentMode === 'photo-problem'
                   ? '可直接发送识别图片题干，或补充说明…'
                   : '针对这张图片提问（可留空直接解析）…'
-                : '输入学科问题、粘贴或拖入题目图片（Ctrl/Cmd+V），或提交错题作答…'
+                : tutorMode === 'guided'
+                  ? '引导模式：输入题目、你的想法或卡住的地方…'
+                  : '速答模式：输入学科问题、粘贴题目图片（Ctrl/Cmd+V）或提交错题…'
             }
             aria-label="输入问题"
             className="w-full resize-none border-0 bg-transparent text-[15.5px] leading-[1.6] outline-none placeholder:text-[var(--text-tertiary)]"
@@ -435,6 +511,56 @@ export function ComposerBar({
         {/* Bottom action row */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-3 pt-1">
           <div className="flex flex-wrap items-center gap-1.5">
+            {/* Direct / Guided segmented mode switcher */}
+            <div
+              role="radiogroup"
+              aria-label="教学模式切换"
+              className="inline-flex h-8 items-center rounded-[var(--radius-full)] border p-0.5 text-xs"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={tutorMode === 'direct'}
+                onClick={() => onChangeTutorMode('direct')}
+                className="inline-flex h-full items-center gap-1 rounded-[var(--radius-full)] px-2.5 font-medium transition-colors"
+                style={
+                  tutorMode === 'direct'
+                    ? {
+                        backgroundColor: 'var(--bg-elevated)',
+                        color: 'var(--text-primary)',
+                        boxShadow: 'var(--shadow-xs)',
+                      }
+                    : { color: 'var(--text-secondary)' }
+                }
+              >
+                <Zap className="h-3 w-3" strokeWidth={1.9} />
+                <span>速答</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={tutorMode === 'guided'}
+                onClick={() => onChangeTutorMode('guided')}
+                className="inline-flex h-full items-center gap-1 rounded-[var(--radius-full)] px-2.5 font-medium transition-colors"
+                style={
+                  tutorMode === 'guided'
+                    ? {
+                        backgroundColor: 'var(--accent-soft)',
+                        color: 'var(--accent-primary)',
+                        boxShadow: 'var(--shadow-xs)',
+                      }
+                    : { color: 'var(--text-secondary)' }
+                }
+              >
+                <Compass className="h-3 w-3" strokeWidth={1.9} />
+                <span>引导</span>
+              </button>
+            </div>
+
             <button
               type="button"
               disabled={isStreaming || isUploading}

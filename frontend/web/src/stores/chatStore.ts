@@ -6,8 +6,10 @@ import { shouldFetchProactiveImages } from '../components/multimodal/ProactiveIm
 import {
   normalizeRelatedImages,
   normalizeVerification,
+  type GuidedContext,
   type HistoryTurn,
   type SseEvent,
+  type TutorMode,
 } from '../types/api';
 import type {
   AttachmentMode,
@@ -51,6 +53,13 @@ export interface SendVisualMessageInput {
   verify?: boolean;
 }
 
+export interface SendMessageOptions {
+  showReasoning?: boolean;
+  verify?: boolean;
+  mode?: TutorMode;
+  guidedContext?: GuidedContext;
+}
+
 export interface ChatState {
   sessions: ChatSession[];
   activeSessionId: string | null;
@@ -61,12 +70,12 @@ export interface ChatState {
   selectSession: (sessionId: string) => void;
   renameSession: (sessionId: string, title: string) => void;
   deleteSession: (sessionId: string) => void;
-  sendMessage: (question: string, options?: { showReasoning?: boolean; verify?: boolean }) => Promise<void>;
+  sendMessage: (question: string, options?: SendMessageOptions) => Promise<void>;
   sendVisualMessage: (input: SendVisualMessageInput) => Promise<void>;
   stopGeneration: () => void;
   regenerateMessage: (
     assistantMessageId: string,
-    options?: { showReasoning?: boolean; verify?: boolean },
+    options?: SendMessageOptions,
   ) => Promise<void>;
   recordDiagnosisAnswer: (
     sessionId: string,
@@ -75,6 +84,12 @@ export interface ChatState {
     correct: boolean,
   ) => Promise<void>;
   markMessageFavorited: (sessionId: string, messageId: string, favorited: boolean) => void;
+  recordQuizSelection: (
+    sessionId: string,
+    messageId: string,
+    option: string,
+    isCorrect: boolean,
+  ) => void;
 }
 
 export const useChatStore = create<ChatState>()(
@@ -135,6 +150,8 @@ export const useChatStore = create<ChatState>()(
         history: HistoryTurn[],
         showReasoning: boolean,
         verify: boolean,
+        mode: TutorMode = 'direct',
+        guidedContext?: GuidedContext,
       ) => {
         if (activeAbortController) {
           activeAbortController.abort();
@@ -207,22 +224,45 @@ export const useChatStore = create<ChatState>()(
               if (event.data.analysis?.subject) {
                 detectedSubject = String(event.data.analysis.subject);
               }
-              updateMessage(sessionId, assistantMessageId, (msg) => ({
-                ...msg,
-                stage: event.data.stage ?? msg.stage,
-                sources: event.data.sources ?? msg.sources,
-                verification: normalized ?? msg.verification,
-                analysis: event.data.analysis ?? msg.analysis,
-                kgEnrichment: event.data.kg_enrichment ?? msg.kgEnrichment,
-                timings: event.data.timings ?? msg.timings,
-                cacheHit: Boolean(event.data.cache_hit),
-                clarification: Boolean(event.data.clarification),
-                wasRevised: msg.wasRevised || Boolean(normalized?.revised),
-                durationMs:
-                  typeof totalMs === 'number' && totalMs > 0
-                    ? totalMs
-                    : Date.now() - startedAt,
-              }));
+              updateMessage(sessionId, assistantMessageId, (msg) => {
+                const rawMetaAnswer =
+                  typeof event.data.answer === 'string' && event.data.answer.trim().length > 0
+                    ? event.data.answer.replace(/<think>[\s\S]*?<\/think>\s*/g, '').trim()
+                    : null;
+                const shouldSyncCleanAnswer =
+                  rawMetaAnswer !== null &&
+                  (Boolean(event.data.quiz_card) ||
+                    msg.content.includes('<<<QUIZ_CARD>>>') ||
+                    !msg.content.trim());
+
+                return {
+                  ...msg,
+                  content: shouldSyncCleanAnswer ? rawMetaAnswer : msg.content,
+                  stage: event.data.stage ?? msg.stage,
+                  sources: event.data.sources ?? msg.sources,
+                  citations: event.data.citations ?? msg.citations,
+                  mode: event.data.mode ?? msg.mode,
+                  quizCard:
+                    event.data.quiz_card !== undefined
+                      ? event.data.quiz_card
+                      : msg.quizCard,
+                  guidedState:
+                    event.data.guided_state !== undefined
+                      ? event.data.guided_state
+                      : msg.guidedState,
+                  verification: normalized ?? msg.verification,
+                  analysis: event.data.analysis ?? msg.analysis,
+                  kgEnrichment: event.data.kg_enrichment ?? msg.kgEnrichment,
+                  timings: event.data.timings ?? msg.timings,
+                  cacheHit: Boolean(event.data.cache_hit),
+                  clarification: Boolean(event.data.clarification),
+                  wasRevised: msg.wasRevised || Boolean(normalized?.revised),
+                  durationMs:
+                    typeof totalMs === 'number' && totalMs > 0
+                      ? totalMs
+                      : Date.now() - startedAt,
+                };
+              });
               break;
             }
             case 'diagnosis': {
@@ -275,6 +315,8 @@ export const useChatStore = create<ChatState>()(
               show_reasoning: showReasoning,
               verify,
               history,
+              mode,
+              guided_context: guidedContext,
             },
             { onEvent: handleEvent },
             controller.signal,
@@ -433,12 +475,18 @@ export const useChatStore = create<ChatState>()(
           const { sessionId, existingSession, nextTitle } = ensureActiveSession(trimmed);
           const history = buildHistory(existingSession.messages);
           const now = Date.now();
+          const mode: TutorMode = options?.mode ?? 'direct';
+          const guidedContext: GuidedContext | undefined =
+            mode === 'guided'
+              ? { include_quiz_card: true, ...(options?.guidedContext ?? {}) }
+              : options?.guidedContext;
 
           const userMsg: ChatMessage = {
             id: createId('msg'),
             role: 'user',
             content: trimmed,
             createdAt: now,
+            mode,
           };
           const assistantMsgId = createId('msg');
           const assistantMsg: ChatMessage = {
@@ -449,6 +497,7 @@ export const useChatStore = create<ChatState>()(
             isStreaming: true,
             thoughts: [],
             reasoningText: '',
+            mode,
           };
 
           set((state) => ({
@@ -471,6 +520,8 @@ export const useChatStore = create<ChatState>()(
             history,
             options?.showReasoning ?? true,
             options?.verify ?? true,
+            mode,
+            guidedContext,
           );
         },
 
@@ -639,6 +690,12 @@ export const useChatStore = create<ChatState>()(
 
           const question = session.messages[userIdx].content;
           const history = buildHistory(session.messages.slice(0, userIdx));
+          const existingAssistant = session.messages[idx];
+          const mode: TutorMode = options?.mode ?? existingAssistant.mode ?? 'direct';
+          const guidedContext: GuidedContext | undefined =
+            mode === 'guided'
+              ? { include_quiz_card: true, ...(options?.guidedContext ?? {}) }
+              : options?.guidedContext;
 
           // Reset the assistant message in place
           updateMessage(session.id, assistantMessageId, (msg) => ({
@@ -654,7 +711,13 @@ export const useChatStore = create<ChatState>()(
             previousFaithScore: undefined,
             cacheHit: false,
             clarification: false,
+            mode,
             sources: undefined,
+            citations: undefined,
+            quizCard: null,
+            guidedState: null,
+            quizSelectedOption: null,
+            quizWrongAttempts: 0,
             verification: undefined,
             analysis: undefined,
             kgEnrichment: undefined,
@@ -673,6 +736,8 @@ export const useChatStore = create<ChatState>()(
             history,
             options?.showReasoning ?? true,
             options?.verify ?? true,
+            mode,
+            guidedContext,
           );
         },
 
@@ -707,6 +772,16 @@ export const useChatStore = create<ChatState>()(
           updateMessage(sessionId, messageId, (msg) => ({
             ...msg,
             favorited,
+          }));
+        },
+
+        recordQuizSelection: (sessionId, messageId, option, isCorrect) => {
+          updateMessage(sessionId, messageId, (msg) => ({
+            ...msg,
+            quizSelectedOption: option,
+            quizWrongAttempts: isCorrect
+              ? msg.quizWrongAttempts ?? 0
+              : (msg.quizWrongAttempts ?? 0) + 1,
           }));
         },
       };

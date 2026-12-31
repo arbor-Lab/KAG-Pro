@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 import { api } from '../../api/endpoints';
 import { useChatStore } from '../../stores/chatStore';
 import { useUiStore } from '../../stores/uiStore';
@@ -12,6 +13,8 @@ interface ChatCanvasProps {
   onClearDraftPrompt?: () => void;
 }
 
+const BOTTOM_STICK_THRESHOLD_PX = 48;
+
 export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps) {
   const sessions = useChatStore((s) => s.sessions);
   const activeSessionId = useChatStore((s) => s.activeSessionId);
@@ -22,9 +25,12 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   const regenerateMessage = useChatStore((s) => s.regenerateMessage);
   const recordDiagnosisAnswer = useChatStore((s) => s.recordDiagnosisAnswer);
   const markMessageFavorited = useChatStore((s) => s.markMessageFavorited);
+  const recordQuizSelection = useChatStore((s) => s.recordQuizSelection);
 
   const showReasoning = useUiStore((s) => s.showReasoning);
   const toggleShowReasoning = useUiStore((s) => s.toggleShowReasoning);
+  const tutorMode = useUiStore((s) => s.tutorMode);
+  const setTutorMode = useUiStore((s) => s.setTutorMode);
   const openSupportingPane = useUiStore((s) => s.openSupportingPane);
   const openLightbox = useUiStore((s) => s.openLightbox);
 
@@ -33,18 +39,89 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const stickToBottomRef = useRef(true);
+  const lastScrollTopRef = useRef(0);
+  const rafIdRef = useRef<number | null>(null);
+  const [showJumpToBottom, setShowJumpToBottom] = useState(false);
 
   const handleScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
+
     const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    stickToBottomRef.current = distanceFromBottom < 80;
+    const scrolledUp = el.scrollTop < lastScrollTopRef.current - 4;
+    lastScrollTopRef.current = el.scrollTop;
+
+    if (scrolledUp && distanceFromBottom > BOTTOM_STICK_THRESHOLD_PX) {
+      stickToBottomRef.current = false;
+      setShowJumpToBottom(true);
+    } else if (distanceFromBottom <= BOTTOM_STICK_THRESHOLD_PX) {
+      stickToBottomRef.current = true;
+      setShowJumpToBottom(false);
+    } else if (!stickToBottomRef.current) {
+      setShowJumpToBottom(true);
+    }
   };
 
-  useEffect(() => {
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.deltaY < 0) {
+      // User intentionally scrolled upward — never yank reading position back down
+      const el = scrollRef.current;
+      if (el) {
+        const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+        if (distanceFromBottom > 12) {
+          stickToBottomRef.current = false;
+          setShowJumpToBottom(true);
+        }
+      }
+    }
+  };
+
+  const scrollToBottom = (smooth = false) => {
     const el = scrollRef.current;
-    if (!el || !stickToBottomRef.current) return;
-    el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    stickToBottomRef.current = true;
+    setShowJumpToBottom(false);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (smooth && !prefersReduced && typeof el.scrollTo === 'function') {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
+    lastScrollTopRef.current = el.scrollTop;
+  };
+
+  // Reset scroll pinning when switching sessions
+  useEffect(() => {
+    stickToBottomRef.current = true;
+    setShowJumpToBottom(false);
+  }, [activeSessionId]);
+
+  // Coalesced auto-scroll only when the user is pinned at the bottom
+  useEffect(() => {
+    if (!stickToBottomRef.current) return;
+    const el = scrollRef.current;
+    if (!el) return;
+
+    if (rafIdRef.current !== null) {
+      window.cancelAnimationFrame(rafIdRef.current);
+    }
+    rafIdRef.current = window.requestAnimationFrame(() => {
+      rafIdRef.current = null;
+      if (!stickToBottomRef.current || !scrollRef.current) return;
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      lastScrollTopRef.current = scrollRef.current.scrollTop;
+    });
+
+    return () => {
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+    };
   }, [
     activeSessionId,
     messages.length,
@@ -52,15 +129,67 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
     messages[messages.length - 1]?.reasoningText,
     messages[messages.length - 1]?.thoughts?.length,
     messages[messages.length - 1]?.relatedImages?.length,
+    messages[messages.length - 1]?.quizCard,
   ]);
 
   const handleSend = (text: string) => {
     stickToBottomRef.current = true;
-    void sendMessage(text, { showReasoning, verify: true });
+    setShowJumpToBottom(false);
+    void sendMessage(text, {
+      showReasoning,
+      verify: true,
+      mode: tutorMode,
+    });
+  };
+
+  const handleContinueGuided = (text: string) => {
+    stickToBottomRef.current = true;
+    setShowJumpToBottom(false);
+    void sendMessage(text, {
+      showReasoning,
+      verify: true,
+      mode: 'guided',
+      guidedContext: {
+        attempt_status: 'correct',
+        include_quiz_card: true,
+      },
+    });
+  };
+
+  const handleRequestFullExplanation = (assistantMsg: ChatMessage) => {
+    if (!activeSession) return;
+    const idx = activeSession.messages.findIndex((m) => m.id === assistantMsg.id);
+    // Find the original problem question from the preceding user turn(s)
+    let questionText = '';
+    for (let i = idx - 1; i >= 0; i -= 1) {
+      const m = activeSession.messages[i];
+      if (m.role === 'user' && m.content.trim()) {
+        questionText = m.content.trim();
+        break;
+      }
+    }
+    const prompt = questionText
+      ? `请给出完整清晰的分步解析：${questionText}`
+      : '我连续卡住两次了，请给出完整清晰的分步解析。';
+
+    stickToBottomRef.current = true;
+    setShowJumpToBottom(false);
+    void sendMessage(prompt, {
+      showReasoning,
+      verify: true,
+      mode: 'guided',
+      guidedContext: {
+        stuck_count: 2,
+        attempt_status: 'stuck',
+        include_quiz_card: false,
+        kp_id: assistantMsg.guidedState?.kp_id || assistantMsg.quizCard?.kp_id,
+      },
+    });
   };
 
   const handleSendVisual = (payload: ComposerVisualSubmit) => {
     stickToBottomRef.current = true;
+    setShowJumpToBottom(false);
     void sendVisualMessage({
       image: payload.image,
       mode: payload.mode,
@@ -72,6 +201,7 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
 
   const handleRegenerate = (messageId: string) => {
     stickToBottomRef.current = true;
+    setShowJumpToBottom(false);
     void regenerateMessage(messageId, { showReasoning, verify: true });
   };
 
@@ -90,6 +220,15 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   ) => {
     if (!activeSession) return;
     void recordDiagnosisAnswer(activeSession.id, messageId, knowledgePoint, correct);
+  };
+
+  const handleSelectQuizOption = (
+    messageId: string,
+    option: string,
+    isCorrect: boolean,
+  ) => {
+    if (!activeSession) return;
+    recordQuizSelection(activeSession.id, messageId, option, isCorrect);
   };
 
   const handleFavoriteMessage = async (assistantMsg: ChatMessage) => {
@@ -114,6 +253,7 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
       subject: String(assistantMsg.analysis?.subject || ''),
       knowledge_point:
         assistantMsg.diagnosisInfo?.knowledge_point ||
+        assistantMsg.guidedState?.kp_id ||
         String(assistantMsg.analysis?.knowledge_module || ''),
       content: {
         question: questionText,
@@ -126,17 +266,18 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
       {/* Scrollable reading region */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto"
+        onWheel={handleWheel}
+        className="chat-scroll-region flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
         {messages.length === 0 ? (
           <EmptyWelcome onSelectPrompt={handleSend} />
         ) : (
-          <div className="mx-auto w-full max-w-[var(--chat-max-width)] px-4 pb-8 pt-4 sm:px-6">
+          <div className="mx-auto w-full max-w-[var(--chat-max-width)] px-4 pb-10 pt-4 sm:px-6">
             {messages.map((msg) => (
               <MessageBubble
                 key={msg.id}
@@ -148,17 +289,42 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
                 onOpenLightbox={openLightbox}
                 onSolveProblem={handleSend}
                 onFavoriteMessage={handleFavoriteMessage}
+                onSelectQuizOption={handleSelectQuizOption}
+                onRequestFullExplanation={handleRequestFullExplanation}
+                onContinueGuided={handleContinueGuided}
               />
             ))}
           </div>
         )}
       </div>
 
+      {/* Subtle return-to-bottom pill when user scrolled up during reading/streaming */}
+      {showJumpToBottom && messages.length > 0 ? (
+        <div className="pointer-events-none sticky bottom-2 z-10 flex justify-center px-4">
+          <button
+            type="button"
+            onClick={() => scrollToBottom(true)}
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-[var(--radius-full)] border px-3 py-1.5 text-[12px] font-medium transition-colors hover:bg-[var(--bg-surface-hover)]"
+            style={{
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border-default)',
+              color: 'var(--text-secondary)',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+          >
+            <ArrowDown className="h-3.5 w-3.5" />
+            <span>{isStreaming ? '查看最新输出' : '回到底部'}</span>
+          </button>
+        </div>
+      ) : null}
+
       {/* Floating bottom composer */}
       <ComposerBar
         isStreaming={isStreaming}
         showReasoning={showReasoning}
+        tutorMode={tutorMode}
         onToggleReasoning={toggleShowReasoning}
+        onChangeTutorMode={setTutorMode}
         onSend={handleSend}
         onSendVisual={handleSendVisual}
         onStop={stopGeneration}
