@@ -12,11 +12,13 @@ import {
   PanelLeftOpen,
   Pencil,
   Plus,
+  Settings,
   Sun,
   Trash2,
   X,
 } from 'lucide-react';
 import { api } from '../../api/endpoints';
+import { useApiConfigStatus } from '../../hooks/useApiConfigStatus';
 import { useChatStore } from '../../stores/chatStore';
 import { useUiStore } from '../../stores/uiStore';
 import type { HealthV2Response } from '../../types/api';
@@ -50,6 +52,9 @@ export function Sidebar() {
   const setMobileSidebarOpen = useUiStore((s) => s.setMobileSidebarOpen);
   const activeView = useUiStore((s) => s.activeView);
   const setActiveView = useUiStore((s) => s.setActiveView);
+  const openSettings = useUiStore((s) => s.openSettings);
+  const setServerHealth = useUiStore((s) => s.setServerHealth);
+  const { needsApiKey } = useApiConfigStatus();
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState('');
@@ -64,6 +69,10 @@ export function Sidebar() {
         if (!active) return;
         setHealth(res);
         setHealthState(res.status === 'ok' ? 'ok' : 'offline');
+        setServerHealth({
+          apiConfigured: res.api_configured !== false,
+          editionRegion: res.edition_region,
+        });
       } catch {
         if (!active) return;
         setHealthState('offline');
@@ -343,11 +352,41 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      {/* Bottom status bar: backend health + Light/Dark switch */}
+      {/* Bottom controls: Settings entry + backend health + Light/Dark switch */}
       <div
         className="border-t px-2.5 py-2.5"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
+        <button
+          type="button"
+          onClick={openSettings}
+          title="设置"
+          aria-label="设置"
+          className={`mb-2 flex w-full items-center rounded-[var(--radius-sm)] py-2 text-[13.5px] font-medium transition-colors hover:bg-[var(--bg-surface-hover)] ${
+            collapsed ? 'justify-center px-0' : 'justify-between px-2.5'
+          }`}
+          style={{
+            color: needsApiKey ? 'var(--accent-primary)' : 'var(--text-secondary)',
+            backgroundColor: needsApiKey ? 'var(--accent-soft)' : 'transparent',
+          }}
+        >
+          <span className="flex items-center gap-2.5 truncate">
+            <Settings className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            {!collapsed ? <span className="truncate">设置</span> : null}
+          </span>
+          {!collapsed && needsApiKey ? (
+            <span
+              className="shrink-0 rounded-[var(--radius-full)] px-1.5 py-0.5 text-[10.5px] font-semibold"
+              style={{
+                backgroundColor: 'var(--accent-primary)',
+                color: 'var(--text-on-accent)',
+              }}
+            >
+              待配置
+            </span>
+          ) : null}
+        </button>
+
         <div
           className={`flex items-center ${
             collapsed ? 'flex-col gap-2' : 'justify-between gap-2'

@@ -27,6 +27,7 @@ import type {
 } from '../types/api';
 import { apiFetch } from './client';
 import { streamQuery } from './stream';
+import { getApiSettings } from '../utils/apiSettings';
 
 export const api = {
   // Health
@@ -35,11 +36,21 @@ export const api = {
   healthV2: () => apiFetch<HealthV2Response>('/api/v2/health'),
 
   // Core Query & Streaming
-  query: (req: QueryRequest) =>
-    apiFetch<QueryResponse>('/api/query', {
+  query: (req: QueryRequest) => {
+    const apiSettings = getApiSettings();
+    const payload: Record<string, unknown> = { ...req };
+    const headers: Record<string, string> = {};
+    if (apiSettings.apiKey) {
+      headers['X-LLM-API-Key'] = apiSettings.apiKey;
+      payload.llm_base_url = apiSettings.baseUrl;
+      payload.llm_model = apiSettings.model;
+    }
+    return apiFetch<QueryResponse>('/api/query', {
       method: 'POST',
-      body: JSON.stringify(req),
-    }),
+      headers,
+      body: JSON.stringify(payload),
+    });
+  },
   queryStream: streamQuery,
 
   // Multimodal, Image Serving & Proactive Visual Attachment
