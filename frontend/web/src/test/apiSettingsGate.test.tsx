@@ -80,8 +80,9 @@ describe('API Settings gate & right-side source panel refresh', () => {
     expect(screen.queryByText(/演示模式/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /配置 API Key/ })).not.toBeInTheDocument();
 
-    const textarea = screen.getByLabelText('输入问题');
+    const textarea = screen.getByLabelText('输入问题') as HTMLTextAreaElement;
     expect(textarea).toBeDisabled();
+    expect(textarea.placeholder).toContain('请先在左下角「设置」填写 API Key');
 
     // Open Settings from bottom-left sidebar entry
     const settingsBtn = screen.getByRole('button', { name: '设置' });
@@ -101,6 +102,13 @@ describe('API Settings gate & right-side source panel refresh', () => {
       expect(screen.getByLabelText('输入问题')).not.toBeDisabled();
     });
     expect(screen.queryByText('开始前请先在设置中配置 API')).not.toBeInTheDocument();
+    expect((screen.getByLabelText('输入问题') as HTMLTextAreaElement).placeholder).toBe(
+      '速答模式：直接给结论和讲解，输入你的问题…',
+    );
+    fireEvent.click(screen.getByRole('radio', { name: '引导' }));
+    expect((screen.getByLabelText('输入问题') as HTMLTextAreaElement).placeholder).toBe(
+      '引导模式：分步启发提问，先帮你理清思路、不直接剧透答案，输入题目或你卡住的地方…',
+    );
     expect(window.sessionStorage.getItem('kag_api_key')).toBe('test-user-session-key');
     expect(window.localStorage.getItem('kag_api_key')).toBeNull();
   });

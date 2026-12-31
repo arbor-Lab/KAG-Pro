@@ -354,9 +354,12 @@ describe('ComposerBar direct/guided mode switching', () => {
     render(<ControlledComposer />);
 
     const textarea = screen.getByLabelText('输入问题') as HTMLTextAreaElement;
-    expect(textarea.placeholder).toContain('速答模式：直接给结论和讲解');
+    expect(textarea.placeholder).toBe('速答模式：直接给结论和讲解，输入你的问题…');
     expect(textarea.placeholder).not.toMatch(/粘贴|拖拽/);
-    expect(screen.queryByText(/支持拖拽\/粘贴题目图片/)).not.toBeInTheDocument();
+    const uploadBtn = screen.getByRole('button', { name: '上传图片' });
+    expect(uploadBtn).toHaveAttribute('title', '上传图片');
+    expect(uploadBtn).toHaveAttribute('aria-label', '上传图片');
+    expect(document.body.innerHTML).not.toMatch(/粘贴|拖拽|Ctrl\/Cmd\+V|题目图片/);
     expect(screen.queryByRole('button', { name: '切回速答' })).not.toBeInTheDocument();
 
     fireEvent.change(textarea, {
@@ -367,14 +370,16 @@ describe('ComposerBar direct/guided mode switching', () => {
     // Switch to guided mode via bottom-left segmented control
     fireEvent.click(screen.getByRole('radio', { name: '引导' }));
     expect(screen.getByRole('radio', { name: '引导' })).toHaveAttribute('aria-checked', 'true');
-    expect(textarea.placeholder).toContain('引导模式：分步启发提问');
+    expect(textarea.placeholder).toBe(
+      '引导模式：分步启发提问，先帮你理清思路、不直接剧透答案，输入题目或你卡住的地方…',
+    );
     expect(screen.queryByRole('button', { name: '切回速答' })).not.toBeInTheDocument();
     expect(textarea.value).toBe('把20克盐溶解在80克水中，盐水的浓度是多少？');
 
     // Switch back to direct mode via bottom-left segmented control
     fireEvent.click(screen.getByRole('radio', { name: '速答' }));
     expect(screen.getByRole('radio', { name: '速答' })).toHaveAttribute('aria-checked', 'true');
-    expect(textarea.placeholder).toContain('速答模式：直接给结论和讲解');
+    expect(textarea.placeholder).toBe('速答模式：直接给结论和讲解，输入你的问题…');
     expect(textarea.value).toBe('把20克盐溶解在80克水中，盐水的浓度是多少？');
   });
 });

@@ -541,7 +541,7 @@ export function ComposerBar({
               type="button"
               disabled={needsApiKey || isStreaming || isUploading}
               onClick={() => fileInputRef.current?.click()}
-              title="上传题目图片或示意图（支持拖拽或 Ctrl/Cmd+V 粘贴，≤10MB）"
+              title="上传图片"
               aria-label="上传图片"
               className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-full)] border transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] disabled:opacity-50"
               style={{
