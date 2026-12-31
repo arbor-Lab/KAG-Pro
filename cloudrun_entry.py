@@ -92,6 +92,7 @@ def _load_kag_demo_modules():
     paper_store_mod = _load("kag_pro.core.paper_store", _SRC_DIR / "kag_pro" / "core" / "paper_store.py")
     paper_gen_mod = _load("kag_pro.core.paper_generator", _SRC_DIR / "kag_pro" / "core" / "paper_generator.py")
     src_meta_mod = _load("kag_pro.core.source_metadata", _SRC_DIR / "kag_pro" / "core" / "source_metadata.py")
+    model_proxy_mod = _load("kag_pro.core.model_proxy", _SRC_DIR / "kag_pro" / "core" / "model_proxy.py")
     kt_mod = _load("kag_pro.diagnosis.knowledge_tracing", _SRC_DIR / "kag_pro" / "diagnosis" / "knowledge_tracing.py")
     _load("kag_pro.kg.graph", _SRC_DIR / "kag_pro" / "kg" / "graph.py")
     kg_ext_mod = _load("kag_pro.kg.extractor", _SRC_DIR / "kag_pro" / "kg" / "extractor.py")
@@ -104,6 +105,8 @@ def _load_kag_demo_modules():
         kg_ext_mod.EntityExtractor,
         src_meta_mod.get_active_edition_profile,
         src_meta_mod.resolve_source_display_metadata,
+        model_proxy_mod.ModelProxyError,
+        model_proxy_mod.fetch_openai_compatible_models,
     )
 
 
@@ -116,6 +119,8 @@ def _load_kag_demo_modules():
     EntityExtractor,
     get_active_edition_profile,
     resolve_source_display_metadata,
+    ModelProxyError,
+    fetch_openai_compatible_models,
 ) = _load_kag_demo_modules()
 
 DEMO_NOTICE = (
@@ -1960,6 +1965,22 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 return
 
             body = self._read_json()
+
+            if path == "/api/models":
+                base_url = str(
+                    body.get("base_url")
+                    or os.getenv("OPENAI_BASE_URL")
+                    or _DEFAULT_LLM_BASE_URL
+                )
+                try:
+                    models = fetch_openai_compatible_models(
+                        base_url=base_url,
+                        api_key=effective_api_key,
+                    )
+                    self._send_json(200, {"models": models})
+                except ModelProxyError as err:
+                    self._send_json(err.status_code, {"detail": err.detail})
+                return
 
             if path == "/api/demo/prepare-context":
                 question = str(body.get("question") or "").strip()
