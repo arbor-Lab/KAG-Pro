@@ -66,12 +66,15 @@ describe('API Settings gate & right-side source panel refresh', () => {
     vi.restoreAllMocks();
   });
 
-  it('gates chat cleanly when api_configured=false, hides demo wording, and unlocks after saving in Settings', async () => {
+  it('gates chat cleanly when api_configured=false, fetches models into dropdown, and unlocks after saving', async () => {
     vi.spyOn(api, 'healthV2').mockResolvedValue({
       status: 'ok',
       document_count: 1741,
       api_configured: false,
       edition_region: '浙江温州',
+    });
+    const listModelsSpy = vi.spyOn(api, 'listModels').mockResolvedValue({
+      models: ['deepseek-reasoner', 'deepseek-chat'],
     });
 
     render(<AppShell />);
@@ -96,6 +99,27 @@ describe('API Settings gate & right-side source panel refresh', () => {
     expect(keyInput).toHaveAttribute('type', 'password');
     fireEvent.change(keyInput, { target: { value: 'test-user-session-key' } });
 
+    // Fetch models via backend proxy and pick from dropdown
+    fireEvent.click(within(dialog).getByRole('button', { name: '获取模型' }));
+
+    await waitFor(() => {
+      expect(listModelsSpy).toHaveBeenCalledWith({
+        baseUrl: DEFAULT_API_BASE_URL,
+        apiKey: 'test-user-session-key',
+      });
+    });
+
+    const modelSelect = (await within(dialog).findByLabelText(
+      '模型名称',
+    )) as HTMLSelectElement;
+    expect(modelSelect.tagName).toBe('SELECT');
+    // Default saved model (deepseek-chat) is in the returned list, so it stays selected
+    expect(modelSelect.value).toBe('deepseek-chat');
+
+    // Change selection to deepseek-reasoner
+    fireEvent.change(modelSelect, { target: { value: 'deepseek-reasoner' } });
+    expect(modelSelect.value).toBe('deepseek-reasoner');
+
     fireEvent.click(screen.getByRole('button', { name: '保存设置' }));
 
     await waitFor(() => {
@@ -110,7 +134,57 @@ describe('API Settings gate & right-side source panel refresh', () => {
       '引导模式：分步启发提问，先帮你理清思路、不直接剧透答案，输入题目或你卡住的地方…',
     );
     expect(window.sessionStorage.getItem('kag_api_key')).toBe('test-user-session-key');
+    expect(window.sessionStorage.getItem('kag_api_model')).toBe('deepseek-reasoner');
     expect(window.localStorage.getItem('kag_api_key')).toBeNull();
+  });
+
+  it('auto-fetches models when saved key exists, selects first if saved model missing, and supports manual fallback on error', async () => {
+    saveApiSettings({
+      apiKey: 'saved-session-key',
+      baseUrl: 'https://api.example.com/v1',
+      model: 'obsolete-model',
+    });
+    vi.spyOn(api, 'healthV2').mockResolvedValue({
+      status: 'ok',
+      document_count: 1741,
+      api_configured: false,
+      edition_region: '浙江温州',
+    });
+    const listModelsSpy = vi
+      .spyOn(api, 'listModels')
+      .mockResolvedValueOnce({ models: ['gpt-4.1', 'gpt-4o-mini'] })
+      .mockRejectedValueOnce(new Error('获取模型失败（HTTP 404）：该接口不支持 /models 列表'));
+
+    render(<AppShell />);
+
+    // Opening Settings with saved config auto-fetches models once
+    fireEvent.click(screen.getByRole('button', { name: '设置' }));
+    const dialog = await screen.findByRole('dialog', { name: '设置' });
+
+    await waitFor(() => {
+      expect(listModelsSpy).toHaveBeenCalledTimes(1);
+    });
+    // Saved model was not in fetched list -> auto-selects first model
+    await waitFor(() => {
+      expect((within(dialog).getByLabelText('模型名称') as HTMLSelectElement).value).toBe(
+        'gpt-4.1',
+      );
+    });
+
+    // Triggering another fetch that fails shows clear error & lets user switch to manual input
+    fireEvent.click(within(dialog).getByRole('button', { name: '获取模型' }));
+    const alert = await within(dialog).findByRole('alert');
+    expect(alert).toHaveTextContent('HTTP 404');
+
+    fireEvent.click(within(dialog).getByRole('button', { name: '改为手动输入' }));
+    const manualInput = within(dialog).getByLabelText('模型名称（Model）') as HTMLInputElement;
+    expect(manualInput.tagName).toBe('INPUT');
+    fireEvent.change(manualInput, { target: { value: 'custom-manual-model' } });
+
+    fireEvent.click(within(dialog).getByRole('button', { name: '保存设置' }));
+    await waitFor(() => {
+      expect(window.sessionStorage.getItem('kag_api_model')).toBe('custom-manual-model');
+    });
   });
 
   it('leaves local .env environments unlocked without requiring Settings input', async () => {

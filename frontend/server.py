@@ -18,7 +18,7 @@ from typing import Annotated
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile  # noqa: E402
 from fastapi.responses import FileResponse, StreamingResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
@@ -27,6 +27,7 @@ from kag_pro.core.bootstrap import create_default_registry
 from kag_pro.core.event_bus import EventBus
 from kag_pro.core.favorite_store import FavoriteStore
 from kag_pro.core.generator import DEFAULT_TUTOR_MODE, normalize_tutor_mode
+from kag_pro.core.model_proxy import ModelProxyError, fetch_openai_compatible_models
 from kag_pro.core.multimodal_pipeline import MultimodalRAGPipeline, create_multimodal_pipeline
 from kag_pro.core.paper_generator import KnowledgeTreeExtractor
 from kag_pro.core.paper_store import PaperStore, validate_paper_id
@@ -1245,6 +1246,38 @@ def kg_search(q: str):
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e)) from e
+
+
+class FetchModelsRequest(BaseModel):
+    """代理拉取 OpenAI 兼容 /models 列表请求体（API Key 仅通过请求头转发）。"""
+
+    base_url: str = ""
+
+
+@app.post("/api/models")
+def proxy_list_models(
+    req: FetchModelsRequest,
+    x_llm_api_key: Annotated[str | None, Header(alias="X-LLM-API-Key")] = None,
+):
+    """Stateless proxy for GET {base_url}/models.
+
+    Forwards the per-request API key via Authorization header only — never logs,
+    never writes to disk, and never mutates server configuration.
+    """
+    cfg = get_config()
+    effective_key = (x_llm_api_key or "").strip() or str(cfg.get("openai_api_key") or "").strip()
+    effective_base = (
+        (req.base_url or "").strip()
+        or str(cfg.get("openai_base_url") or "").strip()
+    )
+    try:
+        models = fetch_openai_compatible_models(
+            base_url=effective_base,
+            api_key=effective_key,
+        )
+        return {"models": models}
+    except ModelProxyError as err:
+        raise HTTPException(status_code=err.status_code, detail=err.detail) from None
 
 
 # === Health and static ===
