@@ -341,7 +341,10 @@ export const useChatStore = create<ChatState>()(
             const latestMsg = latestSession?.messages.find(
               (m) => m.id === assistantMessageId,
             );
-            if (latestMsg?.content) {
+            const isNonStudy = Boolean(
+              latestMsg?.analysis?.intent && latestMsg.analysis.intent !== 'study',
+            );
+            if (latestMsg?.content && !isNonStudy) {
               fetchProactiveImagesSilently(
                 sessionId,
                 assistantMessageId,

@@ -519,8 +519,10 @@ class TestOrchestratorStageNormalization:
         ("初中数学", "初中"),
         ("高中物理", "高中"),
         ("大学微积分", "高中"),  # University downgraded to high school
-        ("", "初中"),  # Empty defaults to middle school
-        (None, "初中"),  # None defaults to middle school
+        ("通用", "通用"),
+        ("不确定", "通用"),
+        ("", "通用"),  # Empty falls back to 通用 (never hard-guess 初中)
+        (None, "通用"),  # None falls back to 通用
     ])
     def test_normalize_stage_handles_various_formats(self, input_stage, output_stage):
         """Test that all stage input formats are correctly normalized."""

@@ -96,7 +96,10 @@ export function MessageBubble({
     [message.sources, message.citations, sourceContext],
   );
 
-  const isGuided = message.mode === 'guided';
+  const isNonStudyIntent = Boolean(
+    message.analysis?.intent && message.analysis.intent !== 'study',
+  );
+  const isGuided = message.mode === 'guided' && !isNonStudyIntent;
   const cleanedContent = useMemo(
     () => stripQuizCardMarkup(message.content),
     [message.content],
@@ -107,14 +110,14 @@ export function MessageBubble({
   );
 
   const parsedDirect = useMemo(() => {
-    if (isGuided || message.isDiagnosis || message.clarification) return null;
+    if (isGuided || isNonStudyIntent || message.isDiagnosis || message.clarification) return null;
     return parseDirectAnswer(displayedContent);
-  }, [displayedContent, isGuided, message.isDiagnosis, message.clarification]);
+  }, [displayedContent, isGuided, isNonStudyIntent, message.isDiagnosis, message.clarification]);
 
   const parsedGuided = useMemo(() => {
-    if (!isGuided) return null;
+    if (!isGuided || isNonStudyIntent) return null;
     return parseGuidedAnswer(displayedContent, message.guidedState);
-  }, [displayedContent, isGuided, message.guidedState]);
+  }, [displayedContent, isGuided, isNonStudyIntent, message.guidedState]);
 
   if (message.role === 'user') {
     const attachments = message.attachments ?? [];
@@ -315,17 +318,19 @@ export function MessageBubble({
       ) : null}
 
       {/* Reasoning trace accordion */}
-      <ReasoningTraceAccordion
-        thoughts={message.thoughts ?? []}
-        reasoningText={message.reasoningText ?? ''}
-        isStreaming={Boolean(message.isStreaming)}
-        aborted={message.aborted}
-        durationMs={message.durationMs}
-        sources={message.sources}
-        sourceContext={sourceContext}
-        verification={verification}
-        timings={message.timings}
-      />
+      {!isNonStudyIntent ? (
+        <ReasoningTraceAccordion
+          thoughts={message.thoughts ?? []}
+          reasoningText={message.reasoningText ?? ''}
+          isStreaming={Boolean(message.isStreaming)}
+          aborted={message.aborted}
+          durationMs={message.durationMs}
+          sources={message.sources}
+          sourceContext={sourceContext}
+          verification={verification}
+          timings={message.timings}
+        />
+      ) : null}
 
       {/* Answer editorial body */}
       {displayedContent ? (
@@ -499,7 +504,7 @@ export function MessageBubble({
       ) : null}
 
       {/* Visually layered end-of-message source list */}
-      {!message.isStreaming && references.length > 0 ? (
+      {!message.isStreaming && !isNonStudyIntent && references.length > 0 ? (
         <CitationSourceList
           references={references}
           activeReferenceIndex={activeRefIndex}
@@ -601,7 +606,10 @@ export function MessageBubble({
             </button>
           ) : null}
 
-          {sourcesCount > 0 || kgCount > 0 || verification || message.timings ? (
+          {sourcesCount > 0 ||
+          kgCount > 0 ||
+          verification ||
+          (!isNonStudyIntent && message.timings) ? (
             <span
               className="mx-1 h-3.5 w-px"
               style={{ backgroundColor: 'var(--border-default)' }}
@@ -667,7 +675,7 @@ export function MessageBubble({
               )}
               <span>{verificationStyle.label}</span>
             </button>
-          ) : message.timings ? (
+          ) : !isNonStudyIntent && message.timings ? (
             <button
               type="button"
               onClick={() => onOpenInspector(message.id, 'verification', null)}

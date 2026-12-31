@@ -27,6 +27,7 @@ from kag_pro.core.bootstrap import create_default_registry
 from kag_pro.core.event_bus import EventBus
 from kag_pro.core.favorite_store import FavoriteStore
 from kag_pro.core.generator import DEFAULT_TUTOR_MODE, normalize_tutor_mode
+from kag_pro.core.intent_gate import classify_query_intent
 from kag_pro.core.model_proxy import ModelProxyError, fetch_openai_compatible_models
 from kag_pro.core.multimodal_pipeline import MultimodalRAGPipeline, create_multimodal_pipeline
 from kag_pro.core.paper_generator import KnowledgeTreeExtractor
@@ -884,9 +885,9 @@ def query(req: QueryRequest):
     try:
         orch = get_orchestrator()
 
-        # Auto-detect diagnosis requests from user input (direct mode only;
+        # Auto-detect diagnosis requests from user input (direct mode & study intent only;
         # guided mode handles student attempts interactively without spoiling)
-        if resolved_mode == "direct":
+        if resolved_mode == "direct" and classify_query_intent(req.question).is_study:
             diag_response = _try_diagnose(orch, req.question)
             if diag_response is not None:
                 return diag_response
@@ -953,8 +954,8 @@ def query_stream(req: QueryRequest):
         try:
             orch = get_orchestrator()
 
-            # Auto-detect diagnosis requests (non-streaming, direct mode only)
-            if resolved_mode == "direct":
+            # Auto-detect diagnosis requests (non-streaming, direct mode & study intent only)
+            if resolved_mode == "direct" and classify_query_intent(req.question).is_study:
                 diag_response = _try_diagnose(orch, req.question)
                 if diag_response is not None:
                     yield sse_format("diagnosis", diag_response.model_dump())
