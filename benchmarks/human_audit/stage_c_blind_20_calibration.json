@@ -1,0 +1,99 @@
+{
+  "csv_path": "benchmarks/human_audit/stage_c_blind_20.csv",
+  "key_path": "benchmarks/human_audit/stage_c_blind_20_key.json",
+  "n_labeled": 20,
+  "n_total": 20,
+  "n_unlabeled": 0,
+  "human_vs_deepseek_judge": {
+    "rater_a": "human",
+    "rater_b": "deepseek_judge",
+    "n_records": 20,
+    "raw_agreement": 0.65,
+    "cohens_kappa": 0.421488,
+    "quadratic_weighted_kappa": 0.2,
+    "confusion_matrix": {
+      "labels": [
+        "正确",
+        "部分正确",
+        "错误",
+        "拒答"
+      ],
+      "matrix": [
+        [
+          8,
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "by_label": {
+        "正确": {
+          "正确": 8,
+          "部分正确": 2,
+          "错误": 0,
+          "拒答": 3
+        },
+        "部分正确": {
+          "正确": 0,
+          "部分正确": 5,
+          "错误": 0,
+          "拒答": 0
+        },
+        "错误": {
+          "正确": 0,
+          "部分正确": 0,
+          "错误": 0,
+          "拒答": 0
+        },
+        "拒答": {
+          "正确": 1,
+          "部分正确": 0,
+          "错误": 1,
+          "拒答": 0
+        }
+      }
+    }
+  },
+  "human_vs_cross_judge": null,
+  "deepseek_vs_cross_judge_on_audit": null,
+  "by_variant": {
+    "kag_pro_full": {
+      "n_labeled": 5,
+      "human_vs_deepseek_raw_agreement": 0.8,
+      "human_vs_cross_raw_agreement": null
+    },
+    "naive_rag": {
+      "n_labeled": 5,
+      "human_vs_deepseek_raw_agreement": 0.8,
+      "human_vs_cross_raw_agreement": null
+    },
+    "pure_llm": {
+      "n_labeled": 5,
+      "human_vs_deepseek_raw_agreement": 0.8,
+      "human_vs_cross_raw_agreement": null
+    },
+    "rag_kg_ppr": {
+      "n_labeled": 5,
+      "human_vs_deepseek_raw_agreement": 0.2,
+      "human_vs_cross_raw_agreement": null
+    }
+  }
+}

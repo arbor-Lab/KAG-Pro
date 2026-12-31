@@ -42,6 +42,17 @@ except ImportError:
     CLIP_AVAILABLE = False
 
 
+_VQA_PROMPT_TEMPLATE = (
+    "你是面向K-12学生的AI学习助手。请仔细观察图片，只基于图片可见信息直接作答，不要编造图片中没有的内容。\n"
+    "要求：\n"
+    "1. 先给明确结论，再给必要的推导过程或步骤，语言清晰简洁\n"
+    "2. 不要以来源声明或“根据图片/资料/教材”等套话开头，不要逐份罗列无关内容\n"
+    "3. 若图片信息不足以确认，简短说明无法确认；需要用一般知识补充时，仅在回答末尾简短标注一次“（注：教材未覆盖，以上为一般知识补充）”\n"
+    "4. 严禁使用Markdown格式符号（不要用**加粗**、-列表、`代码`）；数学公式一律用LaTeX（行内用 $...$，独立公式用 $$...$$）\n\n"
+    "学生问题：{question}"
+)
+
+
 class VisionAPIError(RuntimeError):
     """视觉模型调用失败（欠费、配额、网络等）。
 
@@ -185,12 +196,7 @@ class MultimodalImageEmbedder:
         if self.model_type != "deepseek-vl":
             raise NotImplementedError("VQA requires the deepseek-vl backend")
 
-        prompt = (
-            "你是面向K-12学生的AI学习助手。请仔细观察图片，直接、完整地回答学生的问题，"
-            "给出必要的推导或步骤；数学公式一律用 LaTeX（行内用 $...$，独立公式用 $$...$$）。\n"
-            "回答开头请先注明：（本回答基于一般知识，未经教材验证）。\n\n"
-            f"学生问题：{question}"
-        )
+        prompt = _VQA_PROMPT_TEMPLATE.format(question=question)
         return self._deepseek_vl_generate_description(image_path, prompt)
 
     def _deepseek_vl_generate_description(self, image_path: str, prompt: str) -> str:
