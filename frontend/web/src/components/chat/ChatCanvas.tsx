@@ -41,6 +41,7 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
   const messages = activeSession?.messages ?? [];
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const contentContainerRef = useRef<HTMLDivElement | null>(null);
   const stickToBottomRef = useRef(true);
   const lastScrollTopRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
@@ -102,6 +103,28 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
     stickToBottomRef.current = true;
     setShowJumpToBottom(false);
   }, [activeSessionId]);
+
+  // Keep bottom pinned smoothly as typewriter text wraps onto new lines — ONLY when user hasn't scrolled up
+  useEffect(() => {
+    const contentEl = contentContainerRef.current;
+    if (!contentEl || typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(() => {
+      if (!stickToBottomRef.current) return;
+      const scrollEl = scrollRef.current;
+      if (!scrollEl) return;
+      if (rafIdRef.current !== null) return;
+      rafIdRef.current = window.requestAnimationFrame(() => {
+        rafIdRef.current = null;
+        if (!stickToBottomRef.current || !scrollRef.current) return;
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+        lastScrollTopRef.current = scrollRef.current.scrollTop;
+      });
+    });
+
+    observer.observe(contentEl);
+    return () => observer.disconnect();
+  }, [activeSessionId, messages.length]);
 
   // Coalesced auto-scroll only when the user is pinned at the bottom
   useEffect(() => {
@@ -304,7 +327,10 @@ export function ChatCanvas({ draftPrompt, onClearDraftPrompt }: ChatCanvasProps)
             onOpenSettings={openSettings}
           />
         ) : (
-          <div className="mx-auto w-full max-w-[var(--chat-max-width)] px-4 pb-10 pt-4 sm:px-6">
+          <div
+            ref={contentContainerRef}
+            className="mx-auto w-full max-w-[var(--chat-max-width)] px-4 pb-10 pt-4 sm:px-6"
+          >
             {messages.map((msg) => (
               <MessageBubble
                 key={msg.id}
