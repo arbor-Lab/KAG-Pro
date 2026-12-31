@@ -15,6 +15,7 @@ from typing import Any
 
 from kag_pro.core.bootstrap import create_default_registry
 from kag_pro.core.event_bus import EventBus
+from kag_pro.core.generator import DEFAULT_TUTOR_MODE, normalize_tutor_mode
 from kag_pro.orchestration.orchestrator import EducationOrchestrator
 
 # === Tool Definitions ===
@@ -24,7 +25,7 @@ TOOLS = [
         "name": "kag_pro_query",
         "description": (
             "智能问答：对学生问题进行学段检测、知识检索（KG增强）、LLM生成答案、可选事实验证。"
-            "适用于学科知识提问、解题思路、概念解释等场景。"
+            "支持 direct（默认速答，带 [1][2] 轻量角标）与 guided（启发式分步引导）双模式。"
         ),
         "inputSchema": {
             "type": "object",
@@ -34,6 +35,21 @@ TOOLS = [
                     "type": "boolean",
                     "default": False,
                     "description": "是否进行事实一致性验证",
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": ["direct", "guided"],
+                    "default": DEFAULT_TUTOR_MODE,
+                    "description": "作答模式：direct（默认速答）或 guided（启发式引导）",
+                },
+                "history": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "可选多轮对话历史 [{role, content}]",
+                },
+                "guided_context": {
+                    "type": "object",
+                    "description": "可选引导模式状态参数（stuck_count、attempt_status、kp_id、include_quiz_card 等）",
                 },
             },
             "required": ["question"],
@@ -292,9 +308,13 @@ class KAGProMCPServer:
     def _dispatch(self, tool_name: str, arguments: dict) -> dict:
         """Route tool calls to the appropriate orchestrator method."""
         if tool_name == "kag_pro_query":
+            mode = normalize_tutor_mode(arguments.get("mode"))
             result = self._orchestrator.query(
                 question=arguments["question"],
                 verify=arguments.get("verify", False),
+                history=arguments.get("history"),
+                mode=mode,
+                guided_context=arguments.get("guided_context"),
             )
             return result.to_dict()
 

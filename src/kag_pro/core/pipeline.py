@@ -32,8 +32,21 @@ class RAGPipeline:
     def index_documents(self, directory):
         return self._orchestrator.index_documents(directory)
 
-    def query(self, question: str, verify: bool = False) -> dict:
-        result = self._orchestrator.query(question, verify=verify)
+    def query(
+        self,
+        question: str,
+        verify: bool = False,
+        mode: str = "direct",
+        history: list[dict] | None = None,
+        guided_context: dict | None = None,
+    ) -> dict:
+        result = self._orchestrator.query(
+            question,
+            verify=verify,
+            history=history,
+            mode=mode,
+            guided_context=guided_context,
+        )
         return result.to_dict()
 
     def diagnose(self, question: str, student_answer: str, correct_answer: str, stage: str | None = None) -> dict:
