@@ -91,6 +91,7 @@ def _load_kag_demo_modules():
     fav_mod = _load("kag_pro.core.favorite_store", _SRC_DIR / "kag_pro" / "core" / "favorite_store.py")
     paper_store_mod = _load("kag_pro.core.paper_store", _SRC_DIR / "kag_pro" / "core" / "paper_store.py")
     paper_gen_mod = _load("kag_pro.core.paper_generator", _SRC_DIR / "kag_pro" / "core" / "paper_generator.py")
+    src_meta_mod = _load("kag_pro.core.source_metadata", _SRC_DIR / "kag_pro" / "core" / "source_metadata.py")
     kt_mod = _load("kag_pro.diagnosis.knowledge_tracing", _SRC_DIR / "kag_pro" / "diagnosis" / "knowledge_tracing.py")
     _load("kag_pro.kg.graph", _SRC_DIR / "kag_pro" / "kg" / "graph.py")
     kg_ext_mod = _load("kag_pro.kg.extractor", _SRC_DIR / "kag_pro" / "kg" / "extractor.py")
@@ -101,6 +102,8 @@ def _load_kag_demo_modules():
         paper_store_mod.validate_paper_id,
         kt_mod.KnowledgeTracer,
         kg_ext_mod.EntityExtractor,
+        src_meta_mod.get_active_edition_profile,
+        src_meta_mod.resolve_source_display_metadata,
     )
 
 
@@ -111,40 +114,153 @@ def _load_kag_demo_modules():
     validate_paper_id,
     KnowledgeTracer,
     EntityExtractor,
+    get_active_edition_profile,
+    resolve_source_display_metadata,
 ) = _load_kag_demo_modules()
 
 DEMO_NOTICE = (
     "当前为在线演示模式（未配置 API Key）："
-    "已接入内置 475 篇本地教材讲义检索、168 实体知识图谱与 BKT 学情追踪，问答与出题采用离线演示生成。"
+    "已接入内置 475 篇本地教材讲义 BM25 检索（默认温州教材口径）、168 实体知识图谱与 BKT 学情追踪，问答采用离线演示生成。"
 )
 
 _DEFAULT_LLM_BASE_URL = "https://api.deepseek.com/v1"
 _DEFAULT_LLM_MODEL = "deepseek-chat"
 
-# Aligned verbatim with src/kag_pro/core/generator.py prompts (without modifying core files)
+# Aligned with src/kag_pro/core/generator.py dual-mode prompts (without modifying core files)
 _KAG_SYSTEM_PROMPT = """\
-你是一个面向中国K-12学生的AI学习助教。请根据提供的教材资料回答学生的问题。
+你是一个面向中国K-12学生的AI学习助教。请基于提供的参考资料直接回答学生的问题。
 
 回答规范：
 1. 只基于提供的资料内容回答，不要编造资料中没有的信息
-2. 用学生所在年级能理解的语言，清晰简洁
-3. 如果资料不足以回答问题，明确说明"根据现有教材资料无法确认该内容"；需要补充时可以用一般知识作答，但必须标注"（此部分为一般知识，未经教材验证）"
-4. 回答中适当举例子帮助理解
-5. 严禁使用任何Markdown格式符号：不要用**加粗**、不要用-列表、不要用`代码块`
-6. 题目解析类回答，每个选项或每个要点单独换行，使用自然的段落分隔
-7. 选择题先给答案再逐一解析，解析用"A. xxx → 这是xxx现象"的格式
-8. 若提供了前置知识或常见易错点信息，请在回答中自然融入易错点辨析提醒
-9. 数学公式一律使用LaTeX格式：行内公式用 $...$ 包裹（如 $x^2$），独立成行的公式用 $$...$$ 包裹（如 $$\\frac{a}{b}$$）；LaTeX不属于Markdown，不受第5条限制\
+2. 先给明确结论：第一句直接给出答案或核心结论，再给简短过程或依据，用学生所在年级能理解的语言，清晰简洁
+3. 去掉正文里冗余的来源声明套话，不要逐份罗列资料，直接陈述知识本身
+4. 轻量角标溯源：引用参考资料中的事实或依据时，在对应句末使用 [1]、[2] 轻量角标标注，编号与传入参考资料顺序一一对应，严禁编造不存在的编号
+5. 如果资料不足以回答问题，仅在文末简短标注一次“（注：教材未覆盖，以上为一般知识补充）”
+6. 严禁使用任何Markdown格式符号（不要用**加粗**、-列表、`代码`）；数学公式一律使用LaTeX格式（行内 $...$，独立 $$...$$）\
+"""
+
+_KAG_GUIDED_SYSTEM_PROMPT = """\
+你是一个面向中国K-12学生的启发式AI学习助教（guided 引导模式）。
+
+引导规范：
+1. 短分段节流：单轮回复控制在约100到150字以内（连续卡住2次触发兜底时可放宽讲透）
+2. 先摸底或结合已有掌握度，严禁提前剧透最终答案或完整解题步骤
+3. 末尾只给1个小追问或1道快速自检题，整轮最多1个问号
+4. 答对肯定并推进下一步；答错或卡住第1次只提示第一步；连续卡住2次直接给完整解析
+5. 引用参考资料时在句末使用与资料编号一一对应的 [1]、[2] 角标，严禁编造不存在的编号
+6. 严禁使用Markdown格式符号；数学公式一律使用LaTeX格式（行内 $...$，独立 $$...$$）\
 """
 
 _KAG_NO_CONTEXT_SYSTEM_PROMPT = (
-    "你是一位专业的K-12学科教师。当前知识库中没有与该问题直接相关的教材资料，"
-    "请基于你的专业知识认真回答，并在回答开头标注“（本回答基于一般知识，未经教材验证）”。"
-    "回答要准确、清晰，适合学生的认知水平；对不确定的内容要明确说明不确定性。"
-    "严禁使用Markdown符号(**加粗/-列表/`代码`)。"
-    "题目解析类回答，每个要点单独换行，简洁明了。"
-    "数学公式使用LaTeX格式：行内用 $...$，独立公式用 $$...$$。"
+    "你是一位专业的K-12学科教师。当前未检索到直接相关的教材资料，"
+    "请基于专业知识先给明确结论再给简要过程，不要编造 [1][2] 角标；"
+    "仅在文末简短标注一次“（注：教材未覆盖，以上为一般知识补充）”。"
+    "严禁使用Markdown符号；数学公式用LaTeX格式（行内 $...$，独立 $$...$$）。"
 )
+
+_QUIZ_CARD_RE = re.compile(r"<<<QUIZ_CARD>>>\s*(.*?)\s*<<<END_QUIZ_CARD>>>", re.DOTALL)
+_STUCK_KWS = ("不会", "不知道", "不懂", "没思路", "卡住", "还是不会", "给答案", "没看懂", "stuck")
+
+
+def _normalize_mode(raw: object) -> str:
+    if raw is None:
+        return "direct"
+    cleaned = str(raw).strip().lower()
+    return "guided" if cleaned == "guided" else "direct"
+
+
+def _extract_quiz_card(text: str, default_kp_id: str = "") -> tuple[str, dict | None]:
+    if not text:
+        return text, None
+    m = _QUIZ_CARD_RE.search(text)
+    if not m:
+        return text, None
+    clean = (text[: m.start()] + text[m.end() :]).strip()
+    try:
+        parsed = json.loads(m.group(1).strip())
+    except json.JSONDecodeError:
+        return clean, None
+    if not isinstance(parsed, dict) or not str(parsed.get("question") or "").strip():
+        return clean, None
+    raw_opts = parsed.get("options")
+    opts = [str(o).strip() for o in raw_opts if str(o).strip()] if isinstance(raw_opts, list) else []
+    return clean, {
+        "question": str(parsed.get("question")).strip(),
+        "options": opts,
+        "answer": str(parsed.get("answer") or "").strip(),
+        "explanation": str(parsed.get("explanation") or "").strip(),
+        "kp_id": str(parsed.get("kp_id") or default_kp_id or "").strip(),
+    }
+
+
+def _infer_demo_guided_state(
+    question: str,
+    history: list[dict] | None,
+    guided_context: dict | None,
+    kp_id: str,
+) -> dict:
+    ctx = guided_context if isinstance(guided_context, dict) else {}
+    user_turns = [
+        str(t.get("content") or "").strip()
+        for t in (history or [])
+        if isinstance(t, dict) and t.get("role") == "user" and str(t.get("content") or "").strip()
+    ]
+    all_turns = [*user_turns, (question or "").strip()]
+    inferred_stuck = 0
+    for msg in reversed(all_turns):
+        if any(kw in msg.lower() for kw in _STUCK_KWS):
+            inferred_stuck += 1
+        else:
+            break
+    raw_stuck = ctx.get("stuck_count")
+    try:
+        stuck_count = max(0, int(raw_stuck)) if raw_stuck is not None else inferred_stuck
+    except (TypeError, ValueError):
+        stuck_count = inferred_stuck
+
+    attempt = str(ctx.get("attempt_status") or "").strip().lower()
+    if attempt == "correct":
+        stuck_count, action, fallback = 0, "advance", False
+    elif attempt in ("incorrect", "stuck"):
+        if raw_stuck is None:
+            stuck_count = max(stuck_count, 1)
+        action = "fallback_full" if stuck_count >= 2 else "hint_first_step"
+        fallback = stuck_count >= 2
+    elif stuck_count >= 2:
+        attempt, action, fallback = "stuck", "fallback_full", True
+    elif stuck_count == 1:
+        attempt, action, fallback = "stuck", "hint_first_step", False
+    elif not history:
+        attempt, action, fallback = "initial", "probe", False
+    else:
+        attempt, action, fallback = "attempt", "evaluate_attempt", False
+
+    return {
+        "stuck_count": stuck_count,
+        "attempt_status": attempt,
+        "action": action,
+        "fallback_full_explanation": fallback,
+        "kp_id": str(ctx.get("kp_id") or kp_id or "").strip(),
+        "include_quiz_card": bool(ctx.get("include_quiz_card", False)),
+    }
+
+
+def _build_citations_from_sources(sources: list[dict]) -> list[dict]:
+    citations: list[dict] = []
+    for idx, src in enumerate(sources, 1):
+        cidx = src.get("citation_index") or idx
+        citations.append({
+            "index": cidx,
+            "marker": f"[{cidx}]",
+            "source": src.get("source", ""),
+            "score": float(src.get("score", 0.0) or 0.0),
+            "stage": src.get("stage", ""),
+            "subject": src.get("subject", ""),
+            "edition": src.get("edition"),
+            "knowledge_point": src.get("knowledge_point", ""),
+            "display_name": src.get("display_name", ""),
+        })
+    return citations
 
 _ALLOWED_IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
 _IMAGE_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
@@ -295,13 +411,7 @@ class DemoTextbookIndex:
                     continue
                 if not raw:
                     continue
-                lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
-                title = lines[0][:80] if lines else txt_path.stem
-                source_name = (
-                    f"{txt_path.name} · {title}"
-                    if title and title not in txt_path.name
-                    else txt_path.name
-                )
+                source_name = txt_path.name
                 paragraphs = [p.strip() for p in re.split(r"\n\s*\n", raw) if p.strip()]
                 buf = ""
                 for para in paragraphs:
@@ -354,14 +464,21 @@ class DemoTextbookIndex:
         top = scored[:top_k]
         max_raw = top[0][0] or 1.0
         results = []
-        for raw_score, chunk in top:
+        for idx, (raw_score, chunk) in enumerate(top, 1):
             norm = min(0.96, max(0.42, 0.45 + 0.49 * (raw_score / max_raw)))
+            display = resolve_source_display_metadata(chunk["source"], chunk["text"])
             results.append({
+                "citation_index": idx,
                 "text": chunk["text"],
                 "source": chunk["source"],
                 "score": round(norm, 4),
                 "vector_score": round(norm * 0.96, 4),
                 "graph_score": round(min(0.95, norm * 0.88), 4),
+                "stage": display["stage"],
+                "subject": display["subject"],
+                "edition": display["edition"],
+                "knowledge_point": display["knowledge_point"],
+                "display_name": display["display_name"],
             })
         return results
 
@@ -499,9 +616,9 @@ class DemoBackendState:
             subject = "生物"
 
         stage = "初中"
-        if any(k in q for k in ("高中", "导数", "极值", "微积分", "链式法则", "洛伦兹", "勒夏特列", "电离平衡", "电磁感应", "解析几何", "牛顿第二定律", "6N")):
+        if any(k in q for k in ("高中", "导数", "极值", "微积分", "链式法则", "洛伦兹", "勒夏特列", "电离平衡", "电磁感应", "解析几何", "牛顿第二定律", "6N", "遗传信息", "核酸", "DNA", "RNA", "基因", "染色体", "有丝分裂", "减数分裂")):
             stage = "高中"
-        elif any(k in q for k in ("小学", "分数", "小数", "周长", "四则运算", "拼音")):
+        elif any(k in q for k in ("小学", "分数", "小数", "周长", "四则运算", "拼音", "盐水", "浓度")):
             stage = "小学"
         elif any(k in q for k in ("大学", "线性代数", "数据结构", "操作系统")):
             stage = "大学"
@@ -647,7 +764,9 @@ class DemoBackendState:
             "question": question,
             "answer": answer,
             "stage": analysis["stage"],
+            "mode": "direct",
             "sources": sources,
+            "citations": _build_citations_from_sources(sources),
             "is_diagnosis": True,
             "diagnosis_info": diag_info,
             "analysis": analysis,
@@ -655,81 +774,161 @@ class DemoBackendState:
             "timings": {"analysis_ms": 11.0, "retrieval_ms": 16.0, "total_ms": 42.0},
         }
 
-    def build_demo_qa(self, question: str) -> dict:
+    def build_demo_qa(
+        self,
+        question: str,
+        *,
+        mode: str = "direct",
+        history: list[dict] | None = None,
+        guided_context: dict | None = None,
+    ) -> dict:
+        resolved_mode = _normalize_mode(mode)
         t0 = time.perf_counter()
         analysis = self.detect_stage_subject(question)
         t1 = time.perf_counter()
         sources = self.textbook_index.search(question, top_k=3)
+        citations = _build_citations_from_sources(sources)
         t2 = time.perf_counter()
         kg_enrichment = self.build_kg_enrichment(question)
         t3 = time.perf_counter()
 
-        if "极值" in question and "导数" in question:
+        kp_default = (
+            (sources[0].get("knowledge_point") if sources else "")
+            or (kg_enrichment.get("entities") or [{}])[0].get("name", "")
+            or f"{analysis['subject']}核心知识"
+        )
+        guided_state = (
+            _infer_demo_guided_state(question, history, guided_context, kp_default)
+            if resolved_mode == "guided"
+            else None
+        )
+        quiz_card: dict | None = None
+
+        cite1 = " [1]" if len(sources) >= 1 else ""
+        cite2 = " [2]" if len(sources) >= 2 else ""
+
+        if resolved_mode == "guided" and not (guided_state and guided_state.get("fallback_full_explanation")):
+            if "盐" in question or "浓度" in question:
+                answer = (
+                    f"我们先拆成两小步，不急着报最终答案。盐 20 克是溶质，水 80 克是溶剂{cite1}。\n"
+                    "第一步先想清楚：把溶质和溶剂合在一起，这杯盐水的溶液总质量一共是多少克？"
+                )
+                quiz_card = {
+                    "question": "20克盐溶解在80克水中，溶液总质量是多少？",
+                    "options": ["A. 80克", "B. 100克", "C. 120克"],
+                    "answer": "B",
+                    "explanation": "溶液质量=溶质+溶剂=20+80=100克",
+                    "kp_id": "浓度问题",
+                }
+            elif "极值" in question and "导数" in question:
+                answer = (
+                    f"先别急着背结论，我们从图像斜率切入：导数 $f'(x)$ 的正负决定了函数的增减趋势{cite1}。\n"
+                    "你觉得函数在极大值点左右两侧，单调性应该怎么变化？"
+                )
+                quiz_card = {
+                    "question": "函数在 $x_0$ 处取得极大值，通常要求 $f'(x)$ 在 $x_0$ 两侧如何变号？",
+                    "options": ["A. 左正右负（先增后减）", "B. 左负右正（先减后增）", "C. 两侧同号"],
+                    "answer": "A",
+                    "explanation": "极大值要求左侧单调递增、右侧单调递减，即导数由正变负",
+                    "kp_id": "极值与最值",
+                }
+            elif "遗传信息" in question or "核酸" in question or "DNA" in question:
+                answer = (
+                    f"我们把概念分成两个层面来看：一个是分子层面负责携带信息的物质，一个是细胞结构层面储存它的控制中心{cite1}。\n"
+                    "你先回忆一下：在分子层面，细胞中携带遗传信息的主要生物大分子是什么？"
+                )
+                quiz_card = {
+                    "question": "细胞中负责携带遗传信息的主要生物大分子是？",
+                    "options": ["A. 蛋白质", "B. 核酸（DNA/RNA）", "C. 糖类"],
+                    "answer": "B",
+                    "explanation": "核酸是细胞内携带遗传信息的物质，核苷酸的排列顺序储存着遗传信息",
+                    "kp_id": kp_default,
+                }
+            else:
+                topic_hint = sources[0]["knowledge_point"] if sources else kp_default
+                answer = (
+                    f"我们先不直接给最终答案，围绕「{topic_hint}」把问题拆成第一步来想{cite1}。\n"
+                    f"看到这道题时，你觉得最关键的已知条件或第一步公式应该是什么？"
+                )
+            reasoning = (
+                f"1. 学段与学科识别：{analysis['stage']} · {analysis['subject']}（引导模式）。\n"
+                f"2. 教材检索：命中 {len(sources)} 条温州口径教材证据。\n"
+                f"3. 引导策略：阶段={guided_state['action'] if guided_state else 'probe'}，短分段启发提问，不提前剧透答案。"
+            )
+            faith_score, verdict = 0.94, "HIGH"
+        elif "极值" in question and "导数" in question:
             reasoning = (
                 "1. 学段定位：高中数学「导数与函数极值」模块。\n"
                 "2. 知识图谱溯源：命中「极值与最值」←「导数」← 前置概念「函数」「极限」，关联易错点「导数零点≠极值点」。\n"
-                "3. 教材核验：对齐内置高中数学《12_高中导数微积分.txt》导数符号与极值判定条件。\n"
-                "4. 组织回答：按变化率 → 单调性 → 极值判定 → 反例辨析展开。"
+                "3. 教材核验：对齐内置高中数学 · 人教A版导数符号与极值判定条件。\n"
+                "4. 组织回答：先给结论，再按变化率 → 单调性 → 极值判定 → 反例辨析展开。"
             )
             answer = (
-                "【演示模式 · 知识图谱前置链讲解】\n\n"
-                "高中数学中，学习函数极值之前必须先掌握导数与单调性，因为三者构成严密的递进链条：\n"
-                "$$\\text{函数与极限} \\longrightarrow \\text{导数 } f'(x) \\longrightarrow \\text{函数单调性} \\longrightarrow \\text{极值与最值}$$\n\n"
-                "1. 导数是衡量单调性的定量工具：导数 $f'(x_0) = \\lim_{h \\to 0}\\frac{f(x_0+h)-f(x_0)}{h}$ 表示切线斜率。区间内 $f'(x) > 0$ 则函数单调递增，$f'(x) < 0$ 则单调递减。\n\n"
-                "2. 极值的本质是单调性翻转：函数在 $x_0$ 处取得极大值，要求左侧递增、右侧递减（$f'(x)$ 由正变负）；取得极小值则要求左侧递减、右侧递增（$f'(x)$ 由负变正）。\n\n"
-                "3. 高频易错点（来自知识图谱）：导数零点不一定是极值点！$f'(x_0)=0$ 只是必要不充分条件。典型反例是 $f(x) = x^3$，虽然 $f'(0) = 0$，但在 $x=0$ 两侧均有 $f'(x)=3x^2 > 0$，单调性未改变，故 $x=0$ 不是极值点。\n\n"
-                f"（注：{DEMO_NOTICE}）"
+                f"求函数极值前必须先学导数与单调性，因为极值的本质是函数单调性在临界点处的翻转，而导数正负是判断单调性的定量工具{cite1}。\n"
+                "三者构成清晰的递进链条：\n"
+                "$$\\text{函数与极限} \\longrightarrow \\text{导数 } f'(x) \\longrightarrow \\text{函数单调性} \\longrightarrow \\text{极值与最值}$$\n"
+                f"1. 导数判断单调性：区间内 $f'(x) > 0$ 则单调递增，$f'(x) < 0$ 则单调递减{cite1}。\n"
+                f"2. 单调性翻转产生极值：左增右减为极大值，左减右增为极小值{cite2}。\n"
+                "3. 易错点提醒：$f'(x_0)=0$ 只是可导函数取极值的必要不充分条件，例如 $f(x)=x^3$ 在 $x=0$ 处导数为 0 但两侧均递增，故非极值点。"
             )
             faith_score, verdict = 0.96, "HIGH"
+        elif "盐" in question or "浓度" in question:
+            reasoning = (
+                "1. 学段定位：小学奥数/科学「浓度问题」。\n"
+                f"2. 教材检索：命中 {len(sources)} 条内置教材证据。\n"
+                "3. 组织回答：结论先行，分步列出溶质、溶剂、溶液总质量并代入浓度公式。"
+            )
+            answer = (
+                f"把 20 克盐溶解在 80 克水中，盐水的浓度是 20%{cite1}。\n"
+                "第一步：明确三个量。盐是溶质（20 克），水是溶剂（80 克），盐水是溶液，总质量为 20 + 80 = 100 克。\n"
+                "第二步：代入浓度公式计算：\n"
+                "$$\\text{浓度} = \\frac{20}{20 + 80} \\times 100\\% = 20\\%$$\n"
+                f"易错提醒：不要直接用 20 除以 80 得到 25%，分母必须是溶质加溶剂的溶液总质量{cite2}。"
+            )
+            faith_score, verdict = 0.96, "HIGH"
+        elif "遗传信息" in question and ("携带者" in question or "细胞" in question):
+            reasoning = (
+                "1. 学段定位：高中生物「细胞的分子组成与结构」。\n"
+                f"2. 教材检索：命中 {len(sources)} 条内置教材证据。\n"
+                "3. 组织回答：结论先行，区分核酸（携带者）与细胞核（遗传信息库）。"
+            )
+            answer = (
+                f"细胞中遗传信息的主要携带者是核酸（真核与原核生物均为 DNA）{cite1}。\n"
+                f"核酸的基本组成单位是核苷酸，核苷酸的排列顺序储存着遗传信息；细胞核则是遗传信息库与控制中心，其中的染色质主要由 DNA 和蛋白质组成{cite2}。\n"
+                "易错提醒：答题时注意区分层面——核酸是遗传信息的携带者，细胞核是遗传信息库，蛋白质是生命活动的主要承担者。"
+            )
+            faith_score, verdict = 0.95, "HIGH"
         elif ("串联" in question and "并联" in question) or ("电路" in question and "对比" in question):
             reasoning = (
                 "1. 学段定位：初中物理「欧姆定律与串并联电路」。\n"
                 "2. 知识图谱溯源：命中「欧姆定律」「电功率」，前置概念「电势与电势差」。\n"
-                "3. 教材核验：检索内置初中物理电学教材，核验电流、电压、电阻关系与分压分流规律。\n"
-                "4. 组织回答：逐维度对比串并联电路规律并给出典型易错点。"
+                "3. 教材核验：检索内置教材，核验电流、电压、电阻关系与分压分流规律。\n"
+                "4. 组织回答：先给结论，再用表格对比串并联规律并提醒易错点。"
             )
             answer = (
-                "【演示模式 · 串联与并联电路规律对比】\n\n"
-                "1. 电流规律：\n"
-                "串联电路中电流处处相等：$I = I_1 = I_2$。\n"
-                "并联电路中干路电流等于各支路电流之和：$I = I_1 + I_2$。\n\n"
-                "2. 电压规律：\n"
-                "串联电路总电压等于各用电器两端电压之和：$U = U_1 + U_2$。\n"
-                "并联电路各支路两端电压相等：$U = U_1 = U_2$。\n\n"
-                "3. 电阻规律：\n"
-                "串联总电阻等于各电阻之和：$R_{\\text{总}} = R_1 + R_2$。\n"
-                "并联总电阻的倒数等于各支路电阻倒数之和：$$\\frac{1}{R_{\\text{总}}} = \\frac{1}{R_1} + \\frac{1}{R_2}$$\n\n"
-                "4. 分配比例与工作特点：\n"
-                "串联分压（阻大压大）：$\\frac{U_1}{U_2} = \\frac{R_1}{R_2}$，一处断路全电路停止工作。\n"
-                "并联分流（阻大流小）：$\\frac{I_1}{I_2} = \\frac{R_2}{R_1}$，各支路互不影响。\n\n"
-                "5. 典型易错点：\n"
-                "并联支路越多总电阻越小（相当于增大横截面积）；两盏规格相同的灯泡并联时电流也相等，不能仅凭电流相等就判断为串联。\n\n"
-                f"（注：{DEMO_NOTICE}）"
+                f"串联电路「电流处处相等、分压工作」，并联电路「各支路电压相等、分流独立工作」{cite1}。\n\n"
+                "| 物理量 | 串联电路 | 并联电路 |\n"
+                "| --- | --- | --- |\n"
+                "| 电流 | $I = I_1 = I_2$ | $I = I_1 + I_2$ |\n"
+                "| 电压 | $U = U_1 + U_2$ | $U = U_1 = U_2$ |\n"
+                "| 总电阻 | $R = R_1 + R_2$ | $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$ |\n\n"
+                f"易错提醒：并联支路越多总电阻越小；两盏规格相同的灯泡并联时电流也相等，不能仅凭电流相等就判定为串联{cite2}。"
             )
             faith_score, verdict = 0.95, "HIGH"
         elif "一元二次方程" in question or "求根公式" in question or "判别式" in question:
             reasoning = (
                 "1. 学段定位：初中数学「一元二次方程」与「二次函数」衔接模块。\n"
                 "2. 知识图谱溯源：关联「二次函数」「函数」，将代数判别式与抛物线交点建立对应。\n"
-                "3. 教材核验：核对配方法 4 步推导与前提条件 $a \\neq 0$。\n"
-                "4. 公式渲染：使用 KaTeX LaTeX 展示推导过程。"
+                "3. 教材核验：核对配方法 4 步推导与前提条件 $a \\neq 0$。"
             )
             answer = (
-                "【演示模式 · 一元二次方程求根公式推导】\n\n"
-                "设一元二次方程为 $ax^2 + bx + c = 0$（$a \\neq 0$），用配方法逐步推导：\n\n"
-                "第一步，两边同除以 $a$（将二次项系数化为 1）：\n"
-                "$$x^2 + \\frac{b}{a}x + \\frac{c}{a} = 0$$\n\n"
-                "第二步，移项：\n"
-                "$$x^2 + \\frac{b}{a}x = -\\frac{c}{a}$$\n\n"
-                "第三步，配方（两边同加 $\\left(\\frac{b}{2a}\\right)^2$）：\n"
-                "$$\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$$\n\n"
-                "第四步，当判别式 $\\Delta = b^2 - 4ac \\ge 0$ 时两边开平方，得到求根公式：\n"
-                "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$\n\n"
-                "判别式 $\\Delta = b^2 - 4ac$ 的几何意义（对应抛物线 $y = ax^2 + bx + c$ 与 $x$ 轴的交点）：\n"
-                "$\\Delta > 0$ 时有 2 个不同交点（两个不等实根）；\n"
-                "$\\Delta = 0$ 时抛物线顶点恰好落在 $x$ 轴上，有 1 个切点（两个相等实根）；\n"
-                "$\\Delta < 0$ 时与 $x$ 轴无交点（无实数根）。\n\n"
-                f"（注：{DEMO_NOTICE}）"
+                f"一元二次方程 $ax^2 + bx + c = 0$（$a \\neq 0$）在 $\\Delta = b^2 - 4ac \\ge 0$ 时的求根公式为 $x = \\frac{{-b \\pm \\sqrt{{b^2 - 4ac}}}}{{2a}}${cite1}。\n"
+                "第一步，两边同除以 $a$ 并移项：$x^2 + \\frac{b}{a}x = -\\frac{c}{a}$。\n"
+                "第二步，配方（两边同加 $\\left(\\frac{b}{2a}\\right)^2$）：\n"
+                "$$\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$$\n"
+                "第三步，开平方整理即得求根公式：\n"
+                "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$\n"
+                f"判别式 $\\Delta$ 的几何意义：$\\Delta > 0$ 与 $x$ 轴有 2 个交点，$\\Delta = 0$ 相切于 1 点，$\\Delta < 0$ 无交点{cite2}。"
             )
             faith_score, verdict = 0.98, "HIGH"
         else:
@@ -741,24 +940,29 @@ class DemoBackendState:
                 f"3. 知识图谱增强：匹配 {len(kg_enrichment.get('entities', []))} 个知识实体。\n"
                 "4. 演示模式组装：基于真实教材片段与知识图谱生成离线结构化回答。"
             )
-            lines = [
-                f"【演示模式 · 教材检索与图谱增强】\n",
-                f"针对问题「{question}」（识别学段：{analysis['stage']} · {analysis['subject']}），内置 K-12 教材库与知识图谱检索结果如下：\n",
-            ]
             if sources:
-                for idx, src in enumerate(sources[:3], 1):
-                    snippet = src["text"].strip()
-                    if len(snippet) > 300:
-                        snippet = snippet[:300] + "……"
-                    lines.append(f"[教材依据 {idx}] 来源：{src['source']}（相关度 {src['score']:.2f}）\n{snippet}\n")
+                top_label = sources[0]["display_name"]
+                first_snippet = sources[0]["text"].strip()
+                if len(first_snippet) > 220:
+                    first_snippet = first_snippet[:220] + "……"
+                lines = [
+                    f"已检索到「{top_label}」等相关教材依据，核心要点如下{cite1}。",
+                    first_snippet,
+                ]
+                if len(sources) >= 2:
+                    s2 = sources[1]["text"].strip()
+                    if len(s2) > 180:
+                        s2 = s2[:180] + "……"
+                    lines.append(f"补充教材要点：{s2}{cite2}")
             else:
-                lines.append("内置教材库暂未命中高相关片段，建议尝试学科关键词（如「导数」「牛顿定律」「串联电路」「一元二次方程」「化学平衡」）或点击欢迎页示例问题。\n")
+                lines = [
+                    f"当前内置教材库未检索到「{question}」的高相关片段（当前为离线演示模式，填入个人 API Key 可启用完整模型作答）。"
+                ]
             if prereqs:
-                lines.append("知识图谱 · 建议先掌握前置知识：" + "、".join(prereqs))
+                lines.append("知识图谱前置关联：" + "、".join(prereqs) + "。")
             if mistakes:
-                lines.append("知识图谱 · 高频易错点提醒：" + "、".join(mistakes))
-            lines.append(f"\n（注：{DEMO_NOTICE}）")
-            answer = "\n".join(lines)
+                lines.append("高频易错点提醒：" + "、".join(mistakes) + "。")
+            answer = "\n\n".join(lines)
             faith_score = 0.91 if sources else 0.72
             verdict = "HIGH" if sources else "MEDIUM"
 
@@ -768,7 +972,11 @@ class DemoBackendState:
             "answer": answer,
             "reasoning": reasoning,
             "stage": analysis["stage"],
+            "mode": resolved_mode,
             "sources": sources,
+            "citations": citations,
+            "quiz_card": quiz_card,
+            "guided_state": guided_state,
             "verification": {
                 "faith_score": faith_score,
                 "verdict": verdict,
@@ -856,15 +1064,35 @@ class DemoBackendState:
             "created_at": datetime.now(UTC).isoformat(),
         }
 
-    def build_rag_prompt(self, question: str, history: list[dict] | None = None) -> dict:
-        """Prepare keyless KAG-Pro RAG + KG context and official prompts for real LLM Q&A."""
+    def build_rag_prompt(
+        self,
+        question: str,
+        history: list[dict] | None = None,
+        *,
+        mode: str = "direct",
+        guided_context: dict | None = None,
+    ) -> dict:
+        """Prepare keyless KAG-Pro RAG + KG context and dual-mode prompts for real LLM Q&A."""
+        resolved_mode = _normalize_mode(mode)
         t0 = time.perf_counter()
         analysis = self.detect_stage_subject(question)
         t1 = time.perf_counter()
         sources = self.textbook_index.search(question, top_k=5)
+        citations = _build_citations_from_sources(sources)
         t2 = time.perf_counter()
         kg_enrichment = self.build_kg_enrichment(question)
         t3 = time.perf_counter()
+
+        kp_default = (
+            (sources[0].get("knowledge_point") if sources else "")
+            or (kg_enrichment.get("entities") or [{}])[0].get("name", "")
+            or f"{analysis['subject']}核心知识"
+        )
+        guided_state = (
+            _infer_demo_guided_state(question, history, guided_context, kp_default)
+            if resolved_mode == "guided"
+            else None
+        )
 
         hist_lines: list[str] = []
         if isinstance(history, list):
@@ -882,12 +1110,12 @@ class DemoBackendState:
         )
 
         if not sources:
-            system_prompt = _KAG_NO_CONTEXT_SYSTEM_PROMPT
+            system_prompt = _KAG_GUIDED_SYSTEM_PROMPT if resolved_mode == "guided" else _KAG_NO_CONTEXT_SYSTEM_PROMPT
             user_prompt = f"{hist_text}\n\n{question}" if hist_text else question
         else:
-            system_prompt = _KAG_SYSTEM_PROMPT
+            system_prompt = _KAG_GUIDED_SYSTEM_PROMPT if resolved_mode == "guided" else _KAG_SYSTEM_PROMPT
             ctx_parts = [
-                f"[资料{i}] (来源: {s.get('source', '未知')}, 相关度: {float(s.get('score', 0)):.2f})\n{s.get('text', '')}"
+                f"[{i}] (来源: {s.get('display_name') or '教材片段'}, 相关度: {float(s.get('score', 0)):.2f})\n{s.get('text', '')}"
                 for i, s in enumerate(sources, 1)
             ]
             context_text = "\n\n".join(ctx_parts)
@@ -904,18 +1132,37 @@ class DemoBackendState:
                 kg_parts.append("常见易错点：" + "、".join(mistakes))
             kg_section = ("\n相关知识图谱信息：\n" + "\n".join(kg_parts) + "\n") if kg_parts else ""
 
-            user_prompt = (
-                f"参考资料：\n{context_text}\n{kg_section}"
-                f"\n学生问题：{question}\n\n请根据以上参考资料回答学生的问题。"
-            )
+            cite_hint = f"（共 {len(sources)} 份资料，引用角标仅可使用 [1]～[{len(sources)}]）"
+            if resolved_mode == "guided" and guided_state:
+                quiz_hint = ""
+                if guided_state.get("include_quiz_card"):
+                    quiz_hint = (
+                        "\n若你出了快速自检题，请在正文结束后另起一行包裹结构化JSON：\n"
+                        "<<<QUIZ_CARD>>>\n"
+                        f'{{"question":"题目","options":["A. ...","B. ..."],"answer":"A","explanation":"简短解析","kp_id":"{guided_state["kp_id"]}"}}\n'
+                        "<<<END_QUIZ_CARD>>>"
+                    )
+                user_prompt = (
+                    f"参考资料{cite_hint}：\n{context_text}\n{kg_section}"
+                    f"\n当前引导动作：{guided_state['action']}（卡住次数 {guided_state['stuck_count']}）。"
+                    f"\n学生当前输入：{question}{quiz_hint}"
+                )
+            else:
+                user_prompt = (
+                    f"参考资料{cite_hint}：\n{context_text}\n{kg_section}"
+                    f"\n学生问题：{question}\n\n请先直接给出结论，再用简短步骤解释并标注 [1][2] 角标。"
+                )
             if hist_text:
                 user_prompt = hist_text + "\n\n" + user_prompt
 
         return {
             "question": question,
             "stage": analysis["stage"],
+            "mode": resolved_mode,
             "analysis": analysis,
             "sources": sources,
+            "citations": citations,
+            "guided_state": guided_state,
             "kg_enrichment": kg_enrichment,
             "system_prompt": system_prompt,
             "user_prompt": user_prompt,
@@ -1493,10 +1740,14 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"status": "ok", "demo_mode": True})
                 return
             if path == "/api/v2/health":
+                profile = get_active_edition_profile()
                 self._send_json(200, {
                     "status": "ok",
                     "demo_mode": True,
+                    "byok_supported": True,
                     "demo_notice": DEMO_NOTICE,
+                    "edition_profile": profile["profile_id"],
+                    "edition_region": profile["region"],
                     "document_count": len(state.textbook_index.chunks),
                     "error_history_count": len(state.error_history),
                     "services": [
@@ -1715,14 +1966,25 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
             if path == "/api/demo/prepare-context":
                 question = str(body.get("question") or "").strip()
                 history = body.get("history") if isinstance(body.get("history"), list) else None
-                self._send_json(200, state.build_rag_prompt(question, history=history))
+                mode = _normalize_mode(body.get("mode"))
+                guided_context = body.get("guided_context") if isinstance(body.get("guided_context"), dict) else None
+                self._send_json(
+                    200,
+                    state.build_rag_prompt(
+                        question, history=history, mode=mode, guided_context=guided_context
+                    ),
+                )
                 return
 
             if path == "/api/query":
                 question = str(body.get("question") or "").strip()
                 history = body.get("history") if isinstance(body.get("history"), list) else None
+                mode = _normalize_mode(body.get("mode"))
+                guided_context = body.get("guided_context") if isinstance(body.get("guided_context"), dict) else None
                 if req_api_key:
-                    ctx = state.build_rag_prompt(question, history=history)
+                    ctx = state.build_rag_prompt(
+                        question, history=history, mode=mode, guided_context=guided_context
+                    )
                     base_url = str(body.get("llm_base_url") or _DEFAULT_LLM_BASE_URL)
                     model = str(body.get("llm_model") or _DEFAULT_LLM_MODEL)
                     t_llm = time.perf_counter()
@@ -1752,6 +2014,11 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                     except Exception as llm_exc:
                         self._send_json(502, {"detail": _redact_secret(f"上游模型请求失败: {llm_exc}", req_api_key)})
                         return
+                    quiz_card = None
+                    if mode == "guided":
+                        answer, quiz_card = _extract_quiz_card(
+                            answer, default_kp_id=(ctx.get("guided_state") or {}).get("kp_id", "")
+                        )
                     timings = dict(ctx["timings"])
                     timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
                     timings["total_ms"] = round(sum(timings.values()), 1)
@@ -1759,7 +2026,11 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                         "question": question,
                         "answer": answer,
                         "stage": ctx["stage"],
-                        "sources": ctx["sources"][:3],
+                        "mode": mode,
+                        "sources": ctx["sources"],
+                        "citations": ctx["citations"],
+                        "quiz_card": quiz_card,
+                        "guided_state": ctx.get("guided_state"),
                         "verification": None,
                         "analysis": ctx["analysis"],
                         "kg_enrichment": ctx["kg_enrichment"],
@@ -1769,16 +2040,23 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                     })
                     return
 
-                diag = state.try_diagnose(question)
-                if diag is not None:
-                    self._send_json(200, diag)
-                    return
-                res = state.build_demo_qa(question)
+                if mode == "direct":
+                    diag = state.try_diagnose(question)
+                    if diag is not None:
+                        self._send_json(200, diag)
+                        return
+                res = state.build_demo_qa(
+                    question, mode=mode, history=history, guided_context=guided_context
+                )
                 self._send_json(200, {
                     "question": res["question"],
                     "answer": res["answer"],
                     "stage": res["stage"],
+                    "mode": res["mode"],
                     "sources": res["sources"],
+                    "citations": res["citations"],
+                    "quiz_card": res["quiz_card"],
+                    "guided_state": res["guided_state"],
                     "verification": res["verification"],
                     "analysis": res["analysis"],
                     "kg_enrichment": res["kg_enrichment"],
@@ -1792,6 +2070,8 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 question = str(body.get("question") or "").strip()
                 show_reasoning = bool(body.get("show_reasoning", True))
                 history = body.get("history") if isinstance(body.get("history"), list) else None
+                mode = _normalize_mode(body.get("mode"))
+                guided_context = body.get("guided_context") if isinstance(body.get("guided_context"), dict) else None
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", "text/event-stream; charset=utf-8")
                 self.send_header("Cache-Control", "no-cache")
@@ -1806,21 +2086,24 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
 
                 if req_api_key:
                     # Stateless single-request HTTPS relay (key never persisted or logged)
-                    ctx = state.build_rag_prompt(question, history=history)
+                    ctx = state.build_rag_prompt(
+                        question, history=history, mode=mode, guided_context=guided_context
+                    )
                     base_url = str(body.get("llm_base_url") or _DEFAULT_LLM_BASE_URL)
                     model = str(body.get("llm_model") or _DEFAULT_LLM_MODEL)
                     t_llm = time.perf_counter()
                     emit("thought", {
                         "step": "analysis",
                         "title": f"学段与学科分析：{ctx['analysis']['stage']} · {ctx['analysis']['subject']}",
-                        "description": "自带 API Key 真实问答（单次 HTTPS 临时转发）",
+                        "description": f"自带 API Key 真实问答（{mode} 模式 · 单次 HTTPS 临时转发）",
                     })
                     emit("thought", {
                         "step": "retrieval",
                         "title": f"教材讲义检索完成（命中 {len(ctx['sources'])} 条证据）",
                         "description": "基于内置 475 篇本地教材讲义实时检索",
-                        "sources": [s["source"] for s in ctx["sources"]],
+                        "sources": [s.get("display_name") or "教材片段" for s in ctx["sources"]],
                     })
+                    full_answer = ""
                     try:
                         with _open_llm_stream(
                             base_url=base_url,
@@ -1845,7 +2128,15 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                                 if show_reasoning and delta.get("reasoning_content"):
                                     emit("reasoning_delta", {"content": str(delta["reasoning_content"])})
                                 if delta.get("content"):
-                                    emit("answer_delta", {"content": str(delta["content"])})
+                                    piece = str(delta["content"])
+                                    full_answer += piece
+                                    emit("answer_delta", {"content": piece})
+                        quiz_card = None
+                        if mode == "guided":
+                            full_answer, quiz_card = _extract_quiz_card(
+                                full_answer,
+                                default_kp_id=(ctx.get("guided_state") or {}).get("kp_id", ""),
+                            )
                         timings = dict(ctx["timings"])
                         timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
                         timings["total_ms"] = round(sum(timings.values()), 1)
@@ -1856,7 +2147,12 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                         })
                         emit("meta", {
                             "stage": ctx["stage"],
-                            "sources": ctx["sources"][:3],
+                            "mode": mode,
+                            "answer": full_answer,
+                            "sources": ctx["sources"],
+                            "citations": ctx["citations"],
+                            "quiz_card": quiz_card,
+                            "guided_state": ctx.get("guided_state"),
                             "verification": None,
                             "analysis": ctx["analysis"],
                             "kg_enrichment": ctx["kg_enrichment"],
@@ -1876,18 +2172,21 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                         emit("error", {"message": _redact_secret(f"真实问答转发失败：{llm_exc}", req_api_key)})
                     return
 
-                diag = state.try_diagnose(question)
-                if diag is not None:
-                    emit("thought", {
-                        "step": "analysis",
-                        "title": "识别为错题归因诊断（演示模式）",
-                        "description": f"定位学段：{diag['stage']}，已提取作答并执行错因归类",
-                    })
-                    emit("diagnosis", diag)
-                    emit("done", {})
-                    return
+                if mode == "direct":
+                    diag = state.try_diagnose(question)
+                    if diag is not None:
+                        emit("thought", {
+                            "step": "analysis",
+                            "title": "识别为错题归因诊断（演示模式）",
+                            "description": f"定位学段：{diag['stage']}，已提取作答并执行错因归类",
+                        })
+                        emit("diagnosis", diag)
+                        emit("done", {})
+                        return
 
-                res = state.build_demo_qa(question)
+                res = state.build_demo_qa(
+                    question, mode=mode, history=history, guided_context=guided_context
+                )
                 analysis = res["analysis"]
                 sources = res["sources"]
                 kg_info = res["kg_enrichment"]
@@ -1900,8 +2199,8 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 emit("thought", {
                     "step": "retrieval",
                     "title": f"教材讲义检索完成（命中 {len(sources)} 条证据）",
-                    "description": "基于内置 475 篇本地教材讲义实时检索",
-                    "sources": [s["source"] for s in sources],
+                    "description": "基于内置 475 篇本地教材讲义 BM25 实时检索",
+                    "sources": [s.get("display_name") or "教材片段" for s in sources],
                 })
                 if kg_info.get("entities") or kg_info.get("prerequisites"):
                     ent_names = "、".join(e["name"] for e in kg_info.get("entities", [])[:4])
@@ -1928,7 +2227,12 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 })
                 emit("meta", {
                     "stage": res["stage"],
+                    "mode": res["mode"],
+                    "answer": ans,
                     "sources": sources,
+                    "citations": res["citations"],
+                    "quiz_card": res["quiz_card"],
+                    "guided_state": res["guided_state"],
                     "verification": res["verification"],
                     "analysis": analysis,
                     "kg_enrichment": kg_info,
@@ -1980,7 +2284,9 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                         "因此返回离线演示闭环结果：\n\n" + res["answer"]
                     ),
                     "stage": res["stage"],
+                    "mode": res["mode"],
                     "sources": res["sources"],
+                    "citations": res["citations"],
                     "verification": res["verification"],
                     "analysis": res["analysis"],
                     "kg_enrichment": res["kg_enrichment"],
@@ -2038,10 +2344,12 @@ def main() -> None:
         except Exception as exc:
             print(f"[cloudrun_entry] Full server unavailable ({exc}); starting Demo Mode", file=sys.stderr)
 
+    profile = get_active_edition_profile()
     state = get_state()
     print(
         f"[cloudrun_entry] KAG-Pro Demo Mode listening on {host}:{port} "
-        f"(indexed {len(state.textbook_index.chunks)} textbook chunks, "
+        f"(edition={profile['profile_id']} [{profile['region']}], "
+        f"indexed {len(state.textbook_index.chunks)} textbook chunks, "
         f"{state.kg.entity_count()} KG entities)",
         flush=True,
     )

@@ -7,6 +7,7 @@ import { KnowledgeGraphView } from '../workspace/KnowledgeGraphView';
 import { MasteryReportView } from '../workspace/MasteryReportView';
 import { PapersFavoritesView } from '../workspace/PapersFavoritesView';
 import { Sidebar } from './Sidebar';
+import { CloudDemoBanner } from './CloudDemoBanner';
 import { SupportingPane } from './SupportingPane';
 import { TopBar } from './TopBar';
 
@@ -81,6 +82,7 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar latestInspectableMessage={latestInspectableMessage} />
+        <CloudDemoBanner />
 
         <main className="flex min-h-0 flex-1 overflow-hidden">
           {activeView === 'chat' ? (
