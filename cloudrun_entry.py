@@ -93,6 +93,7 @@ def _load_kag_demo_modules():
     paper_gen_mod = _load("kag_pro.core.paper_generator", _SRC_DIR / "kag_pro" / "core" / "paper_generator.py")
     src_meta_mod = _load("kag_pro.core.source_metadata", _SRC_DIR / "kag_pro" / "core" / "source_metadata.py")
     model_proxy_mod = _load("kag_pro.core.model_proxy", _SRC_DIR / "kag_pro" / "core" / "model_proxy.py")
+    intent_gate_mod = _load("kag_pro.core.intent_gate", _SRC_DIR / "kag_pro" / "core" / "intent_gate.py")
     kt_mod = _load("kag_pro.diagnosis.knowledge_tracing", _SRC_DIR / "kag_pro" / "diagnosis" / "knowledge_tracing.py")
     _load("kag_pro.kg.graph", _SRC_DIR / "kag_pro" / "kg" / "graph.py")
     kg_ext_mod = _load("kag_pro.kg.extractor", _SRC_DIR / "kag_pro" / "kg" / "extractor.py")
@@ -107,6 +108,8 @@ def _load_kag_demo_modules():
         src_meta_mod.resolve_source_display_metadata,
         model_proxy_mod.ModelProxyError,
         model_proxy_mod.fetch_openai_compatible_models,
+        intent_gate_mod.classify_query_intent,
+        intent_gate_mod.build_retrieval_query,
     )
 
 
@@ -121,6 +124,8 @@ def _load_kag_demo_modules():
     resolve_source_display_metadata,
     ModelProxyError,
     fetch_openai_compatible_models,
+    classify_query_intent,
+    build_retrieval_query,
 ) = _load_kag_demo_modules()
 
 DEMO_NOTICE = (
@@ -608,31 +613,41 @@ class DemoBackendState:
 
     def detect_stage_subject(self, question: str) -> dict:
         q = question or ""
-        subject = "数学"
+        subject = "通用"
         if any(k in q for k in ("物理", "牛顿", "受力", "电路", "串联", "并联", "电流", "电压", "电阻", "压强", "浮力", "磁场", "洛伦兹", "速度", "加速度", "6N")):
             subject = "物理"
-        elif any(k in q for k in ("化学", "平衡", "勒夏特列", "方程式", "电离", "水解", "pH", "催化剂", "酸碱")):
+        elif any(k in q for k in ("化学", "平衡", "勒夏特列", "方程式", "电离", "水解", "pH", "催化剂", "酸碱", "氧化", "还原")):
             subject = "化学"
         elif any(k in q for k in ("语文", "古诗", "文言", "修辞", "阅读")):
             subject = "语文"
-        elif any(k in q for k in ("英语", "时态", "从句", "被动语态")):
+        elif any(k in q for k in ("英语", "时态", "从句", "被动语态", "过去式", "翻译")):
             subject = "英语"
-        elif any(k in q for k in ("生物", "细胞", "光合", "基因", "遗传")):
+        elif any(k in q for k in ("生物", "细胞", "光合", "基因", "遗传", "核酸", "DNA", "RNA")):
             subject = "生物"
+        elif any(k in q for k in ("地理", "气候", "热力环流", "经纬", "洋流", "地形")):
+            subject = "地理"
+        elif any(k in q for k in ("历史", "朝代", "变法", "革命", "条约")):
+            subject = "历史"
+        elif any(k in q for k in ("数学", "方程", "函数", "导数", "极值", "微积分", "勾股", "因式", "三角", "几何", "概率", "数列", "盐水", "浓度", "分数", "小数", "周长", "面积")):
+            subject = "数学"
 
-        stage = "初中"
-        if any(k in q for k in ("高中", "导数", "极值", "微积分", "链式法则", "洛伦兹", "勒夏特列", "电离平衡", "电磁感应", "解析几何", "牛顿第二定律", "6N", "遗传信息", "核酸", "DNA", "RNA", "基因", "染色体", "有丝分裂", "减数分裂")):
+        stage = "通用"
+        if any(k in q for k in ("高中", "导数", "极值", "微积分", "链式法则", "洛伦兹", "勒夏特列", "电离平衡", "电磁感应", "解析几何", "牛顿第二定律", "6N", "遗传信息", "核酸", "DNA", "RNA", "基因", "染色体", "有丝分裂", "减数分裂", "热力环流")):
             stage = "高中"
         elif any(k in q for k in ("小学", "分数", "小数", "周长", "四则运算", "拼音", "盐水", "浓度")):
             stage = "小学"
+        elif any(k in q for k in ("初中", "一元二次", "二次函数", "勾股", "全等", "因式分解", "欧姆", "串联", "并联", "浮力", "压强", "化学方程式", "配平", "过去式")):
+            stage = "初中"
         elif any(k in q for k in ("大学", "线性代数", "数据结构", "操作系统")):
-            stage = "大学"
+            stage = "高中"
 
+        km = "" if (stage == "通用" and subject == "通用") else f"{'' if stage == '通用' else stage}{'' if subject == '通用' else subject}"
         return {
             "stage": stage,
             "subject": subject,
-            "knowledge_module": f"{stage}{subject}",
-            "reason": "演示模式关键词与学科规则识别",
+            "knowledge_module": km,
+            "intent": "study",
+            "reason": "当前问题关键词与学科规则识别",
         }
 
     def build_kg_enrichment(self, question: str) -> dict:
@@ -1082,10 +1097,11 @@ class DemoBackendState:
         t0 = time.perf_counter()
         analysis = self.detect_stage_subject(question)
         t1 = time.perf_counter()
-        sources = self.textbook_index.search(question, top_k=5)
+        retrieval_query = build_retrieval_query(question, history)
+        sources = self.textbook_index.search(retrieval_query, top_k=5)
         citations = _build_citations_from_sources(sources)
         t2 = time.perf_counter()
-        kg_enrichment = self.build_kg_enrichment(question)
+        kg_enrichment = self.build_kg_enrichment(retrieval_query)
         t3 = time.perf_counter()
 
         kp_default = (
@@ -2004,6 +2020,32 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                     self._send_json(401, {"detail": missing_key_msg})
                     return
 
+                intent_res = classify_query_intent(question)
+                if not intent_res.is_study:
+                    self._send_json(200, {
+                        "question": question,
+                        "answer": intent_res.reply,
+                        "stage": "通用",
+                        "mode": mode,
+                        "sources": [],
+                        "citations": [],
+                        "quiz_card": None,
+                        "guided_state": None,
+                        "verification": None,
+                        "analysis": {
+                            "stage": "通用",
+                            "subject": "通用",
+                            "knowledge_module": "",
+                            "intent": intent_res.intent,
+                            "reason": "非学科检索意图，已直接回复并引导学习",
+                        },
+                        "kg_enrichment": {},
+                        "is_diagnosis": False,
+                        "diagnosis_info": None,
+                        "timings": {"total_ms": 1.0},
+                    })
+                    return
+
                 ctx = state.build_rag_prompt(
                     question, history=history, mode=mode, guided_context=guided_context
                 )
@@ -2091,6 +2133,34 @@ class DemoRequestHandler(BaseHTTPRequestHandler):
                 def emit(event_type: str, data: dict) -> None:
                     self.wfile.write(_sse_bytes(event_type, data))
                     self.wfile.flush()
+
+                # Pre-retrieval intent gate (greeting / chitchat / system meta)
+                intent_res = classify_query_intent(question)
+                if not intent_res.is_study:
+                    emit("answer_delta", {"content": intent_res.reply})
+                    emit("meta", {
+                        "stage": "通用",
+                        "mode": mode,
+                        "answer": intent_res.reply,
+                        "sources": [],
+                        "citations": [],
+                        "quiz_card": None,
+                        "guided_state": None,
+                        "verification": None,
+                        "analysis": {
+                            "stage": "通用",
+                            "subject": "通用",
+                            "knowledge_module": "",
+                            "intent": intent_res.intent,
+                            "reason": "非学科检索意图，已直接回复并引导学习",
+                        },
+                        "kg_enrichment": {},
+                        "timings": {"total_ms": 1.0},
+                        "cache_hit": False,
+                        "clarification": False,
+                    })
+                    emit("done", {})
+                    return
 
                 # Stateless single-request HTTPS relay (key never persisted or logged)
                 ctx = state.build_rag_prompt(
