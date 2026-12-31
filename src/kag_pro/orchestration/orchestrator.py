@@ -21,6 +21,7 @@ from kag_pro.core.generator import (
     infer_guided_state,
     normalize_tutor_mode,
 )
+from kag_pro.core.intent_gate import build_retrieval_query, classify_query_intent
 from kag_pro.core.registry import PluginRegistry
 from kag_pro.core.source_metadata import resolve_source_display_metadata
 from kag_pro.core.types import DiagnosisResult, QueryResult
@@ -201,39 +202,57 @@ class EducationOrchestrator:
         timings: dict[str, float] = {}
         t_total = time.perf_counter()
 
-        # Step 1: Stage and subject detection
+        # Step 0: Pre-retrieval intent gate (greeting / chitchat / system meta)
+        intent_res = classify_query_intent(question)
+        if not intent_res.is_study:
+            analysis = {
+                "stage": "通用",
+                "subject": "通用",
+                "knowledge_module": "",
+                "intent": intent_res.intent,
+                "reason": "非学科检索意图，已直接回复并引导学习",
+            }
+            bus.publish(Events.ANSWER_GENERATED, {
+                "question": question, "answer": intent_res.reply, "sources": [],
+                "mode": resolved_mode, "citations": [],
+            })
+            return QueryResult(
+                question=question,
+                answer=intent_res.reply,
+                stage="通用",
+                sources=[],
+                analysis=analysis,
+                kg_enrichment={},
+                verification=None,
+                clarification=False,
+                cache_hit=False,
+                timings=self._finish_timings(timings, t_total),
+                mode=resolved_mode,
+                citations=[],
+                quiz_card=None,
+                guided_state=None,
+            )
+
+        # Step 1: Stage and subject detection (current question only, never history)
         t0 = time.perf_counter()
         detector = self._registry.resolve("stage-detector")
         generator = self._registry.resolve("generator") if self._registry.has("generator") else None
-        analysis = detector.analyze(question, generator=generator)
-        stage = analysis.get("stage", "初中")
-        # Normalize stage names (reuse _normalize_stage to avoid duplication)
-        stage = self._normalize_stage(analysis.get("stage", "初中"))
-        subject = analysis.get("subject", "unknown")
+        raw_analysis = detector.analyze(question, generator=generator)
+        analysis = dict(raw_analysis) if isinstance(raw_analysis, dict) else {}
+        stage = self._normalize_stage(analysis.get("stage", ""))
+        subject = analysis.get("subject") or "通用"
+        analysis["stage"] = stage
+        analysis["subject"] = subject
+        analysis["intent"] = "study"
         bus.publish(Events.STAGE_DETECTED, {
             "question": question, "stage": stage,
             "subject": subject, "analysis": analysis,
         })
         timings["analysis_ms"] = round((time.perf_counter() - t0) * 1000, 1)
 
-        # Step 2: Retrieval (KG-enhanced or plain vector)
-        t0 = time.perf_counter()
-        enrichment = {}
-        if self._registry.has("kg-retriever"):
-            kg_ret = self._registry.resolve("kg-retriever")
-            hits = kg_ret.retrieve(question)
-            timings["retrieval_ms"] = round((time.perf_counter() - t0) * 1000, 1)
-            t1 = time.perf_counter()
-            enrichment = kg_ret.get_enrichment(question)
-            timings["kg_ms"] = round((time.perf_counter() - t1) * 1000, 1)
-        else:
-            retriever = self._registry.resolve("retriever")
-            # Map Chinese stage names to enum values
-            stage_map = {"小学": "primary", "初中": "middle", "高中": "high"}
-            stage_enum_val = stage_map.get(stage, "middle")
-            hits = retriever.retrieve(question, stage=stage_enum_val, subject=subject)
-            timings["retrieval_ms"] = round((time.perf_counter() - t0) * 1000, 1)
-            timings["kg_ms"] = 0.0
+        # Step 2: Retrieval (enrich query with prior study question only for referential follow-ups)
+        retrieval_query = build_retrieval_query(question, history)
+        enrichment, hits = self._retrieve(retrieval_query, stage, subject, timings)
 
         if not hits:
             bus.publish(Events.RETRIEVAL_EMPTY, {"question": question})
@@ -569,16 +588,49 @@ class EducationOrchestrator:
         timings: dict[str, float] = {}
         t_total = time.perf_counter()
 
-        # Step 1: Stage detection
+        # Step 0: Pre-retrieval intent gate (greeting / chitchat / system meta)
+        intent_res = classify_query_intent(question)
+        if not intent_res.is_study:
+            analysis = {
+                "stage": "通用",
+                "subject": "通用",
+                "knowledge_module": "",
+                "intent": intent_res.intent,
+                "reason": "非学科检索意图，已直接回复并引导学习",
+            }
+            yield {"type": "answer_delta", "data": {"content": intent_res.reply}}
+            yield {"type": "meta", "data": {
+                "stage": "通用",
+                "sources": [],
+                "citations": [],
+                "mode": resolved_mode,
+                "quiz_card": None,
+                "guided_state": None,
+                "verification": None,
+                "analysis": analysis,
+                "kg_enrichment": {},
+                "answer": intent_res.reply,
+                "clarification": False,
+                "cache_hit": False,
+                "timings": self._finish_timings(timings, t_total),
+            }}
+            yield {"type": "done", "data": {}}
+            return
+
+        # Step 1: Stage detection (current question only, never history)
         t0 = time.perf_counter()
         detector = self._registry.resolve("stage-detector")
         gen = (
             self._registry.resolve("generator")
             if self._registry.has("generator") else None
         )
-        analysis = detector.analyze(question, generator=gen)
-        stage = self._normalize_stage(analysis.get("stage", "初中"))
-        subject = analysis.get("subject", "unknown")
+        raw_analysis = detector.analyze(question, generator=gen)
+        analysis = dict(raw_analysis) if isinstance(raw_analysis, dict) else {}
+        stage = self._normalize_stage(analysis.get("stage", ""))
+        subject = analysis.get("subject") or "通用"
+        analysis["stage"] = stage
+        analysis["subject"] = subject
+        analysis["intent"] = "study"
         timings["analysis_ms"] = round((time.perf_counter() - t0) * 1000, 1)
         yield {"type": "thought", "data": {
             "step": "analysis", "title": "问题分析",
@@ -586,8 +638,9 @@ class EducationOrchestrator:
             "detail": analysis.get("reason", ""),
         }}
 
-        # Step 2: Retrieval
-        enrichment, hits = self._retrieve(question, stage, subject, timings)
+        # Step 2: Retrieval (enrich query with prior study question only for referential follow-ups)
+        retrieval_query = build_retrieval_query(question, history)
+        enrichment, hits = self._retrieve(retrieval_query, stage, subject, timings)
         sources = self._format_sources(hits)
         citations = build_citations(hits)
         guided_state = (
@@ -823,15 +876,23 @@ class EducationOrchestrator:
 
     @staticmethod
     def _normalize_stage(raw_stage: str) -> str:
-        """Normalize stage names to 小学/初中/高中."""
+        """Normalize stage names to 小学/初中/高中/通用 (uncertain -> 通用)."""
         # Centralized normalization logic (used in both query() and query_stream())
         if not raw_stage:
-            return "初中"  # Default to middle school if empty
-        if "小学" in raw_stage:
+            return "通用"
+        text = str(raw_stage).strip()
+        if not text or any(
+            tok in text.lower()
+            for tok in ("通用", "未知", "不确定", "unknown", "general")
+        ):
+            return "通用"
+        if "小学" in text:
             return "小学"
-        if "高中" in raw_stage or "大学" in raw_stage:
+        if "高中" in text or "大学" in text:
             return "高中"
-        return "初中"
+        if "初中" in text or "中学" in text:
+            return "初中"
+        return "通用"
 
     @staticmethod
     def _build_analysis_desc(
@@ -839,7 +900,7 @@ class EducationOrchestrator:
     ) -> str:
         """Build human-readable description for the analysis thought step."""
         parts = [f"学段: {stage}"]
-        if subject and subject != "unknown":
+        if subject and subject not in ("unknown", "通用"):
             parts.append(f"学科: {subject}")
         km = analysis.get("knowledge_module", "")
         if km:
@@ -873,9 +934,12 @@ class EducationOrchestrator:
         else:
             retriever = self._registry.resolve("retriever")
             stage_map = {"小学": "primary", "初中": "middle", "高中": "high"}
-            stage_enum_val = stage_map.get(stage, "middle")
+            stage_enum_val = stage_map.get(stage)
+            effective_subject = (
+                "unknown" if subject in ("", "unknown", "通用") else subject
+            )
             hits = retriever.retrieve(
-                question, stage=stage_enum_val, subject=subject,
+                question, stage=stage_enum_val, subject=effective_subject,
             )
             timings["retrieval_ms"] = round((time.perf_counter() - t0) * 1000, 1)
             timings["kg_ms"] = 0.0

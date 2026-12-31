@@ -141,6 +141,7 @@ export interface QueryAnalysis {
   stage?: string;
   subject?: string;
   knowledge_module?: string;
+  intent?: 'study' | 'greeting' | 'chitchat' | 'meta' | string;
   reason?: string;
   [key: string]: unknown;
 }

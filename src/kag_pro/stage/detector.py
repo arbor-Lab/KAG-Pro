@@ -115,18 +115,35 @@ class StageDetector:
 
     @classmethod
     def analyze(cls, question: str, generator=None) -> dict:
-        """Full analysis: return knowledge module + stage + confidence."""
+        """Full analysis: return knowledge module + stage + subject for current question only.
+
+        Never inherits previous turns; defaults to '通用' when uncertain.
+        """
+        from kag_pro.core.intent_gate import (
+            has_explicit_subject_or_stage,
+            is_referential_followup,
+        )
+
+        # Short referential follow-ups without explicit subject/stage cues should not be guessed
+        if is_referential_followup(question) and not has_explicit_subject_or_stage(question):
+            return {
+                "knowledge_module": "",
+                "stage": "通用",
+                "subject": "通用",
+                "reason": "当前问题为依赖上文的指代追问，未包含明确学段学科信息",
+            }
+
         from kag_pro.core.generator import Generator
         gen = generator or Generator()
 
-        prompt = f"""分析下面这道题目考察的知识模块，然后判断它属于哪个学段。
+        prompt = f"""仅根据下面当前问题本身分析它考察的知识模块、所属学段与学科。不要凭空猜测；如果当前问题信息不足、属于指代追问（如“那第二步呢”）或无法确定学段/学科，请如实填写“通用”。
 
-题目：{question[:300]}
+当前问题：{question[:300]}
 
 回答格式：
-知识模块：<具体知识点名称>
-学段：<小学/初中/高中/大学>
-学科：<数学/物理/化学/生物/语文/英语/历史/地理/计算机>
+知识模块：<具体知识点名称，不确定可留空>
+学段：<小学/初中/高中/大学/通用>
+学科：<数学/物理/化学/生物/语文/英语/历史/地理/政治/科学/信息/计算机/通用>
 原因：<一句话>"""
 
         try:
@@ -134,21 +151,28 @@ class StageDetector:
                 system="你是一位教育分析专家。", user=prompt, temperature=0, max_tokens=100
             )
 
-            result = {"knowledge_module": "", "stage": "初中", "subject": "unknown", "reason": ""}
+            result = {"knowledge_module": "", "stage": "通用", "subject": "通用", "reason": ""}
             for line in text.split("\n"):
                 line = line.strip()
-                if "知识模块" in line or "知识模块" in line:
-                    result["knowledge_module"] = line.split("：", 1)[-1].split(":", 1)[-1].strip()
-                elif "学段" in line:
-                    s = line.split("：", 1)[-1].split(":", 1)[-1].strip()
-                    result["stage"] = s
-                elif "学科" in line:
-                    result["subject"] = line.split("：", 1)[-1].split(":", 1)[-1].strip()
-                elif "原因" in line:
-                    result["reason"] = line.split("：", 1)[-1].split(":", 1)[-1].strip()
+                if "：" not in line and ":" not in line:
+                    continue
+                val = line.split("：", 1)[-1].split(":", 1)[-1].strip()
+                if line.startswith("知识模块") or "知识模块：" in line or "知识模块:" in line:
+                    result["knowledge_module"] = val
+                elif line.startswith("学段") or "学段：" in line or "学段:" in line:
+                    if any(tok in val for tok in ("通用", "未知", "不确定", "无")):
+                        result["stage"] = "通用"
+                    elif any(tok in val for tok in ("小学", "初中", "中学", "高中", "大学")):
+                        result["stage"] = val
+                    else:
+                        result["stage"] = "通用"
+                elif line.startswith("学科") or "学科：" in line or "学科:" in line:
+                    result["subject"] = val or "通用"
+                elif line.startswith("原因") or "原因：" in line or "原因:" in line:
+                    result["reason"] = val
             return result
         except Exception:
-            return {"knowledge_module": "", "stage": "初中", "subject": "unknown", "reason": ""}
+            return {"knowledge_module": "", "stage": "通用", "subject": "通用", "reason": ""}
 
     @classmethod
     def get_stage_name(cls, stage: EducationStage) -> str:
