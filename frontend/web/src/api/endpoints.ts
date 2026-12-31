@@ -30,10 +30,21 @@ import { streamQuery } from './stream';
 import { getApiSettings } from '../utils/apiSettings';
 
 export const api = {
-  // Health
+  // Health & Model Discovery
   health: () => apiFetch<{ status: string }>('/api/health'),
   healthProbe: () => apiFetch<{ status: string }>('/health'),
   healthV2: () => apiFetch<HealthV2Response>('/api/v2/health'),
+  listModels: (params: { baseUrl: string; apiKey?: string }) => {
+    const headers: Record<string, string> = {};
+    if (params.apiKey?.trim()) {
+      headers['X-LLM-API-Key'] = params.apiKey.trim();
+    }
+    return apiFetch<{ models: string[] }>('/api/models', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ base_url: params.baseUrl }),
+    });
+  },
 
   // Core Query & Streaming
   query: (req: QueryRequest) => {

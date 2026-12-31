@@ -1,5 +1,15 @@
-import { useEffect, useState } from 'react';
-import { CheckCircle2, KeyRound, ShieldCheck, Trash2, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  KeyRound,
+  Loader2,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { api } from '../../api/endpoints';
 import { useApiConfigStatus } from '../../hooks/useApiConfigStatus';
 import { useUiStore } from '../../stores/uiStore';
 import {
@@ -11,7 +21,7 @@ import {
 
 /**
  * Global Settings modal opened from the bottom-left Sidebar entry.
- * Manages user-supplied API Key, Base URL, and Model Name in browser sessionStorage only.
+ * Manages user-supplied API Key, Base URL, and fetched Model selector in browser sessionStorage only.
  */
 export function SettingsModal() {
   const settingsOpen = useUiStore((s) => s.settingsOpen);
@@ -24,18 +34,125 @@ export function SettingsModal() {
   const [keyInput, setKeyInput] = useState('');
   const [baseUrlInput, setBaseUrlInput] = useState(settings.baseUrl);
   const [modelInput, setModelInput] = useState(settings.model);
+  const [models, setModels] = useState<string[]>([]);
+  const [modelsLoading, setModelsLoading] = useState(false);
+  const [modelsError, setModelsError] = useState<string | null>(null);
+  const [manualModelMode, setManualModelMode] = useState(false);
   const [feedback, setFeedback] = useState<{
     kind: 'ok' | 'err';
     text: string;
   } | null>(null);
 
+  const fetchSeqRef = useRef(0);
+  const wasOpenRef = useRef(false);
+
+  const fetchModels = useCallback(
+    async (opts: {
+      baseUrl: string;
+      apiKey: string;
+      preferredModel: string;
+      silentIfUnconfigured?: boolean;
+    }) => {
+      const cleanBase = opts.baseUrl.trim() || DEFAULT_API_BASE_URL;
+      const effectiveKey = opts.apiKey.trim();
+
+      if (!effectiveKey && !serverApiConfigured) {
+        if (!opts.silentIfUnconfigured) {
+          setModelsError('请先填写 API Key 后再获取模型列表。');
+        }
+        return;
+      }
+      if (!/^https:\/\/[^\s]+$/i.test(cleanBase)) {
+        if (!opts.silentIfUnconfigured) {
+          setModelsError('接口地址需以 https:// 开头。');
+        }
+        return;
+      }
+
+      const seq = ++fetchSeqRef.current;
+      setModelsLoading(true);
+      setModelsError(null);
+
+      try {
+        const res = await api.listModels({
+          baseUrl: cleanBase,
+          apiKey: effectiveKey || undefined,
+        });
+        if (seq !== fetchSeqRef.current) return;
+
+        const fetched = Array.isArray(res?.models)
+          ? res.models.map((m) => String(m).trim()).filter(Boolean)
+          : [];
+
+        if (fetched.length === 0) {
+          setModels([]);
+          setModelsError('接口未返回可用模型，可切换手动输入。');
+          return;
+        }
+
+        setModels(fetched);
+        setManualModelMode(false);
+        setModelInput((current) => {
+          const candidate = (current || opts.preferredModel || '').trim();
+          if (candidate && fetched.includes(candidate)) {
+            return candidate;
+          }
+          if (opts.preferredModel && fetched.includes(opts.preferredModel)) {
+            return opts.preferredModel;
+          }
+          return fetched[0];
+        });
+      } catch (err) {
+        if (seq !== fetchSeqRef.current) return;
+        const msg =
+          err instanceof Error && err.message
+            ? err.message
+            : '获取模型列表失败，请检查 API Key 与接口地址或切换手动输入。';
+        setModelsError(msg);
+      } finally {
+        if (seq === fetchSeqRef.current) {
+          setModelsLoading(false);
+        }
+      }
+    },
+    [serverApiConfigured],
+  );
+
   useEffect(() => {
-    if (!settingsOpen) return;
+    if (!settingsOpen) {
+      wasOpenRef.current = false;
+      fetchSeqRef.current += 1;
+      setModelsLoading(false);
+      return;
+    }
+
+    if (wasOpenRef.current) {
+      return;
+    }
+    wasOpenRef.current = true;
+
     setKeyInput('');
     setBaseUrlInput(settings.baseUrl);
     setModelInput(settings.model);
     setFeedback(null);
-  }, [settingsOpen, settings.baseUrl, settings.model]);
+    setModelsError(null);
+
+    if (settings.apiKey || serverApiConfigured) {
+      void fetchModels({
+        baseUrl: settings.baseUrl,
+        apiKey: settings.apiKey,
+        preferredModel: settings.model,
+        silentIfUnconfigured: true,
+      });
+    }
+  }, [
+    settingsOpen,
+    settings.apiKey,
+    settings.baseUrl,
+    settings.model,
+    serverApiConfigured,
+    fetchModels,
+  ]);
 
   useEffect(() => {
     if (!settingsOpen) return;
@@ -66,7 +183,7 @@ export function SettingsModal() {
       return;
     }
 
-    const cleanModel = modelInput.trim() || DEFAULT_API_MODEL;
+    const cleanModel = modelInput.trim() || models[0] || DEFAULT_API_MODEL;
     saveApiSettings({
       apiKey: effectiveKey,
       baseUrl: cleanBase,
@@ -87,6 +204,8 @@ export function SettingsModal() {
   const handleClear = () => {
     clearApiKey();
     setKeyInput('');
+    setModels([]);
+    setModelsError(null);
     setFeedback({
       kind: 'ok',
       text: serverApiConfigured
@@ -94,6 +213,14 @@ export function SettingsModal() {
         : '已清除 API Key。重新填写后方可继续提问。',
     });
   };
+
+  const selectOptions = models.length > 0 ? models : [];
+  const selectedDropdownValue =
+    selectOptions.length > 0
+      ? selectOptions.includes(modelInput)
+        ? modelInput
+        : selectOptions[0]
+      : modelInput;
 
   return (
     <div
@@ -178,7 +305,7 @@ export function SettingsModal() {
             <div className="min-w-0 flex-1">
               {needsApiKey ? (
                 <span>
-                  尚未配置 API Key。请填写你的 API Key、接口地址和模型名称，保存后即可开始提问。
+                  尚未配置 API Key。请填写你的 API Key、接口地址并获取选择模型，保存后即可开始提问。
                 </span>
               ) : hasUserKey ? (
                 <span>
@@ -248,29 +375,130 @@ export function SettingsModal() {
             />
           </label>
 
-          {/* Model */}
-          <label className="block space-y-1.5">
-            <span
-              className="block text-[12.5px] font-medium"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              模型名称（Model）
-            </span>
-            <input
-              type="text"
-              value={modelInput}
-              onChange={(e) => setModelInput(e.target.value)}
-              autoComplete="off"
-              spellCheck={false}
-              placeholder={DEFAULT_API_MODEL}
-              className="w-full rounded-[var(--radius-md)] border px-3 py-2 text-[13.5px] outline-none transition-colors focus:border-[var(--accent-primary)] placeholder:text-[var(--text-tertiary)]"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-default)',
-                color: 'var(--text-primary)',
-              }}
-            />
-          </label>
+          {/* Model selector (fetched dropdown + manual input fallback) */}
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor="settings-model-field"
+                className="text-[12.5px] font-medium"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                模型名称（Model）
+              </label>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={modelsLoading}
+                  onClick={() =>
+                    void fetchModels({
+                      baseUrl: baseUrlInput,
+                      apiKey: keyInput.trim() || settings.apiKey,
+                      preferredModel: modelInput || settings.model,
+                    })
+                  }
+                  className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-[12px] font-medium transition-colors hover:bg-[var(--bg-surface-hover)] disabled:opacity-60"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--accent-border)',
+                    color: 'var(--accent-primary)',
+                  }}
+                >
+                  {modelsLoading ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <RefreshCw className="h-3.5 w-3.5" />
+                  )}
+                  <span>{modelsLoading ? '获取中…' : '获取模型'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setManualModelMode((v) => !v)}
+                  className="text-[12px] font-medium underline-offset-2 hover:underline"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {manualModelMode ? '从列表选择' : '手动输入'}
+                </button>
+              </div>
+            </div>
+
+            {manualModelMode ? (
+              <input
+                id="settings-model-field"
+                type="text"
+                value={modelInput}
+                onChange={(e) => setModelInput(e.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={DEFAULT_API_MODEL}
+                className="w-full rounded-[var(--radius-md)] border px-3 py-2 text-[13.5px] outline-none transition-colors focus:border-[var(--accent-primary)] placeholder:text-[var(--text-tertiary)]"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-default)',
+                  color: 'var(--text-primary)',
+                }}
+              />
+            ) : (
+              <select
+                id="settings-model-field"
+                aria-label="模型名称"
+                value={selectedDropdownValue}
+                onChange={(e) => setModelInput(e.target.value)}
+                disabled={modelsLoading}
+                className="w-full rounded-[var(--radius-md)] border px-3 py-2 text-[13.5px] outline-none transition-colors focus:border-[var(--accent-primary)] disabled:opacity-60"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-default)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                {selectOptions.length > 0 ? (
+                  selectOptions.map((modelId) => (
+                    <option key={modelId} value={modelId}>
+                      {modelId}
+                    </option>
+                  ))
+                ) : (
+                  <option value={modelInput || DEFAULT_API_MODEL}>
+                    {modelInput || DEFAULT_API_MODEL}（点击「获取模型」加载可选列表）
+                  </option>
+                )}
+              </select>
+            )}
+
+            {modelsError ? (
+              <div
+                role="alert"
+                className="flex flex-wrap items-start justify-between gap-2 rounded-[var(--radius-sm)] border px-2.5 py-2 text-[12px]"
+                style={{
+                  backgroundColor: 'var(--status-danger-soft)',
+                  borderColor: 'var(--status-danger-border)',
+                  color: 'var(--status-danger)',
+                }}
+              >
+                <span className="flex min-w-0 flex-1 items-start gap-1.5">
+                  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{modelsError}</span>
+                </span>
+                {!manualModelMode ? (
+                  <button
+                    type="button"
+                    onClick={() => setManualModelMode(true)}
+                    className="shrink-0 font-semibold underline underline-offset-2"
+                  >
+                    改为手动输入
+                  </button>
+                ) : null}
+              </div>
+            ) : selectOptions.length > 0 && !manualModelMode ? (
+              <p
+                className="text-[11.5px]"
+                style={{ color: 'var(--text-tertiary)' }}
+              >
+                已获取 {selectOptions.length} 个可用模型。
+              </p>
+            ) : null}
+          </div>
 
           {/* Privacy & Edition info */}
           <div
