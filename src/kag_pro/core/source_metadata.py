@@ -1,12 +1,15 @@
-"""Centralized textbook source metadata manifest loader and fallback resolver.
+"""Centralized textbook source metadata manifest loader, region profile resolver,
+and fallback display formatter.
 
-Manifest (`src/kag_pro/data/textbooks/source_metadata_manifest.json`) is the
-single source of truth mapping internal corpus IDs (e.g. `gen_hig_bio_02.txt`)
-to user-facing display metadata (`stage`, `subject`, `edition`,
-`knowledge_point`, `display_name`).
-
-Internal IDs remain unchanged in retrieval/indexing logic while user-visible
-metadata never exposes raw filenames or fabricated chapter/page numbers.
+Architecture:
+- Region-specific textbook editions live exclusively in replaceable profile JSON
+  files under `src/kag_pro/data/textbooks/edition_profiles/` (default:
+  `zhejiang_wenzhou.json`), never hardcoded in generator/runtime logic.
+- Corpus-derived fields (`source_id`, `stage`, `subject`, `knowledge_point`) are
+  region-independent; `edition` and `display_name` in
+  `source_metadata_manifest.json` are derived from the selected region profile.
+- Internal IDs remain unchanged in retrieval/indexing logic while user-visible
+  metadata never exposes raw filenames or fabricated chapter/page numbers.
 """
 
 from __future__ import annotations
@@ -20,41 +23,9 @@ from typing import Any
 DEFAULT_TEXTBOOKS_DIR = (
     Path(__file__).resolve().parent.parent / "data" / "textbooks"
 )
+DEFAULT_PROFILES_DIR = DEFAULT_TEXTBOOKS_DIR / "edition_profiles"
+DEFAULT_EDITION_PROFILE = "zhejiang_wenzhou"
 DEFAULT_MANIFEST_PATH = DEFAULT_TEXTBOOKS_DIR / "source_metadata_manifest.json"
-
-# Single source of truth for Zhejiang Wenzhou K-12 textbook editions (Stage x Subject -> Edition)
-WENZHOU_TEXTBOOK_EDITIONS: dict[str, dict[str, str]] = {
-    "小学": {
-        "语文": "统编版",
-        "道德与法治": "统编版",
-        "数学": "人教版",
-        "英语": "人教版（PEP）",
-        "科学": "教科版",
-    },
-    "初中": {
-        "语文": "统编版",
-        "道德与法治": "统编版",
-        "历史": "统编版",
-        "数学": "浙教版",
-        "科学": "浙教版",
-        "英语": "外研版",
-        "历史与社会": "人教版",
-        "地理": "人教版",
-    },
-    "高中": {
-        "语文": "统编版",
-        "思想政治": "统编版",
-        "历史": "统编版",
-        "数学": "人教A版",
-        "英语": "人教版（2019新版）",
-        "物理": "人教版",
-        "化学": "苏教版",
-        "生物": "浙科版",
-        "地理": "湘教版",
-        "信息技术": "浙教版",
-        "通用技术": "苏教版",
-    },
-}
 
 _STAGE_CODE_MAP: dict[str, str] = {
     "ele": "小学",
@@ -178,13 +149,101 @@ def normalize_subject(raw: str | None, stage: str = "") -> str:
     return code_map.get(lower, "")
 
 
-def lookup_wenzhou_edition(stage: str, subject: str) -> str | None:
-    """Look up Wenzhou edition for (stage, subject); returns None if unmapped."""
+def _resolve_profile_path(
+    profile: str | Path | None = None,
+    profiles_dir: Path = DEFAULT_PROFILES_DIR,
+) -> Path:
+    """Resolve a profile name (e.g. `zhejiang_wenzhou`) or explicit file path."""
+    if profile is None:
+        return profiles_dir / f"{DEFAULT_EDITION_PROFILE}.json"
+    candidate = Path(profile)
+    if candidate.is_file():
+        return candidate
+    name = str(profile).strip()
+    if name.endswith(".json"):
+        direct = profiles_dir / name
+        if direct.is_file():
+            return direct
+        return candidate
+    return profiles_dir / f"{name}.json"
+
+
+def load_edition_profile(
+    profile: str | Path | None = None,
+    *,
+    profiles_dir: Path = DEFAULT_PROFILES_DIR,
+    _seen: set[Path] | None = None,
+) -> dict[str, Any]:
+    """Load a region textbook edition profile JSON, resolving optional `extends`.
+
+    To switch regions, supply either a profile name inside `edition_profiles/`
+    or a path to a JSON file. A child profile may specify `"extends"` to inherit
+    a base profile and override only the differing `(stage, subject)` editions
+    (setting an edition to `null` removes it for that region).
+    """
+    path = _resolve_profile_path(profile, profiles_dir=profiles_dir).resolve()
+    seen = set(_seen or ())
+    if path in seen:
+        raise ValueError(f"Circular edition profile inheritance detected: {path}")
+    if not path.is_file():
+        raise FileNotFoundError(f"Edition profile not found: {path}")
+    seen.add(path)
+
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"Edition profile must be a JSON object: {path}")
+
+    merged_editions: dict[str, dict[str, str]] = {}
+    base_ref = raw.get("extends")
+    if base_ref:
+        base_profile = load_edition_profile(
+            base_ref, profiles_dir=profiles_dir, _seen=seen
+        )
+        for st, subj_map in (base_profile.get("editions") or {}).items():
+            if isinstance(subj_map, dict):
+                merged_editions[st] = dict(subj_map)
+
+    own_editions = raw.get("editions")
+    if not isinstance(own_editions, dict):
+        raise ValueError(f"Edition profile missing 'editions' mapping: {path}")
+
+    for stage_key, subj_map in own_editions.items():
+        if not isinstance(subj_map, dict):
+            continue
+        stage_bucket = merged_editions.setdefault(str(stage_key), {})
+        for subj_key, edition_val in subj_map.items():
+            if edition_val is None or str(edition_val).strip() == "":
+                stage_bucket.pop(str(subj_key), None)
+            else:
+                stage_bucket[str(subj_key)] = str(edition_val).strip()
+
+    profile_id = str(raw.get("profile_id") or path.stem).strip()
+    region = str(raw.get("region") or profile_id).strip()
+    return {
+        "profile_id": profile_id,
+        "region": region,
+        "editions": merged_editions,
+    }
+
+
+def lookup_edition_in_profile(
+    stage: str,
+    subject: str,
+    edition_profile: dict[str, Any],
+) -> str | None:
+    """Look up textbook edition for `(stage, subject)` in a loaded region profile."""
     norm_stage = normalize_stage(stage)
     norm_subj = normalize_subject(subject, norm_stage)
     if not norm_stage or not norm_subj:
         return None
-    return WENZHOU_TEXTBOOK_EDITIONS.get(norm_stage, {}).get(norm_subj)
+    editions = edition_profile.get("editions") if isinstance(edition_profile, dict) else None
+    if not isinstance(editions, dict):
+        return None
+    stage_map = editions.get(norm_stage)
+    if not isinstance(stage_map, dict):
+        return None
+    val = stage_map.get(norm_subj)
+    return str(val).strip() if val else None
 
 
 def format_display_name(
@@ -251,13 +310,23 @@ def _infer_stage_subject_from_source_id(source_id: str) -> tuple[str, str]:
     return stage, subject
 
 
-def extract_manifest_entry_from_file(file_path: Path) -> dict[str, Any]:
+def extract_manifest_entry_from_file(
+    file_path: Path,
+    edition_profile: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Deterministically extract a manifest entry from a corpus `.txt` file.
 
-    Uses only filename patterns and the file's header/first non-empty line.
-    Never fabricates chapter numbers, page numbers, or book volumes.
-    Marks `needs_manual_review = True` if knowledge_point cannot be extracted.
+    Region-independent fields (`source_id`, `stage`, `subject`,
+    `knowledge_point`, `needs_manual_review`) come purely from the corpus file.
+    `edition` and `display_name` are resolved from `edition_profile` (defaulting
+    to `zhejiang_wenzhou`). Never fabricates chapter/page/volume numbers.
     """
+    profile_data = (
+        edition_profile
+        if edition_profile is not None
+        else load_edition_profile(DEFAULT_EDITION_PROFILE)
+    )
+
     source_id = file_path.name
     stage, subject = _infer_stage_subject_from_source_id(source_id)
     knowledge_point = ""
@@ -281,7 +350,6 @@ def extract_manifest_entry_from_file(file_path: Path) -> dict[str, Any]:
         if kp_candidate and not _RAW_ID_RE.search(kp_candidate):
             knowledge_point = kp_candidate
     elif first_non_empty:
-        # Try clean first-line heading fallback (only if short & clearly a title)
         clean_first = re.sub(r"^[#\s【《]+|[】》\s]+$", "", first_non_empty).strip()
         if 2 <= len(clean_first) <= 28 and not re.search(r"[。！？]", clean_first):
             knowledge_point = clean_first
@@ -290,15 +358,15 @@ def extract_manifest_entry_from_file(file_path: Path) -> dict[str, Any]:
         needs_manual_review = True
         knowledge_point = f"{subject}知识点" if subject else "待补充知识点"
 
-    edition = lookup_wenzhou_edition(stage, subject)
+    edition = lookup_edition_in_profile(stage, subject, profile_data)
     display_name = format_display_name(stage, subject, edition, knowledge_point)
 
     return {
         "source_id": source_id,
         "stage": stage,
         "subject": subject,
-        "edition": edition,
         "knowledge_point": knowledge_point,
+        "edition": edition,
         "display_name": display_name,
         "needs_manual_review": needs_manual_review,
     }

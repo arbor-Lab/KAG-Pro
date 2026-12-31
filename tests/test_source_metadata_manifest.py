@@ -33,11 +33,12 @@ from kag_pro.core.event_bus import EventBus  # noqa: E402
 from kag_pro.core.generator import build_citations  # noqa: E402
 from kag_pro.core.registry import PluginRegistry  # noqa: E402
 from kag_pro.core.source_metadata import (  # noqa: E402
+    DEFAULT_EDITION_PROFILE,
     DEFAULT_MANIFEST_PATH,
     DEFAULT_TEXTBOOKS_DIR,
-    WENZHOU_TEXTBOOK_EDITIONS,
     clear_manifest_cache,
-    lookup_wenzhou_edition,
+    load_edition_profile,
+    lookup_edition_in_profile,
     resolve_source_display_metadata,
 )
 from kag_pro.mcp_server.server import KAGProMCPServer  # noqa: E402
@@ -99,37 +100,88 @@ class TestSourceMetadataManifestIntegrity:
                 f"Fabricated chapter/page/volume in display_name: {entry}"
             )
 
-    def test_wenzhou_edition_policy_and_unmapped_fallback(self):
+    def test_wenzhou_edition_profile_and_region_switch_override(self, tmp_path):
+        profile = load_edition_profile(DEFAULT_EDITION_PROFILE)
+        assert profile["profile_id"] == "zhejiang_wenzhou"
+        assert profile["region"] == "浙江温州"
+
         # 小学
-        assert lookup_wenzhou_edition("小学", "语文") == "统编版"
-        assert lookup_wenzhou_edition("小学", "道德与法治") == "统编版"
-        assert lookup_wenzhou_edition("小学", "数学") == "人教版"
-        assert lookup_wenzhou_edition("小学", "英语") == "人教版（PEP）"
-        assert lookup_wenzhou_edition("小学", "科学") == "教科版"
+        assert lookup_edition_in_profile("小学", "语文", profile) == "统编版"
+        assert lookup_edition_in_profile("小学", "道德与法治", profile) == "统编版"
+        assert lookup_edition_in_profile("小学", "数学", profile) == "人教版"
+        assert lookup_edition_in_profile("小学", "英语", profile) == "人教版（PEP）"
+        assert lookup_edition_in_profile("小学", "科学", profile) == "教科版"
         # 初中（温州用外研版，不是人教版）
-        assert lookup_wenzhou_edition("初中", "语文") == "统编版"
-        assert lookup_wenzhou_edition("初中", "道德与法治") == "统编版"
-        assert lookup_wenzhou_edition("初中", "历史") == "统编版"
-        assert lookup_wenzhou_edition("初中", "数学") == "浙教版"
-        assert lookup_wenzhou_edition("初中", "科学") == "浙教版"
-        assert lookup_wenzhou_edition("初中", "英语") == "外研版"
-        assert lookup_wenzhou_edition("初中", "历史与社会") == "人教版"
-        assert lookup_wenzhou_edition("初中", "地理") == "人教版"
+        assert lookup_edition_in_profile("初中", "语文", profile) == "统编版"
+        assert lookup_edition_in_profile("初中", "道德与法治", profile) == "统编版"
+        assert lookup_edition_in_profile("初中", "历史", profile) == "统编版"
+        assert lookup_edition_in_profile("初中", "数学", profile) == "浙教版"
+        assert lookup_edition_in_profile("初中", "科学", profile) == "浙教版"
+        assert lookup_edition_in_profile("初中", "英语", profile) == "外研版"
+        assert lookup_edition_in_profile("初中", "历史与社会", profile) == "人教版"
+        assert lookup_edition_in_profile("初中", "地理", profile) == "人教版"
         # 高中
-        assert lookup_wenzhou_edition("高中", "语文") == "统编版"
-        assert lookup_wenzhou_edition("高中", "思想政治") == "统编版"
-        assert lookup_wenzhou_edition("高中", "历史") == "统编版"
-        assert lookup_wenzhou_edition("高中", "数学") == "人教A版"
-        assert lookup_wenzhou_edition("高中", "英语") == "人教版（2019新版）"
-        assert lookup_wenzhou_edition("高中", "物理") == "人教版"
-        assert lookup_wenzhou_edition("高中", "化学") == "苏教版"
-        assert lookup_wenzhou_edition("高中", "生物") == "浙科版"
-        assert lookup_wenzhou_edition("高中", "地理") == "湘教版"
-        assert lookup_wenzhou_edition("高中", "信息技术") == "浙教版"
-        assert lookup_wenzhou_edition("高中", "通用技术") == "苏教版"
+        assert lookup_edition_in_profile("高中", "语文", profile) == "统编版"
+        assert lookup_edition_in_profile("高中", "思想政治", profile) == "统编版"
+        assert lookup_edition_in_profile("高中", "历史", profile) == "统编版"
+        assert lookup_edition_in_profile("高中", "数学", profile) == "人教A版"
+        assert lookup_edition_in_profile("高中", "英语", profile) == "人教版（2019新版）"
+        assert lookup_edition_in_profile("高中", "物理", profile) == "人教版"
+        assert lookup_edition_in_profile("高中", "化学", profile) == "苏教版"
+        assert lookup_edition_in_profile("高中", "生物", profile) == "浙科版"
+        assert lookup_edition_in_profile("高中", "地理", profile) == "湘教版"
+        assert lookup_edition_in_profile("高中", "信息技术", profile) == "浙教版"
+        assert lookup_edition_in_profile("高中", "通用技术", profile) == "苏教版"
         # 表外兜底（不带版本）
-        assert lookup_wenzhou_edition("小学", "奥数") is None
-        assert set(WENZHOU_TEXTBOOK_EDITIONS.keys()) == {"小学", "初中", "高中"}
+        assert lookup_edition_in_profile("小学", "奥数", profile) is None
+        assert set(profile["editions"].keys()) == {"小学", "初中", "高中"}
+
+        # 换地区测试：仅覆盖差异学科（extends 继承温州默认配置），语料与地区无关字段保持不变
+        custom_profile_path = tmp_path / "beijing_demo.json"
+        custom_profile_path.write_text(
+            json.dumps(
+                {
+                    "profile_id": "beijing_demo",
+                    "region": "北京示例",
+                    "extends": "zhejiang_wenzhou",
+                    "editions": {
+                        "初中": {"英语": "人教版"},
+                        "高中": {"生物": "人教版", "化学": "人教版"},
+                    },
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        default_manifest = build_manifest(DEFAULT_TEXTBOOKS_DIR)
+        switched_manifest = build_manifest(
+            DEFAULT_TEXTBOOKS_DIR, profile=custom_profile_path
+        )
+        assert switched_manifest["profile_id"] == "beijing_demo"
+        assert switched_manifest["region"] == "北京示例"
+        assert switched_manifest["total_sources"] == default_manifest["total_sources"]
+
+        default_by_id = {e["source_id"]: e for e in default_manifest["entries"]}
+        switched_by_id = {e["source_id"]: e for e in switched_manifest["entries"]}
+
+        # 地区无关字段（source_id / stage / subject / knowledge_point）全量不变
+        for sid, base_entry in default_by_id.items():
+            other = switched_by_id[sid]
+            assert other["stage"] == base_entry["stage"]
+            assert other["subject"] == base_entry["subject"]
+            assert other["knowledge_point"] == base_entry["knowledge_point"]
+
+        # 被覆盖的高中生物/高中化学版本随 profile 切换，未覆盖的小学英语仍继承
+        assert switched_by_id["gen_hig_bio_02.txt"]["edition"] == "人教版"
+        assert (
+            switched_by_id["gen_hig_bio_02.txt"]["display_name"]
+            == "高中生物 · 人教版 — 细胞的结构与功能"
+        )
+        assert switched_by_id["gen_hig_che_04.txt"]["edition"] == "人教版"
+        assert switched_by_id["gen_ele_eng_15.txt"]["edition"] == "人教版（PEP）"
+        # 表外学科（小学奥数）依然不带版本
+        assert switched_by_id["gen_ele_oly_16.txt"]["edition"] is None
+        assert switched_by_id["gen_ele_oly_16.txt"]["display_name"] == "小学奥数 — 浓度问题"
 
 
 class TestBackendSourceMetadataPassThrough:

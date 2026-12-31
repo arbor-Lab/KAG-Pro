@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "profile_id": "zhejiang_wenzhou",
   "region": "浙江温州",
   "edition_policy": {
     "小学": {
@@ -41,8 +42,8 @@
       "source_id": "01_分数初步.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "分数初步",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 分数初步",
       "needs_manual_review": false
     },
@@ -50,8 +51,8 @@
       "source_id": "02_小数认识.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "小数的认识",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 小数的认识",
       "needs_manual_review": false
     },
@@ -59,8 +60,8 @@
       "source_id": "03_三角形.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "三角形",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 三角形",
       "needs_manual_review": false
     },
@@ -68,8 +69,8 @@
       "source_id": "04_四则运算.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "四则运算",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 四则运算",
       "needs_manual_review": false
     },
@@ -77,8 +78,8 @@
       "source_id": "05_面积与周长.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "面积与周长",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 面积与周长",
       "needs_manual_review": false
     },
@@ -86,8 +87,8 @@
       "source_id": "06_初中代数方程.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "代数方程",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 代数方程",
       "needs_manual_review": false
     },
@@ -95,8 +96,8 @@
       "source_id": "07_初中函数初步.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "函数初步",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 函数初步",
       "needs_manual_review": false
     },
@@ -104,8 +105,8 @@
       "source_id": "08_初中物理力学.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "力学基础",
+      "edition": null,
       "display_name": "初中物理 — 力学基础",
       "needs_manual_review": false
     },
@@ -113,8 +114,8 @@
       "source_id": "09_初中化学反应.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "化学反应基础",
+      "edition": null,
       "display_name": "初中化学 — 化学反应基础",
       "needs_manual_review": false
     },
@@ -122,8 +123,8 @@
       "source_id": "10_初中几何基础.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "平面几何基础",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 平面几何基础",
       "needs_manual_review": false
     },
@@ -131,8 +132,8 @@
       "source_id": "11_初中物理压强.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "压强与浮力",
+      "edition": null,
       "display_name": "初中物理 — 压强与浮力",
       "needs_manual_review": false
     },
@@ -140,8 +141,8 @@
       "source_id": "12_高中导数微积分.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "导数与微积分初步",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 导数与微积分初步",
       "needs_manual_review": false
     },
@@ -149,8 +150,8 @@
       "source_id": "13_高中概率统计.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "概率与统计",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 概率与统计",
       "needs_manual_review": false
     },
@@ -158,8 +159,8 @@
       "source_id": "14_高中物理电磁.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "电磁学基础",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 电磁学基础",
       "needs_manual_review": false
     },
@@ -167,8 +168,8 @@
       "source_id": "15_高中化学平衡.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "化学平衡",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 化学平衡",
       "needs_manual_review": false
     },
@@ -176,8 +177,8 @@
       "source_id": "19_初中物理声光电磁.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "声现象、光现象与电磁波",
+      "edition": null,
       "display_name": "初中物理 — 声现象、光现象与电磁波",
       "needs_manual_review": false
     },
@@ -185,8 +186,8 @@
       "source_id": "20_初中科学综合.txt",
       "stage": "初中",
       "subject": "科学",
-      "edition": "浙教版",
       "knowledge_point": "跨学科知识",
+      "edition": "浙教版",
       "display_name": "初中科学 · 浙教版 — 跨学科知识",
       "needs_manual_review": false
     },
@@ -194,8 +195,8 @@
       "source_id": "21_初中物理物态变化.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "物态变化",
+      "edition": null,
       "display_name": "初中物理 — 物态变化",
       "needs_manual_review": false
     },
@@ -203,8 +204,8 @@
       "source_id": "gen_ele_chi_01.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "声母与韵母",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 声母与韵母",
       "needs_manual_review": false
     },
@@ -212,8 +213,8 @@
       "source_id": "gen_ele_chi_02.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "整体认读音节",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 整体认读音节",
       "needs_manual_review": false
     },
@@ -221,8 +222,8 @@
       "source_id": "gen_ele_chi_03.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "声调与轻声",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 声调与轻声",
       "needs_manual_review": false
     },
@@ -230,8 +231,8 @@
       "source_id": "gen_ele_chi_04.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "查字典的方法",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 查字典的方法",
       "needs_manual_review": false
     },
@@ -239,8 +240,8 @@
       "source_id": "gen_ele_chi_05.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "常用汉字笔画笔顺",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 常用汉字笔画笔顺",
       "needs_manual_review": false
     },
@@ -248,8 +249,8 @@
       "source_id": "gen_ele_chi_06.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "偏旁部首与间架结构",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 偏旁部首与间架结构",
       "needs_manual_review": false
     },
@@ -257,8 +258,8 @@
       "source_id": "gen_ele_chi_07.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "多音字辨析",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 多音字辨析",
       "needs_manual_review": false
     },
@@ -266,8 +267,8 @@
       "source_id": "gen_ele_chi_08.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "形近字辨析",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 形近字辨析",
       "needs_manual_review": false
     },
@@ -275,8 +276,8 @@
       "source_id": "gen_ele_chi_09.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "同音字辨析",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 同音字辨析",
       "needs_manual_review": false
     },
@@ -284,8 +285,8 @@
       "source_id": "gen_ele_chi_10.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "词语的理解与运用",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 词语的理解与运用",
       "needs_manual_review": false
     },
@@ -293,8 +294,8 @@
       "source_id": "gen_ele_chi_11.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "近义词与反义词",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 近义词与反义词",
       "needs_manual_review": false
     },
@@ -302,8 +303,8 @@
       "source_id": "gen_ele_chi_12.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "成语的积累与运用",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 成语的积累与运用",
       "needs_manual_review": false
     },
@@ -311,8 +312,8 @@
       "source_id": "gen_ele_chi_13.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "句子的类型与变换",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 句子的类型与变换",
       "needs_manual_review": false
     },
@@ -320,8 +321,8 @@
       "source_id": "gen_ele_chi_14.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "扩句与缩句",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 扩句与缩句",
       "needs_manual_review": false
     },
@@ -329,8 +330,8 @@
       "source_id": "gen_ele_chi_15.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "修辞手法（比喻拟人排比）",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 修辞手法（比喻拟人排比）",
       "needs_manual_review": false
     },
@@ -338,8 +339,8 @@
       "source_id": "gen_ele_chi_16.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "病句修改",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 病句修改",
       "needs_manual_review": false
     },
@@ -347,8 +348,8 @@
       "source_id": "gen_ele_chi_17.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "标点符号的使用",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 标点符号的使用",
       "needs_manual_review": false
     },
@@ -356,8 +357,8 @@
       "source_id": "gen_ele_chi_18.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "记叙文阅读",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 记叙文阅读",
       "needs_manual_review": false
     },
@@ -365,8 +366,8 @@
       "source_id": "gen_ele_chi_19.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "说明文阅读",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 说明文阅读",
       "needs_manual_review": false
     },
@@ -374,8 +375,8 @@
       "source_id": "gen_ele_chi_20.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "古诗词诵读与理解",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 古诗词诵读与理解",
       "needs_manual_review": false
     },
@@ -383,8 +384,8 @@
       "source_id": "gen_ele_chi_21.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "文言文启蒙",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 文言文启蒙",
       "needs_manual_review": false
     },
@@ -392,8 +393,8 @@
       "source_id": "gen_ele_chi_22.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "看图写话",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 看图写话",
       "needs_manual_review": false
     },
@@ -401,8 +402,8 @@
       "source_id": "gen_ele_chi_23.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "日记的写作",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 日记的写作",
       "needs_manual_review": false
     },
@@ -410,8 +411,8 @@
       "source_id": "gen_ele_chi_24.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "记叙文写作",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 记叙文写作",
       "needs_manual_review": false
     },
@@ -419,8 +420,8 @@
       "source_id": "gen_ele_chi_25.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "应用文写作（书信通知）",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 应用文写作（书信通知）",
       "needs_manual_review": false
     },
@@ -428,8 +429,8 @@
       "source_id": "gen_ele_chi_26.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "口语交际：听说训练",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 口语交际：听说训练",
       "needs_manual_review": false
     },
@@ -437,8 +438,8 @@
       "source_id": "gen_ele_chi_27.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "口语交际：演讲与辩论",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 口语交际：演讲与辩论",
       "needs_manual_review": false
     },
@@ -446,8 +447,8 @@
       "source_id": "gen_ele_chi_28.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "综合性学习",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 综合性学习",
       "needs_manual_review": false
     },
@@ -455,8 +456,8 @@
       "source_id": "gen_ele_chi_29.txt",
       "stage": "小学",
       "subject": "语文",
-      "edition": "统编版",
       "knowledge_point": "课外阅读指导",
+      "edition": "统编版",
       "display_name": "小学语文 · 统编版 — 课外阅读指导",
       "needs_manual_review": false
     },
@@ -464,8 +465,8 @@
       "source_id": "gen_ele_eng_01.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "26个英文字母",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 26个英文字母",
       "needs_manual_review": false
     },
@@ -473,8 +474,8 @@
       "source_id": "gen_ele_eng_02.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "字母的发音与书写",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 字母的发音与书写",
       "needs_manual_review": false
     },
@@ -482,8 +483,8 @@
       "source_id": "gen_ele_eng_03.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "日常问候用语",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 日常问候用语",
       "needs_manual_review": false
     },
@@ -491,8 +492,8 @@
       "source_id": "gen_ele_eng_04.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "自我介绍用语",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 自我介绍用语",
       "needs_manual_review": false
     },
@@ -500,8 +501,8 @@
       "source_id": "gen_ele_eng_05.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "颜色词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 颜色词汇",
       "needs_manual_review": false
     },
@@ -509,8 +510,8 @@
       "source_id": "gen_ele_eng_06.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "数字1-100",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 数字1-100",
       "needs_manual_review": false
     },
@@ -518,8 +519,8 @@
       "source_id": "gen_ele_eng_07.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "家庭成员词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 家庭成员词汇",
       "needs_manual_review": false
     },
@@ -527,8 +528,8 @@
       "source_id": "gen_ele_eng_08.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "动物词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 动物词汇",
       "needs_manual_review": false
     },
@@ -536,8 +537,8 @@
       "source_id": "gen_ele_eng_09.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "食物与饮料词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 食物与饮料词汇",
       "needs_manual_review": false
     },
@@ -545,8 +546,8 @@
       "source_id": "gen_ele_eng_10.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "学校用品词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 学校用品词汇",
       "needs_manual_review": false
     },
@@ -554,8 +555,8 @@
       "source_id": "gen_ele_eng_11.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "身体部位词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 身体部位词汇",
       "needs_manual_review": false
     },
@@ -563,8 +564,8 @@
       "source_id": "gen_ele_eng_12.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "天气与季节词汇",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 天气与季节词汇",
       "needs_manual_review": false
     },
@@ -572,8 +573,8 @@
       "source_id": "gen_ele_eng_13.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "be动词的用法",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — be动词的用法",
       "needs_manual_review": false
     },
@@ -581,8 +582,8 @@
       "source_id": "gen_ele_eng_14.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "名词的单复数",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 名词的单复数",
       "needs_manual_review": false
     },
@@ -590,8 +591,8 @@
       "source_id": "gen_ele_eng_15.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "一般现在时",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 一般现在时",
       "needs_manual_review": false
     },
@@ -599,8 +600,8 @@
       "source_id": "gen_ele_eng_16.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "现在进行时",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 现在进行时",
       "needs_manual_review": false
     },
@@ -608,8 +609,8 @@
       "source_id": "gen_ele_eng_17.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "情态动词can的用法",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 情态动词can的用法",
       "needs_manual_review": false
     },
@@ -617,8 +618,8 @@
       "source_id": "gen_ele_eng_18.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "there be句型",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — there be句型",
       "needs_manual_review": false
     },
@@ -626,8 +627,8 @@
       "source_id": "gen_ele_eng_19.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "特殊疑问句",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 特殊疑问句",
       "needs_manual_review": false
     },
@@ -635,8 +636,8 @@
       "source_id": "gen_ele_eng_20.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "阅读理解：简单短文",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 阅读理解：简单短文",
       "needs_manual_review": false
     },
@@ -644,8 +645,8 @@
       "source_id": "gen_ele_eng_21.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "阅读理解：小故事",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 阅读理解：小故事",
       "needs_manual_review": false
     },
@@ -653,8 +654,8 @@
       "source_id": "gen_ele_eng_22.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "英语歌曲与童谣",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 英语歌曲与童谣",
       "needs_manual_review": false
     },
@@ -662,8 +663,8 @@
       "source_id": "gen_ele_eng_23.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "英语书写规范",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 英语书写规范",
       "needs_manual_review": false
     },
@@ -671,8 +672,8 @@
       "source_id": "gen_ele_eng_24.txt",
       "stage": "小学",
       "subject": "英语",
-      "edition": "人教版（PEP）",
       "knowledge_point": "英语文化常识",
+      "edition": "人教版（PEP）",
       "display_name": "小学英语 · 人教版（PEP） — 英语文化常识",
       "needs_manual_review": false
     },
@@ -680,8 +681,8 @@
       "source_id": "gen_ele_mat_01.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "分数的意义和性质",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 分数的意义和性质",
       "needs_manual_review": false
     },
@@ -689,8 +690,8 @@
       "source_id": "gen_ele_mat_02.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "100以内数的认识与加减法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 100以内数的认识与加减法",
       "needs_manual_review": false
     },
@@ -698,8 +699,8 @@
       "source_id": "gen_ele_mat_03.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "万以内数的认识",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 万以内数的认识",
       "needs_manual_review": false
     },
@@ -707,8 +708,8 @@
       "source_id": "gen_ele_mat_04.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "大数的认识",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 大数的认识",
       "needs_manual_review": false
     },
@@ -716,8 +717,8 @@
       "source_id": "gen_ele_mat_05.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "多位数乘一位数",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 多位数乘一位数",
       "needs_manual_review": false
     },
@@ -725,8 +726,8 @@
       "source_id": "gen_ele_mat_06.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "除数是两位数的除法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 除数是两位数的除法",
       "needs_manual_review": false
     },
@@ -734,8 +735,8 @@
       "source_id": "gen_ele_mat_07.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "四则混合运算",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 四则混合运算",
       "needs_manual_review": false
     },
@@ -743,8 +744,8 @@
       "source_id": "gen_ele_mat_08.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "运算定律与简便运算",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 运算定律与简便运算",
       "needs_manual_review": false
     },
@@ -752,8 +753,8 @@
       "source_id": "gen_ele_mat_09.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "小数的意义和性质",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 小数的意义和性质",
       "needs_manual_review": false
     },
@@ -761,8 +762,8 @@
       "source_id": "gen_ele_mat_10.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "小数加减法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 小数加减法",
       "needs_manual_review": false
     },
@@ -770,8 +771,8 @@
       "source_id": "gen_ele_mat_11.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "小数乘除法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 小数乘除法",
       "needs_manual_review": false
     },
@@ -779,8 +780,8 @@
       "source_id": "gen_ele_mat_12.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "分数的意义和性质",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 分数的意义和性质",
       "needs_manual_review": false
     },
@@ -788,8 +789,8 @@
       "source_id": "gen_ele_mat_13.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "分数加减法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 分数加减法",
       "needs_manual_review": false
     },
@@ -797,8 +798,8 @@
       "source_id": "gen_ele_mat_14.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "分数乘除法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 分数乘除法",
       "needs_manual_review": false
     },
@@ -806,8 +807,8 @@
       "source_id": "gen_ele_mat_15.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "百分数的认识与应用",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 百分数的认识与应用",
       "needs_manual_review": false
     },
@@ -815,8 +816,8 @@
       "source_id": "gen_ele_mat_16.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "负数的初步认识",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 负数的初步认识",
       "needs_manual_review": false
     },
@@ -824,8 +825,8 @@
       "source_id": "gen_ele_mat_17.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "因数与倍数",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 因数与倍数",
       "needs_manual_review": false
     },
@@ -833,8 +834,8 @@
       "source_id": "gen_ele_mat_18.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "质数与合数",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 质数与合数",
       "needs_manual_review": false
     },
@@ -842,8 +843,8 @@
       "source_id": "gen_ele_mat_19.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "最大公因数与最小公倍数",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 最大公因数与最小公倍数",
       "needs_manual_review": false
     },
@@ -851,8 +852,8 @@
       "source_id": "gen_ele_mat_20.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "比和比例",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 比和比例",
       "needs_manual_review": false
     },
@@ -860,8 +861,8 @@
       "source_id": "gen_ele_mat_21.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "简易方程",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 简易方程",
       "needs_manual_review": false
     },
@@ -869,8 +870,8 @@
       "source_id": "gen_ele_mat_22.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "常见的量与单位换算",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 常见的量与单位换算",
       "needs_manual_review": false
     },
@@ -878,8 +879,8 @@
       "source_id": "gen_ele_mat_23.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "年月日与24时计时法",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 年月日与24时计时法",
       "needs_manual_review": false
     },
@@ -887,8 +888,8 @@
       "source_id": "gen_ele_mat_24.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "认识图形（长方形和正方形）",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 认识图形（长方形和正方形）",
       "needs_manual_review": false
     },
@@ -896,8 +897,8 @@
       "source_id": "gen_ele_mat_25.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "角的度量",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 角的度量",
       "needs_manual_review": false
     },
@@ -905,8 +906,8 @@
       "source_id": "gen_ele_mat_26.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "三角形的认识与分类",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 三角形的认识与分类",
       "needs_manual_review": false
     },
@@ -914,8 +915,8 @@
       "source_id": "gen_ele_mat_27.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "平行四边形和梯形",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 平行四边形和梯形",
       "needs_manual_review": false
     },
@@ -923,8 +924,8 @@
       "source_id": "gen_ele_mat_28.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "圆的认识",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 圆的认识",
       "needs_manual_review": false
     },
@@ -932,8 +933,8 @@
       "source_id": "gen_ele_mat_29.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "长方形和正方形的周长与面积",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 长方形和正方形的周长与面积",
       "needs_manual_review": false
     },
@@ -941,8 +942,8 @@
       "source_id": "gen_ele_mat_30.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "多边形的面积",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 多边形的面积",
       "needs_manual_review": false
     },
@@ -950,8 +951,8 @@
       "source_id": "gen_ele_mat_31.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "圆的周长与面积",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 圆的周长与面积",
       "needs_manual_review": false
     },
@@ -959,8 +960,8 @@
       "source_id": "gen_ele_mat_32.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "长方体和正方体",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 长方体和正方体",
       "needs_manual_review": false
     },
@@ -968,8 +969,8 @@
       "source_id": "gen_ele_mat_33.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "圆柱与圆锥",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 圆柱与圆锥",
       "needs_manual_review": false
     },
@@ -977,8 +978,8 @@
       "source_id": "gen_ele_mat_34.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "体积与容积单位",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 体积与容积单位",
       "needs_manual_review": false
     },
@@ -986,8 +987,8 @@
       "source_id": "gen_ele_mat_35.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "观察物体",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 观察物体",
       "needs_manual_review": false
     },
@@ -995,8 +996,8 @@
       "source_id": "gen_ele_mat_36.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "图形的运动（平移旋转轴对称）",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 图形的运动（平移旋转轴对称）",
       "needs_manual_review": false
     },
@@ -1004,8 +1005,8 @@
       "source_id": "gen_ele_mat_37.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "位置与方向",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 位置与方向",
       "needs_manual_review": false
     },
@@ -1013,8 +1014,8 @@
       "source_id": "gen_ele_mat_38.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "比例尺",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 比例尺",
       "needs_manual_review": false
     },
@@ -1022,8 +1023,8 @@
       "source_id": "gen_ele_mat_39.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "分类与整理",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 分类与整理",
       "needs_manual_review": false
     },
@@ -1031,8 +1032,8 @@
       "source_id": "gen_ele_mat_40.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "条形统计图",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 条形统计图",
       "needs_manual_review": false
     },
@@ -1040,8 +1041,8 @@
       "source_id": "gen_ele_mat_41.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "折线统计图",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 折线统计图",
       "needs_manual_review": false
     },
@@ -1049,8 +1050,8 @@
       "source_id": "gen_ele_mat_42.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "扇形统计图",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 扇形统计图",
       "needs_manual_review": false
     },
@@ -1058,8 +1059,8 @@
       "source_id": "gen_ele_mat_43.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "平均数",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 平均数",
       "needs_manual_review": false
     },
@@ -1067,8 +1068,8 @@
       "source_id": "gen_ele_mat_44.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "可能性",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 可能性",
       "needs_manual_review": false
     },
@@ -1076,8 +1077,8 @@
       "source_id": "gen_ele_mat_45.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "数学广角搭配问题",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 数学广角搭配问题",
       "needs_manual_review": false
     },
@@ -1085,8 +1086,8 @@
       "source_id": "gen_ele_mat_46.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "数学广角集合初步",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 数学广角集合初步",
       "needs_manual_review": false
     },
@@ -1094,8 +1095,8 @@
       "source_id": "gen_ele_mat_47.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "数学广角优化问题",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 数学广角优化问题",
       "needs_manual_review": false
     },
@@ -1103,8 +1104,8 @@
       "source_id": "gen_ele_mat_48.txt",
       "stage": "小学",
       "subject": "数学",
-      "edition": "人教版",
       "knowledge_point": "数学广角找规律",
+      "edition": "人教版",
       "display_name": "小学数学 · 人教版 — 数学广角找规律",
       "needs_manual_review": false
     },
@@ -1112,8 +1113,8 @@
       "source_id": "gen_ele_oly_01.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "鸡兔同笼",
+      "edition": null,
       "display_name": "小学奥数 — 鸡兔同笼",
       "needs_manual_review": false
     },
@@ -1121,8 +1122,8 @@
       "source_id": "gen_ele_oly_02.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "和倍问题",
+      "edition": null,
       "display_name": "小学奥数 — 和倍问题",
       "needs_manual_review": false
     },
@@ -1130,8 +1131,8 @@
       "source_id": "gen_ele_oly_03.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "差倍问题",
+      "edition": null,
       "display_name": "小学奥数 — 差倍问题",
       "needs_manual_review": false
     },
@@ -1139,8 +1140,8 @@
       "source_id": "gen_ele_oly_04.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "和差问题",
+      "edition": null,
       "display_name": "小学奥数 — 和差问题",
       "needs_manual_review": false
     },
@@ -1148,8 +1149,8 @@
       "source_id": "gen_ele_oly_05.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "追及问题",
+      "edition": null,
       "display_name": "小学奥数 — 追及问题",
       "needs_manual_review": false
     },
@@ -1157,8 +1158,8 @@
       "source_id": "gen_ele_oly_06.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "相遇问题",
+      "edition": null,
       "display_name": "小学奥数 — 相遇问题",
       "needs_manual_review": false
     },
@@ -1166,8 +1167,8 @@
       "source_id": "gen_ele_oly_07.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "盈亏问题",
+      "edition": null,
       "display_name": "小学奥数 — 盈亏问题",
       "needs_manual_review": false
     },
@@ -1175,8 +1176,8 @@
       "source_id": "gen_ele_oly_08.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "植树问题",
+      "edition": null,
       "display_name": "小学奥数 — 植树问题",
       "needs_manual_review": false
     },
@@ -1184,8 +1185,8 @@
       "source_id": "gen_ele_oly_09.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "年龄问题",
+      "edition": null,
       "display_name": "小学奥数 — 年龄问题",
       "needs_manual_review": false
     },
@@ -1193,8 +1194,8 @@
       "source_id": "gen_ele_oly_10.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "牛吃草问题",
+      "edition": null,
       "display_name": "小学奥数 — 牛吃草问题",
       "needs_manual_review": false
     },
@@ -1202,8 +1203,8 @@
       "source_id": "gen_ele_oly_11.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "归一问题",
+      "edition": null,
       "display_name": "小学奥数 — 归一问题",
       "needs_manual_review": false
     },
@@ -1211,8 +1212,8 @@
       "source_id": "gen_ele_oly_12.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "还原问题",
+      "edition": null,
       "display_name": "小学奥数 — 还原问题",
       "needs_manual_review": false
     },
@@ -1220,8 +1221,8 @@
       "source_id": "gen_ele_oly_13.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "工程问题",
+      "edition": null,
       "display_name": "小学奥数 — 工程问题",
       "needs_manual_review": false
     },
@@ -1229,8 +1230,8 @@
       "source_id": "gen_ele_oly_14.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "流水行船问题",
+      "edition": null,
       "display_name": "小学奥数 — 流水行船问题",
       "needs_manual_review": false
     },
@@ -1238,8 +1239,8 @@
       "source_id": "gen_ele_oly_15.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "火车过桥问题",
+      "edition": null,
       "display_name": "小学奥数 — 火车过桥问题",
       "needs_manual_review": false
     },
@@ -1247,8 +1248,8 @@
       "source_id": "gen_ele_oly_16.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "浓度问题",
+      "edition": null,
       "display_name": "小学奥数 — 浓度问题",
       "needs_manual_review": false
     },
@@ -1256,8 +1257,8 @@
       "source_id": "gen_ele_oly_17.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "经济利润问题",
+      "edition": null,
       "display_name": "小学奥数 — 经济利润问题",
       "needs_manual_review": false
     },
@@ -1265,8 +1266,8 @@
       "source_id": "gen_ele_oly_18.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "平均数问题",
+      "edition": null,
       "display_name": "小学奥数 — 平均数问题",
       "needs_manual_review": false
     },
@@ -1274,8 +1275,8 @@
       "source_id": "gen_ele_oly_19.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "周期问题",
+      "edition": null,
       "display_name": "小学奥数 — 周期问题",
       "needs_manual_review": false
     },
@@ -1283,8 +1284,8 @@
       "source_id": "gen_ele_oly_20.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "方阵问题",
+      "edition": null,
       "display_name": "小学奥数 — 方阵问题",
       "needs_manual_review": false
     },
@@ -1292,8 +1293,8 @@
       "source_id": "gen_ele_oly_21.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "抽屉原理",
+      "edition": null,
       "display_name": "小学奥数 — 抽屉原理",
       "needs_manual_review": false
     },
@@ -1301,8 +1302,8 @@
       "source_id": "gen_ele_oly_22.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "容斥原理",
+      "edition": null,
       "display_name": "小学奥数 — 容斥原理",
       "needs_manual_review": false
     },
@@ -1310,8 +1311,8 @@
       "source_id": "gen_ele_oly_23.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "加法原理与乘法原理",
+      "edition": null,
       "display_name": "小学奥数 — 加法原理与乘法原理",
       "needs_manual_review": false
     },
@@ -1319,8 +1320,8 @@
       "source_id": "gen_ele_oly_24.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "等差数列与高斯求和",
+      "edition": null,
       "display_name": "小学奥数 — 等差数列与高斯求和",
       "needs_manual_review": false
     },
@@ -1328,8 +1329,8 @@
       "source_id": "gen_ele_oly_25.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "数字谜",
+      "edition": null,
       "display_name": "小学奥数 — 数字谜",
       "needs_manual_review": false
     },
@@ -1337,8 +1338,8 @@
       "source_id": "gen_ele_oly_26.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "幻方与数阵图",
+      "edition": null,
       "display_name": "小学奥数 — 幻方与数阵图",
       "needs_manual_review": false
     },
@@ -1346,8 +1347,8 @@
       "source_id": "gen_ele_oly_27.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "逻辑推理",
+      "edition": null,
       "display_name": "小学奥数 — 逻辑推理",
       "needs_manual_review": false
     },
@@ -1355,8 +1356,8 @@
       "source_id": "gen_ele_oly_28.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "统筹与最优化",
+      "edition": null,
       "display_name": "小学奥数 — 统筹与最优化",
       "needs_manual_review": false
     },
@@ -1364,8 +1365,8 @@
       "source_id": "gen_ele_oly_29.txt",
       "stage": "小学",
       "subject": "奥数",
-      "edition": null,
       "knowledge_point": "定义新运算",
+      "edition": null,
       "display_name": "小学奥数 — 定义新运算",
       "needs_manual_review": false
     },
@@ -1373,8 +1374,8 @@
       "source_id": "gen_ele_sci_01.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "植物的生长与繁殖",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 植物的生长与繁殖",
       "needs_manual_review": false
     },
@@ -1382,8 +1383,8 @@
       "source_id": "gen_ele_sci_02.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "动物的特征与分类",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 动物的特征与分类",
       "needs_manual_review": false
     },
@@ -1391,8 +1392,8 @@
       "source_id": "gen_ele_sci_03.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "人体的结构与功能",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 人体的结构与功能",
       "needs_manual_review": false
     },
@@ -1400,8 +1401,8 @@
       "source_id": "gen_ele_sci_04.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "微生物与卫生",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 微生物与卫生",
       "needs_manual_review": false
     },
@@ -1409,8 +1410,8 @@
       "source_id": "gen_ele_sci_05.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "声音的产生与传播",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 声音的产生与传播",
       "needs_manual_review": false
     },
@@ -1418,8 +1419,8 @@
       "source_id": "gen_ele_sci_06.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "光的传播与反射",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 光的传播与反射",
       "needs_manual_review": false
     },
@@ -1427,8 +1428,8 @@
       "source_id": "gen_ele_sci_07.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "电与电路基础",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 电与电路基础",
       "needs_manual_review": false
     },
@@ -1436,8 +1437,8 @@
       "source_id": "gen_ele_sci_08.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "磁现象与磁铁",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 磁现象与磁铁",
       "needs_manual_review": false
     },
@@ -1445,8 +1446,8 @@
       "source_id": "gen_ele_sci_09.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "简单机械（杠杆滑轮）",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 简单机械（杠杆滑轮）",
       "needs_manual_review": false
     },
@@ -1454,8 +1455,8 @@
       "source_id": "gen_ele_sci_10.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "物质的状态与变化",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 物质的状态与变化",
       "needs_manual_review": false
     },
@@ -1463,8 +1464,8 @@
       "source_id": "gen_ele_sci_11.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "溶解与溶液",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 溶解与溶液",
       "needs_manual_review": false
     },
@@ -1472,8 +1473,8 @@
       "source_id": "gen_ele_sci_12.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "常见的酸碱物质",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 常见的酸碱物质",
       "needs_manual_review": false
     },
@@ -1481,8 +1482,8 @@
       "source_id": "gen_ele_sci_13.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "地球的结构与运动",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 地球的结构与运动",
       "needs_manual_review": false
     },
@@ -1490,8 +1491,8 @@
       "source_id": "gen_ele_sci_14.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "天气与气候观测",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 天气与气候观测",
       "needs_manual_review": false
     },
@@ -1499,8 +1500,8 @@
       "source_id": "gen_ele_sci_15.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "四季变化与成因",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 四季变化与成因",
       "needs_manual_review": false
     },
@@ -1508,8 +1509,8 @@
       "source_id": "gen_ele_sci_16.txt",
       "stage": "小学",
       "subject": "科学",
-      "edition": "教科版",
       "knowledge_point": "环境保护与可持续发展",
+      "edition": "教科版",
       "display_name": "小学科学 · 教科版 — 环境保护与可持续发展",
       "needs_manual_review": false
     },
@@ -1517,8 +1518,8 @@
       "source_id": "gen_hig_bio_01.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "细胞的分子组成",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 细胞的分子组成",
       "needs_manual_review": false
     },
@@ -1526,8 +1527,8 @@
       "source_id": "gen_hig_bio_02.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "细胞的结构与功能",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 细胞的结构与功能",
       "needs_manual_review": false
     },
@@ -1535,8 +1536,8 @@
       "source_id": "gen_hig_bio_03.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "细胞代谢与酶",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 细胞代谢与酶",
       "needs_manual_review": false
     },
@@ -1544,8 +1545,8 @@
       "source_id": "gen_hig_bio_04.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "细胞呼吸",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 细胞呼吸",
       "needs_manual_review": false
     },
@@ -1553,8 +1554,8 @@
       "source_id": "gen_hig_bio_05.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "光合作用",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 光合作用",
       "needs_manual_review": false
     },
@@ -1562,8 +1563,8 @@
       "source_id": "gen_hig_bio_06.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "细胞的生命历程",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 细胞的生命历程",
       "needs_manual_review": false
     },
@@ -1571,8 +1572,8 @@
       "source_id": "gen_hig_bio_07.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "孟德尔遗传实验",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 孟德尔遗传实验",
       "needs_manual_review": false
     },
@@ -1580,8 +1581,8 @@
       "source_id": "gen_hig_bio_08.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "减数分裂",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 减数分裂",
       "needs_manual_review": false
     },
@@ -1589,8 +1590,8 @@
       "source_id": "gen_hig_bio_09.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "基因在染色体上",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 基因在染色体上",
       "needs_manual_review": false
     },
@@ -1598,8 +1599,8 @@
       "source_id": "gen_hig_bio_10.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "DNA的结构与复制",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — DNA的结构与复制",
       "needs_manual_review": false
     },
@@ -1607,8 +1608,8 @@
       "source_id": "gen_hig_bio_11.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "基因的表达",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 基因的表达",
       "needs_manual_review": false
     },
@@ -1616,8 +1617,8 @@
       "source_id": "gen_hig_bio_12.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "基因突变",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 基因突变",
       "needs_manual_review": false
     },
@@ -1625,8 +1626,8 @@
       "source_id": "gen_hig_bio_13.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "染色体变异",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 染色体变异",
       "needs_manual_review": false
     },
@@ -1634,8 +1635,8 @@
       "source_id": "gen_hig_bio_14.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "人类遗传病",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 人类遗传病",
       "needs_manual_review": false
     },
@@ -1643,8 +1644,8 @@
       "source_id": "gen_hig_bio_15.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "杂交育种",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 杂交育种",
       "needs_manual_review": false
     },
@@ -1652,8 +1653,8 @@
       "source_id": "gen_hig_bio_16.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "基因工程",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 基因工程",
       "needs_manual_review": false
     },
@@ -1661,8 +1662,8 @@
       "source_id": "gen_hig_bio_17.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "现代生物进化理论",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 现代生物进化理论",
       "needs_manual_review": false
     },
@@ -1670,8 +1671,8 @@
       "source_id": "gen_hig_bio_18.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "内环境与稳态",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 内环境与稳态",
       "needs_manual_review": false
     },
@@ -1679,8 +1680,8 @@
       "source_id": "gen_hig_bio_19.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "神经调节",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 神经调节",
       "needs_manual_review": false
     },
@@ -1688,8 +1689,8 @@
       "source_id": "gen_hig_bio_20.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "体液调节",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 体液调节",
       "needs_manual_review": false
     },
@@ -1697,8 +1698,8 @@
       "source_id": "gen_hig_bio_21.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "免疫调节",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 免疫调节",
       "needs_manual_review": false
     },
@@ -1706,8 +1707,8 @@
       "source_id": "gen_hig_bio_22.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "植物激素",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 植物激素",
       "needs_manual_review": false
     },
@@ -1715,8 +1716,8 @@
       "source_id": "gen_hig_bio_23.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "种群的特征",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 种群的特征",
       "needs_manual_review": false
     },
@@ -1724,8 +1725,8 @@
       "source_id": "gen_hig_bio_24.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "群落的结构",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 群落的结构",
       "needs_manual_review": false
     },
@@ -1733,8 +1734,8 @@
       "source_id": "gen_hig_bio_25.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "生态系统的结构",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 生态系统的结构",
       "needs_manual_review": false
     },
@@ -1742,8 +1743,8 @@
       "source_id": "gen_hig_bio_26.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "能量流动",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 能量流动",
       "needs_manual_review": false
     },
@@ -1751,8 +1752,8 @@
       "source_id": "gen_hig_bio_27.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "物质循环",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 物质循环",
       "needs_manual_review": false
     },
@@ -1760,8 +1761,8 @@
       "source_id": "gen_hig_bio_28.txt",
       "stage": "高中",
       "subject": "生物",
-      "edition": "浙科版",
       "knowledge_point": "生态系统稳定性",
+      "edition": "浙科版",
       "display_name": "高中生物 · 浙科版 — 生态系统稳定性",
       "needs_manual_review": false
     },
@@ -1769,8 +1770,8 @@
       "source_id": "gen_hig_che_01.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "物质的量与阿伏伽德罗常数",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 物质的量与阿伏伽德罗常数",
       "needs_manual_review": false
     },
@@ -1778,8 +1779,8 @@
       "source_id": "gen_hig_che_02.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "离子反应",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 离子反应",
       "needs_manual_review": false
     },
@@ -1787,8 +1788,8 @@
       "source_id": "gen_hig_che_03.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "氧化还原反应",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 氧化还原反应",
       "needs_manual_review": false
     },
@@ -1796,8 +1797,8 @@
       "source_id": "gen_hig_che_04.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "钠及其化合物",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 钠及其化合物",
       "needs_manual_review": false
     },
@@ -1805,8 +1806,8 @@
       "source_id": "gen_hig_che_05.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "铝及其化合物",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 铝及其化合物",
       "needs_manual_review": false
     },
@@ -1814,8 +1815,8 @@
       "source_id": "gen_hig_che_06.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "铁及其化合物",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 铁及其化合物",
       "needs_manual_review": false
     },
@@ -1823,8 +1824,8 @@
       "source_id": "gen_hig_che_07.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "氯及其化合物",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 氯及其化合物",
       "needs_manual_review": false
     },
@@ -1832,8 +1833,8 @@
       "source_id": "gen_hig_che_08.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "硫及其化合物",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 硫及其化合物",
       "needs_manual_review": false
     },
@@ -1841,8 +1842,8 @@
       "source_id": "gen_hig_che_09.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "氮及其化合物",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 氮及其化合物",
       "needs_manual_review": false
     },
@@ -1850,8 +1851,8 @@
       "source_id": "gen_hig_che_10.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "原子结构与周期律",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 原子结构与周期律",
       "needs_manual_review": false
     },
@@ -1859,8 +1860,8 @@
       "source_id": "gen_hig_che_11.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "化学键与分子结构",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 化学键与分子结构",
       "needs_manual_review": false
     },
@@ -1868,8 +1869,8 @@
       "source_id": "gen_hig_che_12.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "化学反应与能量",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 化学反应与能量",
       "needs_manual_review": false
     },
@@ -1877,8 +1878,8 @@
       "source_id": "gen_hig_che_13.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "原电池",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 原电池",
       "needs_manual_review": false
     },
@@ -1886,8 +1887,8 @@
       "source_id": "gen_hig_che_14.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "电解池",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 电解池",
       "needs_manual_review": false
     },
@@ -1895,8 +1896,8 @@
       "source_id": "gen_hig_che_15.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "醇与酚",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 醇与酚",
       "needs_manual_review": false
     },
@@ -1904,8 +1905,8 @@
       "source_id": "gen_hig_che_16.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "醛与酮",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 醛与酮",
       "needs_manual_review": false
     },
@@ -1913,8 +1914,8 @@
       "source_id": "gen_hig_che_17.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "羧酸与酯",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 羧酸与酯",
       "needs_manual_review": false
     },
@@ -1922,8 +1923,8 @@
       "source_id": "gen_hig_che_18.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "糖类",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 糖类",
       "needs_manual_review": false
     },
@@ -1931,8 +1932,8 @@
       "source_id": "gen_hig_che_19.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "油脂与蛋白质",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 油脂与蛋白质",
       "needs_manual_review": false
     },
@@ -1940,8 +1941,8 @@
       "source_id": "gen_hig_che_20.txt",
       "stage": "高中",
       "subject": "化学",
-      "edition": "苏教版",
       "knowledge_point": "合成高分子",
+      "edition": "苏教版",
       "display_name": "高中化学 · 苏教版 — 合成高分子",
       "needs_manual_review": false
     },
@@ -1949,8 +1950,8 @@
       "source_id": "gen_hig_geo_01.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "地球的宇宙环境",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 地球的宇宙环境",
       "needs_manual_review": false
     },
@@ -1958,8 +1959,8 @@
       "source_id": "gen_hig_geo_02.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "地球的运动",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 地球的运动",
       "needs_manual_review": false
     },
@@ -1967,8 +1968,8 @@
       "source_id": "gen_hig_geo_03.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "大气的组成与分层",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 大气的组成与分层",
       "needs_manual_review": false
     },
@@ -1976,8 +1977,8 @@
       "source_id": "gen_hig_geo_04.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "大气的受热过程",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 大气的受热过程",
       "needs_manual_review": false
     },
@@ -1985,8 +1986,8 @@
       "source_id": "gen_hig_geo_05.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "气压带与风带",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 气压带与风带",
       "needs_manual_review": false
     },
@@ -1994,8 +1995,8 @@
       "source_id": "gen_hig_geo_06.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "常见天气系统",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 常见天气系统",
       "needs_manual_review": false
     },
@@ -2003,8 +2004,8 @@
       "source_id": "gen_hig_geo_07.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "水循环",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 水循环",
       "needs_manual_review": false
     },
@@ -2012,8 +2013,8 @@
       "source_id": "gen_hig_geo_08.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "地表形态的塑造",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 地表形态的塑造",
       "needs_manual_review": false
     },
@@ -2021,8 +2022,8 @@
       "source_id": "gen_hig_geo_09.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "自然地理整体性与差异性",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 自然地理整体性与差异性",
       "needs_manual_review": false
     },
@@ -2030,8 +2031,8 @@
       "source_id": "gen_hig_geo_10.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "人口的数量变化",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 人口的数量变化",
       "needs_manual_review": false
     },
@@ -2039,8 +2040,8 @@
       "source_id": "gen_hig_geo_11.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "城市化",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 城市化",
       "needs_manual_review": false
     },
@@ -2048,8 +2049,8 @@
       "source_id": "gen_hig_geo_12.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "农业区位因素",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 农业区位因素",
       "needs_manual_review": false
     },
@@ -2057,8 +2058,8 @@
       "source_id": "gen_hig_geo_13.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "工业区位因素",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 工业区位因素",
       "needs_manual_review": false
     },
@@ -2066,8 +2067,8 @@
       "source_id": "gen_hig_geo_14.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "交通运输布局",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 交通运输布局",
       "needs_manual_review": false
     },
@@ -2075,8 +2076,8 @@
       "source_id": "gen_hig_geo_15.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "人地关系与可持续发展",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 人地关系与可持续发展",
       "needs_manual_review": false
     },
@@ -2084,8 +2085,8 @@
       "source_id": "gen_hig_geo_16.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "区域生态环境",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 区域生态环境",
       "needs_manual_review": false
     },
@@ -2093,8 +2094,8 @@
       "source_id": "gen_hig_geo_17.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "区域自然资源",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 区域自然资源",
       "needs_manual_review": false
     },
@@ -2102,8 +2103,8 @@
       "source_id": "gen_hig_geo_18.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "区域经济发展",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 区域经济发展",
       "needs_manual_review": false
     },
@@ -2111,8 +2112,8 @@
       "source_id": "gen_hig_geo_19.txt",
       "stage": "高中",
       "subject": "地理",
-      "edition": "湘教版",
       "knowledge_point": "地理信息技术",
+      "edition": "湘教版",
       "display_name": "高中地理 · 湘教版 — 地理信息技术",
       "needs_manual_review": false
     },
@@ -2120,8 +2121,8 @@
       "source_id": "gen_hig_his_01.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "夏商周政治制度",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 夏商周政治制度",
       "needs_manual_review": false
     },
@@ -2129,8 +2130,8 @@
       "source_id": "gen_hig_his_02.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "秦中央集权",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 秦中央集权",
       "needs_manual_review": false
     },
@@ -2138,8 +2139,8 @@
       "source_id": "gen_hig_his_03.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "汉至元政治演变",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 汉至元政治演变",
       "needs_manual_review": false
     },
@@ -2147,8 +2148,8 @@
       "source_id": "gen_hig_his_04.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "明清君主专制",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 明清君主专制",
       "needs_manual_review": false
     },
@@ -2156,8 +2157,8 @@
       "source_id": "gen_hig_his_05.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "古代希腊罗马",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 古代希腊罗马",
       "needs_manual_review": false
     },
@@ -2165,8 +2166,8 @@
       "source_id": "gen_hig_his_06.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "英国君主立宪制",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 英国君主立宪制",
       "needs_manual_review": false
     },
@@ -2174,8 +2175,8 @@
       "source_id": "gen_hig_his_07.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "美国联邦政府",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 美国联邦政府",
       "needs_manual_review": false
     },
@@ -2183,8 +2184,8 @@
       "source_id": "gen_hig_his_08.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "资本主义制度扩展",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 资本主义制度扩展",
       "needs_manual_review": false
     },
@@ -2192,8 +2193,8 @@
       "source_id": "gen_hig_his_09.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "两次鸦片战争",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 两次鸦片战争",
       "needs_manual_review": false
     },
@@ -2201,8 +2202,8 @@
       "source_id": "gen_hig_his_10.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "太平天国与洋务运动",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 太平天国与洋务运动",
       "needs_manual_review": false
     },
@@ -2210,8 +2211,8 @@
       "source_id": "gen_hig_his_11.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "甲午战争与八国联军",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 甲午战争与八国联军",
       "needs_manual_review": false
     },
@@ -2219,8 +2220,8 @@
       "source_id": "gen_hig_his_12.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "辛亥革命",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 辛亥革命",
       "needs_manual_review": false
     },
@@ -2228,8 +2229,8 @@
       "source_id": "gen_hig_his_13.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "新民主主义革命",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 新民主主义革命",
       "needs_manual_review": false
     },
@@ -2237,8 +2238,8 @@
       "source_id": "gen_hig_his_14.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "国共对峙",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 国共对峙",
       "needs_manual_review": false
     },
@@ -2246,8 +2247,8 @@
       "source_id": "gen_hig_his_15.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "抗日战争",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 抗日战争",
       "needs_manual_review": false
     },
@@ -2255,8 +2256,8 @@
       "source_id": "gen_hig_his_16.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "解放战争",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 解放战争",
       "needs_manual_review": false
     },
@@ -2264,8 +2265,8 @@
       "source_id": "gen_hig_his_17.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "新中国民主政治",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 新中国民主政治",
       "needs_manual_review": false
     },
@@ -2273,8 +2274,8 @@
       "source_id": "gen_hig_his_18.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "社会主义建设",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 社会主义建设",
       "needs_manual_review": false
     },
@@ -2282,8 +2283,8 @@
       "source_id": "gen_hig_his_19.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "改革开放",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 改革开放",
       "needs_manual_review": false
     },
@@ -2291,8 +2292,8 @@
       "source_id": "gen_hig_his_20.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "祖国统一大业",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 祖国统一大业",
       "needs_manual_review": false
     },
@@ -2300,8 +2301,8 @@
       "source_id": "gen_hig_his_21.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "新中国外交",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 新中国外交",
       "needs_manual_review": false
     },
@@ -2309,8 +2310,8 @@
       "source_id": "gen_hig_his_22.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "两极世界",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 两极世界",
       "needs_manual_review": false
     },
@@ -2318,8 +2319,8 @@
       "source_id": "gen_hig_his_23.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "世界多极化",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 世界多极化",
       "needs_manual_review": false
     },
@@ -2327,8 +2328,8 @@
       "source_id": "gen_hig_his_24.txt",
       "stage": "高中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "经济全球化",
+      "edition": "统编版",
       "display_name": "高中历史 · 统编版 — 经济全球化",
       "needs_manual_review": false
     },
@@ -2336,8 +2337,8 @@
       "source_id": "gen_hig_mat_01.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "集合的概念与运算",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 集合的概念与运算",
       "needs_manual_review": false
     },
@@ -2345,8 +2346,8 @@
       "source_id": "gen_hig_mat_02.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "充分条件与必要条件",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 充分条件与必要条件",
       "needs_manual_review": false
     },
@@ -2354,8 +2355,8 @@
       "source_id": "gen_hig_mat_03.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "基本不等式",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 基本不等式",
       "needs_manual_review": false
     },
@@ -2363,8 +2364,8 @@
       "source_id": "gen_hig_mat_04.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "二次函数与不等式",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 二次函数与不等式",
       "needs_manual_review": false
     },
@@ -2372,8 +2373,8 @@
       "source_id": "gen_hig_mat_05.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "函数的单调性与奇偶性",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 函数的单调性与奇偶性",
       "needs_manual_review": false
     },
@@ -2381,8 +2382,8 @@
       "source_id": "gen_hig_mat_06.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "指数函数与对数函数",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 指数函数与对数函数",
       "needs_manual_review": false
     },
@@ -2390,8 +2391,8 @@
       "source_id": "gen_hig_mat_07.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "幂函数",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 幂函数",
       "needs_manual_review": false
     },
@@ -2399,8 +2400,8 @@
       "source_id": "gen_hig_mat_08.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "任意角与弧度制",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 任意角与弧度制",
       "needs_manual_review": false
     },
@@ -2408,8 +2409,8 @@
       "source_id": "gen_hig_mat_09.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "三角函数定义与诱导公式",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 三角函数定义与诱导公式",
       "needs_manual_review": false
     },
@@ -2417,8 +2418,8 @@
       "source_id": "gen_hig_mat_10.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "三角函数图像与性质",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 三角函数图像与性质",
       "needs_manual_review": false
     },
@@ -2426,8 +2427,8 @@
       "source_id": "gen_hig_mat_11.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "三角恒等变换",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 三角恒等变换",
       "needs_manual_review": false
     },
@@ -2435,8 +2436,8 @@
       "source_id": "gen_hig_mat_12.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "解三角形",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 解三角形",
       "needs_manual_review": false
     },
@@ -2444,8 +2445,8 @@
       "source_id": "gen_hig_mat_13.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "平面向量",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 平面向量",
       "needs_manual_review": false
     },
@@ -2453,8 +2454,8 @@
       "source_id": "gen_hig_mat_14.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "复数",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 复数",
       "needs_manual_review": false
     },
@@ -2462,8 +2463,8 @@
       "source_id": "gen_hig_mat_15.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "等差数列",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 等差数列",
       "needs_manual_review": false
     },
@@ -2471,8 +2472,8 @@
       "source_id": "gen_hig_mat_16.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "等比数列",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 等比数列",
       "needs_manual_review": false
     },
@@ -2480,8 +2481,8 @@
       "source_id": "gen_hig_mat_17.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "导数的概念与运算",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 导数的概念与运算",
       "needs_manual_review": false
     },
@@ -2489,8 +2490,8 @@
       "source_id": "gen_hig_mat_18.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "导数与单调性",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 导数与单调性",
       "needs_manual_review": false
     },
@@ -2498,8 +2499,8 @@
       "source_id": "gen_hig_mat_19.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "导数与极值最值",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 导数与极值最值",
       "needs_manual_review": false
     },
@@ -2507,8 +2508,8 @@
       "source_id": "gen_hig_mat_20.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "空间几何体",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 空间几何体",
       "needs_manual_review": false
     },
@@ -2516,8 +2517,8 @@
       "source_id": "gen_hig_mat_21.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "点线面位置关系",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 点线面位置关系",
       "needs_manual_review": false
     },
@@ -2525,8 +2526,8 @@
       "source_id": "gen_hig_mat_22.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "空间向量",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 空间向量",
       "needs_manual_review": false
     },
@@ -2534,8 +2535,8 @@
       "source_id": "gen_hig_mat_23.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "直线方程",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 直线方程",
       "needs_manual_review": false
     },
@@ -2543,8 +2544,8 @@
       "source_id": "gen_hig_mat_24.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "圆的方程",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 圆的方程",
       "needs_manual_review": false
     },
@@ -2552,8 +2553,8 @@
       "source_id": "gen_hig_mat_25.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "椭圆",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 椭圆",
       "needs_manual_review": false
     },
@@ -2561,8 +2562,8 @@
       "source_id": "gen_hig_mat_26.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "双曲线",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 双曲线",
       "needs_manual_review": false
     },
@@ -2570,8 +2571,8 @@
       "source_id": "gen_hig_mat_27.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "抛物线",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 抛物线",
       "needs_manual_review": false
     },
@@ -2579,8 +2580,8 @@
       "source_id": "gen_hig_mat_28.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "排列与组合",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 排列与组合",
       "needs_manual_review": false
     },
@@ -2588,8 +2589,8 @@
       "source_id": "gen_hig_mat_29.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "二项式定理",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 二项式定理",
       "needs_manual_review": false
     },
@@ -2597,8 +2598,8 @@
       "source_id": "gen_hig_mat_30.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "随机事件与概率",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 随机事件与概率",
       "needs_manual_review": false
     },
@@ -2606,8 +2607,8 @@
       "source_id": "gen_hig_mat_31.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "离散型随机变量",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 离散型随机变量",
       "needs_manual_review": false
     },
@@ -2615,8 +2616,8 @@
       "source_id": "gen_hig_mat_32.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "二项分布与正态分布",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 二项分布与正态分布",
       "needs_manual_review": false
     },
@@ -2624,8 +2625,8 @@
       "source_id": "gen_hig_mat_33.txt",
       "stage": "高中",
       "subject": "数学",
-      "edition": "人教A版",
       "knowledge_point": "统计与回归分析",
+      "edition": "人教A版",
       "display_name": "高中数学 · 人教A版 — 统计与回归分析",
       "needs_manual_review": false
     },
@@ -2633,8 +2634,8 @@
       "source_id": "gen_hig_phy_01.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "匀变速直线运动",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 匀变速直线运动",
       "needs_manual_review": false
     },
@@ -2642,8 +2643,8 @@
       "source_id": "gen_hig_phy_02.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "自由落体",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 自由落体",
       "needs_manual_review": false
     },
@@ -2651,8 +2652,8 @@
       "source_id": "gen_hig_phy_03.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "力的合成与分解",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 力的合成与分解",
       "needs_manual_review": false
     },
@@ -2660,8 +2661,8 @@
       "source_id": "gen_hig_phy_04.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "牛顿第二定律",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 牛顿第二定律",
       "needs_manual_review": false
     },
@@ -2669,8 +2670,8 @@
       "source_id": "gen_hig_phy_05.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "超重与失重",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 超重与失重",
       "needs_manual_review": false
     },
@@ -2678,8 +2679,8 @@
       "source_id": "gen_hig_phy_06.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "平抛运动",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 平抛运动",
       "needs_manual_review": false
     },
@@ -2687,8 +2688,8 @@
       "source_id": "gen_hig_phy_07.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "匀速圆周运动",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 匀速圆周运动",
       "needs_manual_review": false
     },
@@ -2696,8 +2697,8 @@
       "source_id": "gen_hig_phy_08.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "万有引力",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 万有引力",
       "needs_manual_review": false
     },
@@ -2705,8 +2706,8 @@
       "source_id": "gen_hig_phy_09.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "动能定理",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 动能定理",
       "needs_manual_review": false
     },
@@ -2714,8 +2715,8 @@
       "source_id": "gen_hig_phy_10.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "机械能守恒",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 机械能守恒",
       "needs_manual_review": false
     },
@@ -2723,8 +2724,8 @@
       "source_id": "gen_hig_phy_11.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "动量守恒",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 动量守恒",
       "needs_manual_review": false
     },
@@ -2732,8 +2733,8 @@
       "source_id": "gen_hig_phy_12.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "简谐运动",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 简谐运动",
       "needs_manual_review": false
     },
@@ -2741,8 +2742,8 @@
       "source_id": "gen_hig_phy_13.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "机械波",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 机械波",
       "needs_manual_review": false
     },
@@ -2750,8 +2751,8 @@
       "source_id": "gen_hig_phy_14.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "库仑定律",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 库仑定律",
       "needs_manual_review": false
     },
@@ -2759,8 +2760,8 @@
       "source_id": "gen_hig_phy_15.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "电场强度",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 电场强度",
       "needs_manual_review": false
     },
@@ -2768,8 +2769,8 @@
       "source_id": "gen_hig_phy_16.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "电势与电势能",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 电势与电势能",
       "needs_manual_review": false
     },
@@ -2777,8 +2778,8 @@
       "source_id": "gen_hig_phy_17.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "带电粒子在电场中",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 带电粒子在电场中",
       "needs_manual_review": false
     },
@@ -2786,8 +2787,8 @@
       "source_id": "gen_hig_phy_18.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "闭合电路欧姆定律",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 闭合电路欧姆定律",
       "needs_manual_review": false
     },
@@ -2795,8 +2796,8 @@
       "source_id": "gen_hig_phy_19.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "安培力与洛伦兹力",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 安培力与洛伦兹力",
       "needs_manual_review": false
     },
@@ -2804,8 +2805,8 @@
       "source_id": "gen_hig_phy_20.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "电磁感应",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 电磁感应",
       "needs_manual_review": false
     },
@@ -2813,8 +2814,8 @@
       "source_id": "gen_hig_phy_21.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "交变电流",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 交变电流",
       "needs_manual_review": false
     },
@@ -2822,8 +2823,8 @@
       "source_id": "gen_hig_phy_22.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "光的折射与全反射",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 光的折射与全反射",
       "needs_manual_review": false
     },
@@ -2831,8 +2832,8 @@
       "source_id": "gen_hig_phy_23.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "光的干涉与衍射",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 光的干涉与衍射",
       "needs_manual_review": false
     },
@@ -2840,8 +2841,8 @@
       "source_id": "gen_hig_phy_24.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "光电效应",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 光电效应",
       "needs_manual_review": false
     },
@@ -2849,8 +2850,8 @@
       "source_id": "gen_hig_phy_25.txt",
       "stage": "高中",
       "subject": "物理",
-      "edition": "人教版",
       "knowledge_point": "原子结构",
+      "edition": "人教版",
       "display_name": "高中物理 · 人教版 — 原子结构",
       "needs_manual_review": false
     },
@@ -2858,8 +2859,8 @@
       "source_id": "gen_hig_pol_01.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "商品与货币",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 商品与货币",
       "needs_manual_review": false
     },
@@ -2867,8 +2868,8 @@
       "source_id": "gen_hig_pol_02.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "价格与价值规律",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 价格与价值规律",
       "needs_manual_review": false
     },
@@ -2876,8 +2877,8 @@
       "source_id": "gen_hig_pol_03.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "消费与消费观",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 消费与消费观",
       "needs_manual_review": false
     },
@@ -2885,8 +2886,8 @@
       "source_id": "gen_hig_pol_04.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "企业与劳动者",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 企业与劳动者",
       "needs_manual_review": false
     },
@@ -2894,8 +2895,8 @@
       "source_id": "gen_hig_pol_05.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "投资与理财",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 投资与理财",
       "needs_manual_review": false
     },
@@ -2903,8 +2904,8 @@
       "source_id": "gen_hig_pol_06.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "财政与税收",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 财政与税收",
       "needs_manual_review": false
     },
@@ -2912,8 +2913,8 @@
       "source_id": "gen_hig_pol_07.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "社会主义市场经济",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 社会主义市场经济",
       "needs_manual_review": false
     },
@@ -2921,8 +2922,8 @@
       "source_id": "gen_hig_pol_08.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "经济全球化与对外开放",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 经济全球化与对外开放",
       "needs_manual_review": false
     },
@@ -2930,8 +2931,8 @@
       "source_id": "gen_hig_pol_09.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "我国的政党制度",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 我国的政党制度",
       "needs_manual_review": false
     },
@@ -2939,8 +2940,8 @@
       "source_id": "gen_hig_pol_10.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "民族区域自治制度",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 民族区域自治制度",
       "needs_manual_review": false
     },
@@ -2948,8 +2949,8 @@
       "source_id": "gen_hig_pol_11.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "基层群众自治制度",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 基层群众自治制度",
       "needs_manual_review": false
     },
@@ -2957,8 +2958,8 @@
       "source_id": "gen_hig_pol_12.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "依法治国与法治国家",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 依法治国与法治国家",
       "needs_manual_review": false
     },
@@ -2966,8 +2967,8 @@
       "source_id": "gen_hig_pol_13.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "文化与社会",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 文化与社会",
       "needs_manual_review": false
     },
@@ -2975,8 +2976,8 @@
       "source_id": "gen_hig_pol_14.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "文化对人的影响",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 文化对人的影响",
       "needs_manual_review": false
     },
@@ -2984,8 +2985,8 @@
       "source_id": "gen_hig_pol_15.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "文化的多样性与传播",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 文化的多样性与传播",
       "needs_manual_review": false
     },
@@ -2993,8 +2994,8 @@
       "source_id": "gen_hig_pol_16.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "文化的继承与发展",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 文化的继承与发展",
       "needs_manual_review": false
     },
@@ -3002,8 +3003,8 @@
       "source_id": "gen_hig_pol_17.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "中华文化与民族精神",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 中华文化与民族精神",
       "needs_manual_review": false
     },
@@ -3011,8 +3012,8 @@
       "source_id": "gen_hig_pol_18.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "哲学与时代精神",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 哲学与时代精神",
       "needs_manual_review": false
     },
@@ -3020,8 +3021,8 @@
       "source_id": "gen_hig_pol_19.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "世界的物质性",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 世界的物质性",
       "needs_manual_review": false
     },
@@ -3029,8 +3030,8 @@
       "source_id": "gen_hig_pol_20.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "意识的能动作用",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 意识的能动作用",
       "needs_manual_review": false
     },
@@ -3038,8 +3039,8 @@
       "source_id": "gen_hig_pol_21.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "实践与认识",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 实践与认识",
       "needs_manual_review": false
     },
@@ -3047,8 +3048,8 @@
       "source_id": "gen_hig_pol_22.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "真理与价值",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 真理与价值",
       "needs_manual_review": false
     },
@@ -3056,8 +3057,8 @@
       "source_id": "gen_hig_pol_23.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "唯物辩证法",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 唯物辩证法",
       "needs_manual_review": false
     },
@@ -3065,8 +3066,8 @@
       "source_id": "gen_hig_pol_24.txt",
       "stage": "高中",
       "subject": "思想政治",
-      "edition": "统编版",
       "knowledge_point": "历史唯物主义",
+      "edition": "统编版",
       "display_name": "高中思想政治 · 统编版 — 历史唯物主义",
       "needs_manual_review": false
     },
@@ -3074,8 +3075,8 @@
       "source_id": "gen_mid_bio_01.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "生物的特征与环境",
+      "edition": null,
       "display_name": "初中生物 — 生物的特征与环境",
       "needs_manual_review": false
     },
@@ -3083,8 +3084,8 @@
       "source_id": "gen_mid_bio_02.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "生态系统的组成",
+      "edition": null,
       "display_name": "初中生物 — 生态系统的组成",
       "needs_manual_review": false
     },
@@ -3092,8 +3093,8 @@
       "source_id": "gen_mid_bio_03.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "细胞的结构与功能",
+      "edition": null,
       "display_name": "初中生物 — 细胞的结构与功能",
       "needs_manual_review": false
     },
@@ -3101,8 +3102,8 @@
       "source_id": "gen_mid_bio_04.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "细胞分裂与分化",
+      "edition": null,
       "display_name": "初中生物 — 细胞分裂与分化",
       "needs_manual_review": false
     },
@@ -3110,8 +3111,8 @@
       "source_id": "gen_mid_bio_05.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "光合作用",
+      "edition": null,
       "display_name": "初中生物 — 光合作用",
       "needs_manual_review": false
     },
@@ -3119,8 +3120,8 @@
       "source_id": "gen_mid_bio_06.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "呼吸作用",
+      "edition": null,
       "display_name": "初中生物 — 呼吸作用",
       "needs_manual_review": false
     },
@@ -3128,8 +3129,8 @@
       "source_id": "gen_mid_bio_07.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "人体的消化与吸收",
+      "edition": null,
       "display_name": "初中生物 — 人体的消化与吸收",
       "needs_manual_review": false
     },
@@ -3137,8 +3138,8 @@
       "source_id": "gen_mid_bio_08.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "人体的呼吸",
+      "edition": null,
       "display_name": "初中生物 — 人体的呼吸",
       "needs_manual_review": false
     },
@@ -3146,8 +3147,8 @@
       "source_id": "gen_mid_bio_09.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "血液循环",
+      "edition": null,
       "display_name": "初中生物 — 血液循环",
       "needs_manual_review": false
     },
@@ -3155,8 +3156,8 @@
       "source_id": "gen_mid_bio_10.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "尿的形成与排出",
+      "edition": null,
       "display_name": "初中生物 — 尿的形成与排出",
       "needs_manual_review": false
     },
@@ -3164,8 +3165,8 @@
       "source_id": "gen_mid_bio_11.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "神经调节",
+      "edition": null,
       "display_name": "初中生物 — 神经调节",
       "needs_manual_review": false
     },
@@ -3173,8 +3174,8 @@
       "source_id": "gen_mid_bio_12.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "激素调节",
+      "edition": null,
       "display_name": "初中生物 — 激素调节",
       "needs_manual_review": false
     },
@@ -3182,8 +3183,8 @@
       "source_id": "gen_mid_bio_13.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "动物的运动",
+      "edition": null,
       "display_name": "初中生物 — 动物的运动",
       "needs_manual_review": false
     },
@@ -3191,8 +3192,8 @@
       "source_id": "gen_mid_bio_14.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "细菌与真菌",
+      "edition": null,
       "display_name": "初中生物 — 细菌与真菌",
       "needs_manual_review": false
     },
@@ -3200,8 +3201,8 @@
       "source_id": "gen_mid_bio_15.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "病毒",
+      "edition": null,
       "display_name": "初中生物 — 病毒",
       "needs_manual_review": false
     },
@@ -3209,8 +3210,8 @@
       "source_id": "gen_mid_bio_16.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "传染病与免疫",
+      "edition": null,
       "display_name": "初中生物 — 传染病与免疫",
       "needs_manual_review": false
     },
@@ -3218,8 +3219,8 @@
       "source_id": "gen_mid_bio_19.txt",
       "stage": "初中",
       "subject": "生物",
-      "edition": null,
       "knowledge_point": "进化",
+      "edition": null,
       "display_name": "初中生物 — 进化",
       "needs_manual_review": false
     },
@@ -3227,8 +3228,8 @@
       "source_id": "gen_mid_che_01.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "物理变化与化学变化",
+      "edition": null,
       "display_name": "初中化学 — 物理变化与化学变化",
       "needs_manual_review": false
     },
@@ -3236,8 +3237,8 @@
       "source_id": "gen_mid_che_02.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "空气的组成与性质",
+      "edition": null,
       "display_name": "初中化学 — 空气的组成与性质",
       "needs_manual_review": false
     },
@@ -3245,8 +3246,8 @@
       "source_id": "gen_mid_che_03.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "氧气的性质与制备",
+      "edition": null,
       "display_name": "初中化学 — 氧气的性质与制备",
       "needs_manual_review": false
     },
@@ -3254,8 +3255,8 @@
       "source_id": "gen_mid_che_04.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "水的组成与净化",
+      "edition": null,
       "display_name": "初中化学 — 水的组成与净化",
       "needs_manual_review": false
     },
@@ -3263,8 +3264,8 @@
       "source_id": "gen_mid_che_05.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "碳的单质与二氧化碳",
+      "edition": null,
       "display_name": "初中化学 — 碳的单质与二氧化碳",
       "needs_manual_review": false
     },
@@ -3272,8 +3273,8 @@
       "source_id": "gen_mid_che_06.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "一氧化碳的性质",
+      "edition": null,
       "display_name": "初中化学 — 一氧化碳的性质",
       "needs_manual_review": false
     },
@@ -3281,8 +3282,8 @@
       "source_id": "gen_mid_che_07.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "金属材料与合金",
+      "edition": null,
       "display_name": "初中化学 — 金属材料与合金",
       "needs_manual_review": false
     },
@@ -3290,8 +3291,8 @@
       "source_id": "gen_mid_che_08.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "金属的化学性质",
+      "edition": null,
       "display_name": "初中化学 — 金属的化学性质",
       "needs_manual_review": false
     },
@@ -3299,8 +3300,8 @@
       "source_id": "gen_mid_che_09.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "金属资源的利用与保护",
+      "edition": null,
       "display_name": "初中化学 — 金属资源的利用与保护",
       "needs_manual_review": false
     },
@@ -3308,8 +3309,8 @@
       "source_id": "gen_mid_che_10.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "溶液的形成与溶解度",
+      "edition": null,
       "display_name": "初中化学 — 溶液的形成与溶解度",
       "needs_manual_review": false
     },
@@ -3317,8 +3318,8 @@
       "source_id": "gen_mid_che_11.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "溶质的质量分数",
+      "edition": null,
       "display_name": "初中化学 — 溶质的质量分数",
       "needs_manual_review": false
     },
@@ -3326,8 +3327,8 @@
       "source_id": "gen_mid_che_12.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "常见的酸及其性质",
+      "edition": null,
       "display_name": "初中化学 — 常见的酸及其性质",
       "needs_manual_review": false
     },
@@ -3335,8 +3336,8 @@
       "source_id": "gen_mid_che_13.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "常见的碱及其性质",
+      "edition": null,
       "display_name": "初中化学 — 常见的碱及其性质",
       "needs_manual_review": false
     },
@@ -3344,8 +3345,8 @@
       "source_id": "gen_mid_che_14.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "中和反应与pH",
+      "edition": null,
       "display_name": "初中化学 — 中和反应与pH",
       "needs_manual_review": false
     },
@@ -3353,8 +3354,8 @@
       "source_id": "gen_mid_che_15.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "盐与复分解反应",
+      "edition": null,
       "display_name": "初中化学 — 盐与复分解反应",
       "needs_manual_review": false
     },
@@ -3362,8 +3363,8 @@
       "source_id": "gen_mid_che_16.txt",
       "stage": "初中",
       "subject": "化学",
-      "edition": null,
       "knowledge_point": "化学肥料",
+      "edition": null,
       "display_name": "初中化学 — 化学肥料",
       "needs_manual_review": false
     },
@@ -3371,8 +3372,8 @@
       "source_id": "gen_mid_geo_01.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "地球与地球仪",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 地球与地球仪",
       "needs_manual_review": false
     },
@@ -3380,8 +3381,8 @@
       "source_id": "gen_mid_geo_02.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "地球的运动",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 地球的运动",
       "needs_manual_review": false
     },
@@ -3389,8 +3390,8 @@
       "source_id": "gen_mid_geo_03.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "地图的阅读",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 地图的阅读",
       "needs_manual_review": false
     },
@@ -3398,8 +3399,8 @@
       "source_id": "gen_mid_geo_04.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "海陆分布",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 海陆分布",
       "needs_manual_review": false
     },
@@ -3407,8 +3408,8 @@
       "source_id": "gen_mid_geo_05.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "天气与气候",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 天气与气候",
       "needs_manual_review": false
     },
@@ -3416,8 +3417,8 @@
       "source_id": "gen_mid_geo_06.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "气温与降水",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 气温与降水",
       "needs_manual_review": false
     },
@@ -3425,8 +3426,8 @@
       "source_id": "gen_mid_geo_07.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "世界气候类型",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 世界气候类型",
       "needs_manual_review": false
     },
@@ -3434,8 +3435,8 @@
       "source_id": "gen_mid_geo_08.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "人口与人种",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 人口与人种",
       "needs_manual_review": false
     },
@@ -3443,8 +3444,8 @@
       "source_id": "gen_mid_geo_09.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "语言与宗教",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 语言与宗教",
       "needs_manual_review": false
     },
@@ -3452,8 +3453,8 @@
       "source_id": "gen_mid_geo_10.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "亚洲",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 亚洲",
       "needs_manual_review": false
     },
@@ -3461,8 +3462,8 @@
       "source_id": "gen_mid_geo_11.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "东南亚",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 东南亚",
       "needs_manual_review": false
     },
@@ -3470,8 +3471,8 @@
       "source_id": "gen_mid_geo_12.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "中东",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 中东",
       "needs_manual_review": false
     },
@@ -3479,8 +3480,8 @@
       "source_id": "gen_mid_geo_13.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "欧洲西部",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 欧洲西部",
       "needs_manual_review": false
     },
@@ -3488,8 +3489,8 @@
       "source_id": "gen_mid_geo_14.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "中国的疆域",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 中国的疆域",
       "needs_manual_review": false
     },
@@ -3497,8 +3498,8 @@
       "source_id": "gen_mid_geo_15.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "中国的地形",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 中国的地形",
       "needs_manual_review": false
     },
@@ -3506,8 +3507,8 @@
       "source_id": "gen_mid_geo_16.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "中国的地形",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 中国的地形",
       "needs_manual_review": false
     },
@@ -3515,8 +3516,8 @@
       "source_id": "gen_mid_geo_17.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "中国的河流",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 中国的河流",
       "needs_manual_review": false
     },
@@ -3524,8 +3525,8 @@
       "source_id": "gen_mid_geo_18.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "自然资源",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 自然资源",
       "needs_manual_review": false
     },
@@ -3533,8 +3534,8 @@
       "source_id": "gen_mid_geo_19.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "自然资源",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 自然资源",
       "needs_manual_review": false
     },
@@ -3542,8 +3543,8 @@
       "source_id": "gen_mid_geo_20.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "交通",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 交通",
       "needs_manual_review": false
     },
@@ -3551,8 +3552,8 @@
       "source_id": "gen_mid_geo_21.txt",
       "stage": "初中",
       "subject": "地理",
-      "edition": "人教版",
       "knowledge_point": "交通",
+      "edition": "人教版",
       "display_name": "初中地理 · 人教版 — 交通",
       "needs_manual_review": false
     },
@@ -3560,8 +3561,8 @@
       "source_id": "gen_mid_his_01.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "中国早期人类",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 中国早期人类",
       "needs_manual_review": false
     },
@@ -3569,8 +3570,8 @@
       "source_id": "gen_mid_his_02.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "夏商周",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 夏商周",
       "needs_manual_review": false
     },
@@ -3578,8 +3579,8 @@
       "source_id": "gen_mid_his_03.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "百家争鸣",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 百家争鸣",
       "needs_manual_review": false
     },
@@ -3587,8 +3588,8 @@
       "source_id": "gen_mid_his_04.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "秦统一中国",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 秦统一中国",
       "needs_manual_review": false
     },
@@ -3596,8 +3597,8 @@
       "source_id": "gen_mid_his_05.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "汉武帝",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 汉武帝",
       "needs_manual_review": false
     },
@@ -3605,8 +3606,8 @@
       "source_id": "gen_mid_his_06.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "丝绸之路",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 丝绸之路",
       "needs_manual_review": false
     },
@@ -3614,8 +3615,8 @@
       "source_id": "gen_mid_his_07.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "三国鼎立",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 三国鼎立",
       "needs_manual_review": false
     },
@@ -3623,8 +3624,8 @@
       "source_id": "gen_mid_his_08.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "隋唐繁荣",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 隋唐繁荣",
       "needs_manual_review": false
     },
@@ -3632,8 +3633,8 @@
       "source_id": "gen_mid_his_09.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "宋元经济",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 宋元经济",
       "needs_manual_review": false
     },
@@ -3641,8 +3642,8 @@
       "source_id": "gen_mid_his_10.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "明朝统治",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 明朝统治",
       "needs_manual_review": false
     },
@@ -3650,8 +3651,8 @@
       "source_id": "gen_mid_his_11.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "清朝前期",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 清朝前期",
       "needs_manual_review": false
     },
@@ -3659,8 +3660,8 @@
       "source_id": "gen_mid_his_12.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "鸦片战争",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 鸦片战争",
       "needs_manual_review": false
     },
@@ -3668,8 +3669,8 @@
       "source_id": "gen_mid_his_13.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "洋务运动",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 洋务运动",
       "needs_manual_review": false
     },
@@ -3677,8 +3678,8 @@
       "source_id": "gen_mid_his_14.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "甲午战争",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 甲午战争",
       "needs_manual_review": false
     },
@@ -3686,8 +3687,8 @@
       "source_id": "gen_mid_his_15.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "戊戌变法",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 戊戌变法",
       "needs_manual_review": false
     },
@@ -3695,8 +3696,8 @@
       "source_id": "gen_mid_his_16.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "辛亥革命",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 辛亥革命",
       "needs_manual_review": false
     },
@@ -3704,8 +3705,8 @@
       "source_id": "gen_mid_his_17.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "新文化运动",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 新文化运动",
       "needs_manual_review": false
     },
@@ -3713,8 +3714,8 @@
       "source_id": "gen_mid_his_18.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "五四运动",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 五四运动",
       "needs_manual_review": false
     },
@@ -3722,8 +3723,8 @@
       "source_id": "gen_mid_his_19.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "中共成立",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 中共成立",
       "needs_manual_review": false
     },
@@ -3731,8 +3732,8 @@
       "source_id": "gen_mid_his_20.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "红军长征",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 红军长征",
       "needs_manual_review": false
     },
@@ -3740,8 +3741,8 @@
       "source_id": "gen_mid_his_21.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "抗日战争",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 抗日战争",
       "needs_manual_review": false
     },
@@ -3749,8 +3750,8 @@
       "source_id": "gen_mid_his_22.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "解放战争",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 解放战争",
       "needs_manual_review": false
     },
@@ -3758,8 +3759,8 @@
       "source_id": "gen_mid_his_23.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "新中国成立",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 新中国成立",
       "needs_manual_review": false
     },
@@ -3767,8 +3768,8 @@
       "source_id": "gen_mid_his_24.txt",
       "stage": "初中",
       "subject": "历史",
-      "edition": "统编版",
       "knowledge_point": "改革开放",
+      "edition": "统编版",
       "display_name": "初中历史 · 统编版 — 改革开放",
       "needs_manual_review": false
     },
@@ -3776,8 +3777,8 @@
       "source_id": "gen_mid_mat_01.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "有理数的混合运算",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 有理数的混合运算",
       "needs_manual_review": false
     },
@@ -3785,8 +3786,8 @@
       "source_id": "gen_mid_mat_02.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "整式的加减",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 整式的加减",
       "needs_manual_review": false
     },
@@ -3794,8 +3795,8 @@
       "source_id": "gen_mid_mat_03.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "一元一次方程的应用",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 一元一次方程的应用",
       "needs_manual_review": false
     },
@@ -3803,8 +3804,8 @@
       "source_id": "gen_mid_mat_04.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "二元一次方程组",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 二元一次方程组",
       "needs_manual_review": false
     },
@@ -3812,8 +3813,8 @@
       "source_id": "gen_mid_mat_05.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "不等式与不等式组",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 不等式与不等式组",
       "needs_manual_review": false
     },
@@ -3821,8 +3822,8 @@
       "source_id": "gen_mid_mat_06.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "整式的乘法与因式分解",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 整式的乘法与因式分解",
       "needs_manual_review": false
     },
@@ -3830,8 +3831,8 @@
       "source_id": "gen_mid_mat_07.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "正比例函数与一次函数",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 正比例函数与一次函数",
       "needs_manual_review": false
     },
@@ -3839,8 +3840,8 @@
       "source_id": "gen_mid_mat_08.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "实数与二次根式",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 实数与二次根式",
       "needs_manual_review": false
     },
@@ -3848,8 +3849,8 @@
       "source_id": "gen_mid_mat_09.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "平面直角坐标系",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 平面直角坐标系",
       "needs_manual_review": false
     },
@@ -3857,8 +3858,8 @@
       "source_id": "gen_mid_mat_10.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "正比例函数与一次函数",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 正比例函数与一次函数",
       "needs_manual_review": false
     },
@@ -3866,8 +3867,8 @@
       "source_id": "gen_mid_mat_11.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "平行四边形与特殊四边形",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 平行四边形与特殊四边形",
       "needs_manual_review": false
     },
@@ -3875,8 +3876,8 @@
       "source_id": "gen_mid_mat_12.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "数据的集中趋势",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 数据的集中趋势",
       "needs_manual_review": false
     },
@@ -3884,8 +3885,8 @@
       "source_id": "gen_mid_mat_13.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "数据的波动程度",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 数据的波动程度",
       "needs_manual_review": false
     },
@@ -3893,8 +3894,8 @@
       "source_id": "gen_mid_mat_14.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "勾股定理及其应用",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 勾股定理及其应用",
       "needs_manual_review": false
     },
@@ -3902,8 +3903,8 @@
       "source_id": "gen_mid_mat_15.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "平行四边形与特殊四边形",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 平行四边形与特殊四边形",
       "needs_manual_review": false
     },
@@ -3911,8 +3912,8 @@
       "source_id": "gen_mid_mat_16.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "圆的性质",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 圆的性质",
       "needs_manual_review": false
     },
@@ -3920,8 +3921,8 @@
       "source_id": "gen_mid_mat_17.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "相似三角形",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 相似三角形",
       "needs_manual_review": false
     },
@@ -3929,8 +3930,8 @@
       "source_id": "gen_mid_mat_18.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "锐角三角函数",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 锐角三角函数",
       "needs_manual_review": false
     },
@@ -3938,8 +3939,8 @@
       "source_id": "gen_mid_mat_19.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "数据的集中趋势",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 数据的集中趋势",
       "needs_manual_review": false
     },
@@ -3947,8 +3948,8 @@
       "source_id": "gen_mid_mat_20.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "数据的波动程度",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 数据的波动程度",
       "needs_manual_review": false
     },
@@ -3956,8 +3957,8 @@
       "source_id": "gen_mid_mat_21.txt",
       "stage": "初中",
       "subject": "数学",
-      "edition": "浙教版",
       "knowledge_point": "概率初步",
+      "edition": "浙教版",
       "display_name": "初中数学 · 浙教版 — 概率初步",
       "needs_manual_review": false
     },
@@ -3965,8 +3966,8 @@
       "source_id": "gen_mid_phy_01.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "机械运动与参照物",
+      "edition": null,
       "display_name": "初中物理 — 机械运动与参照物",
       "needs_manual_review": false
     },
@@ -3974,8 +3975,8 @@
       "source_id": "gen_mid_phy_02.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "速度与匀速直线运动",
+      "edition": null,
       "display_name": "初中物理 — 速度与匀速直线运动",
       "needs_manual_review": false
     },
@@ -3983,8 +3984,8 @@
       "source_id": "gen_mid_phy_03.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "质量与密度",
+      "edition": null,
       "display_name": "初中物理 — 质量与密度",
       "needs_manual_review": false
     },
@@ -3992,8 +3993,8 @@
       "source_id": "gen_mid_phy_04.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "力的作用效果与重力弹力摩擦力",
+      "edition": null,
       "display_name": "初中物理 — 力的作用效果与重力弹力摩擦力",
       "needs_manual_review": false
     },
@@ -4001,8 +4002,8 @@
       "source_id": "gen_mid_phy_05.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "二力平衡与牛顿第一定律",
+      "edition": null,
       "display_name": "初中物理 — 二力平衡与牛顿第一定律",
       "needs_manual_review": false
     },
@@ -4010,8 +4011,8 @@
       "source_id": "gen_mid_phy_06.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "固体压强与液体压强",
+      "edition": null,
       "display_name": "初中物理 — 固体压强与液体压强",
       "needs_manual_review": false
     },
@@ -4019,8 +4020,8 @@
       "source_id": "gen_mid_phy_07.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "大气压强与流体压强",
+      "edition": null,
       "display_name": "初中物理 — 大气压强与流体压强",
       "needs_manual_review": false
     },
@@ -4028,8 +4029,8 @@
       "source_id": "gen_mid_phy_08.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "浮力与阿基米德原理",
+      "edition": null,
       "display_name": "初中物理 — 浮力与阿基米德原理",
       "needs_manual_review": false
     },
@@ -4037,8 +4038,8 @@
       "source_id": "gen_mid_phy_09.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "浮沉条件与应用",
+      "edition": null,
       "display_name": "初中物理 — 浮沉条件与应用",
       "needs_manual_review": false
     },
@@ -4046,8 +4047,8 @@
       "source_id": "gen_mid_phy_10.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "杠杆与滑轮",
+      "edition": null,
       "display_name": "初中物理 — 杠杆与滑轮",
       "needs_manual_review": false
     },
@@ -4055,8 +4056,8 @@
       "source_id": "gen_mid_phy_11.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "功与功率",
+      "edition": null,
       "display_name": "初中物理 — 功与功率",
       "needs_manual_review": false
     },
@@ -4064,8 +4065,8 @@
       "source_id": "gen_mid_phy_12.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "机械效率",
+      "edition": null,
       "display_name": "初中物理 — 机械效率",
       "needs_manual_review": false
     },
@@ -4073,8 +4074,8 @@
       "source_id": "gen_mid_phy_13.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "动能与势能",
+      "edition": null,
       "display_name": "初中物理 — 动能与势能",
       "needs_manual_review": false
     },
@@ -4082,8 +4083,8 @@
       "source_id": "gen_mid_phy_14.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "分子热运动与内能",
+      "edition": null,
       "display_name": "初中物理 — 分子热运动与内能",
       "needs_manual_review": false
     },
@@ -4091,8 +4092,8 @@
       "source_id": "gen_mid_phy_15.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "比热容与热量计算",
+      "edition": null,
       "display_name": "初中物理 — 比热容与热量计算",
       "needs_manual_review": false
     },
@@ -4100,8 +4101,8 @@
       "source_id": "gen_mid_phy_16.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "热机与热机效率",
+      "edition": null,
       "display_name": "初中物理 — 热机与热机效率",
       "needs_manual_review": false
     },
@@ -4109,8 +4110,8 @@
       "source_id": "gen_mid_phy_17.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电荷与电路",
+      "edition": null,
       "display_name": "初中物理 — 电荷与电路",
       "needs_manual_review": false
     },
@@ -4118,8 +4119,8 @@
       "source_id": "gen_mid_phy_18.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电流与电压",
+      "edition": null,
       "display_name": "初中物理 — 电流与电压",
       "needs_manual_review": false
     },
@@ -4127,8 +4128,8 @@
       "source_id": "gen_mid_phy_19.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电阻与变阻器",
+      "edition": null,
       "display_name": "初中物理 — 电阻与变阻器",
       "needs_manual_review": false
     },
@@ -4136,8 +4137,8 @@
       "source_id": "gen_mid_phy_20.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "欧姆定律及其应用",
+      "edition": null,
       "display_name": "初中物理 — 欧姆定律及其应用",
       "needs_manual_review": false
     },
@@ -4145,8 +4146,8 @@
       "source_id": "gen_mid_phy_21.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电功与电功率",
+      "edition": null,
       "display_name": "初中物理 — 电功与电功率",
       "needs_manual_review": false
     },
@@ -4154,8 +4155,8 @@
       "source_id": "gen_mid_phy_22.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "焦耳定律与电热",
+      "edition": null,
       "display_name": "初中物理 — 焦耳定律与电热",
       "needs_manual_review": false
     },
@@ -4163,8 +4164,8 @@
       "source_id": "gen_mid_phy_23.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "家庭电路与安全用电",
+      "edition": null,
       "display_name": "初中物理 — 家庭电路与安全用电",
       "needs_manual_review": false
     },
@@ -4172,8 +4173,8 @@
       "source_id": "gen_mid_phy_24.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "磁现象与磁场",
+      "edition": null,
       "display_name": "初中物理 — 磁现象与磁场",
       "needs_manual_review": false
     },
@@ -4181,8 +4182,8 @@
       "source_id": "gen_mid_phy_25.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电生磁与电磁铁",
+      "edition": null,
       "display_name": "初中物理 — 电生磁与电磁铁",
       "needs_manual_review": false
     },
@@ -4190,8 +4191,8 @@
       "source_id": "gen_mid_phy_26.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电动机与发电机",
+      "edition": null,
       "display_name": "初中物理 — 电动机与发电机",
       "needs_manual_review": false
     },
@@ -4199,8 +4200,8 @@
       "source_id": "gen_mid_phy_27.txt",
       "stage": "初中",
       "subject": "物理",
-      "edition": null,
       "knowledge_point": "电磁波与信息传递",
+      "edition": null,
       "display_name": "初中物理 — 电磁波与信息传递",
       "needs_manual_review": false
     },
@@ -4208,8 +4209,8 @@
       "source_id": "gen_mid_pol_01.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "个人品德与修养",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 个人品德与修养",
       "needs_manual_review": false
     },
@@ -4217,8 +4218,8 @@
       "source_id": "gen_mid_pol_02.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "家庭美德与亲情",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 家庭美德与亲情",
       "needs_manual_review": false
     },
@@ -4226,8 +4227,8 @@
       "source_id": "gen_mid_pol_03.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "社会公德与规则",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 社会公德与规则",
       "needs_manual_review": false
     },
@@ -4235,8 +4236,8 @@
       "source_id": "gen_mid_pol_04.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "法律基础知识",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 法律基础知识",
       "needs_manual_review": false
     },
@@ -4244,8 +4245,8 @@
       "source_id": "gen_mid_pol_05.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "宪法与公民权利",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 宪法与公民权利",
       "needs_manual_review": false
     },
@@ -4253,8 +4254,8 @@
       "source_id": "gen_mid_pol_06.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "公民的权利与义务",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 公民的权利与义务",
       "needs_manual_review": false
     },
@@ -4262,8 +4263,8 @@
       "source_id": "gen_mid_pol_07.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "基本国情与国策",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 基本国情与国策",
       "needs_manual_review": false
     },
@@ -4271,8 +4272,8 @@
       "source_id": "gen_mid_pol_08.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "改革开放与成就",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 改革开放与成就",
       "needs_manual_review": false
     },
@@ -4280,8 +4281,8 @@
       "source_id": "gen_mid_pol_09.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "中国特色社会主义",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 中国特色社会主义",
       "needs_manual_review": false
     },
@@ -4289,8 +4290,8 @@
       "source_id": "gen_mid_pol_10.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "共同富裕与共享发展",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 共同富裕与共享发展",
       "needs_manual_review": false
     },
@@ -4298,8 +4299,8 @@
       "source_id": "gen_mid_pol_11.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "民族团结与祖国统一",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 民族团结与祖国统一",
       "needs_manual_review": false
     },
@@ -4307,8 +4308,8 @@
       "source_id": "gen_mid_pol_12.txt",
       "stage": "初中",
       "subject": "道德与法治",
-      "edition": "统编版",
       "knowledge_point": "国际视野与全球观念",
+      "edition": "统编版",
       "display_name": "初中道德与法治 · 统编版 — 国际视野与全球观念",
       "needs_manual_review": false
     }
