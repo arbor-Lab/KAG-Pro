@@ -10,6 +10,7 @@ import {
   buildUnifiedReferences,
   type UnifiedReferenceItem,
 } from '../../utils/studyFormatter';
+import type { SourceFormattingContext } from '../../utils/textbookSourceMeta';
 
 /**
  * Token-backed Prism theme — zero hardcoded hex values in component code.
@@ -210,7 +211,7 @@ function InlineCitation({ reference, onClick, onHover }: InlineCitationProps) {
         <span
           id={tooltipId}
           role="tooltip"
-          className={`pointer-events-none absolute bottom-full z-30 mb-1.5 block w-60 max-w-[72vw] rounded-[var(--radius-md)] border px-3 py-2 text-left text-[12px] font-normal leading-[1.5] whitespace-normal ${alignClass}`}
+          className={`pointer-events-none absolute bottom-full z-30 mb-1.5 block w-72 max-w-[78vw] rounded-[var(--radius-md)] border px-3 py-2 text-left text-[12px] font-normal leading-[1.5] whitespace-normal ${alignClass}`}
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-default)',
@@ -218,9 +219,9 @@ function InlineCitation({ reference, onClick, onHover }: InlineCitationProps) {
             boxShadow: 'var(--shadow-sm)',
           }}
         >
-          <span className="flex items-center justify-between gap-2">
+          <span className="flex items-start justify-between gap-2">
             <span
-              className="truncate font-semibold"
+              className="font-semibold leading-snug"
               style={{ color: 'var(--text-primary)' }}
             >
               [{reference.index}] {reference.displayName}
@@ -254,10 +255,38 @@ function InlineCitation({ reference, onClick, onHover }: InlineCitationProps) {
   );
 }
 
+const CITE_CLUSTER_RE =
+  /((?:\[(?:来源|教材|参考|资料)?\d{1,2}\][ \t]*)+)([。！？，；：、.,!?;:）”’》」』】]*)/g;
+const SINGLE_CITE_RE = /\[(?:来源|教材|参考|资料)?(\d{1,2})\]/g;
+const ANCHOR_TAIL_RE =
+  /(?:[A-Za-z0-9._%+-]{1,14}|[\u4e00-\u9fff]{1,2})[）”’》」』】]*$/;
+
 /**
- * Replaces inline numeric citations like `[1]` or `[来源1]` in text children
- * with subtle superscript citations when matching references exist.
- * Math elements rendered by rehype-katex are skipped safely.
+ * Split trailing anchor token (last word or 1–2 CJK chars + closing bracket)
+ * so it binds atomically with inline citation superscripts and trailing punctuation.
+ */
+function splitCitationAnchor(beforeText: string): {
+  prefix: string;
+  anchor: string;
+} {
+  const trimmedRight = beforeText.replace(/[ \t]+$/, '');
+  if (!trimmedRight) {
+    return { prefix: '', anchor: '' };
+  }
+  const anchorMatch = ANCHOR_TAIL_RE.exec(trimmedRight);
+  if (!anchorMatch) {
+    return { prefix: trimmedRight, anchor: '' };
+  }
+  const anchor = anchorMatch[0];
+  const prefix = trimmedRight.slice(0, trimmedRight.length - anchor.length);
+  return { prefix, anchor };
+}
+
+/**
+ * Replaces inline numeric citations like `[1]` or `[1][2]` in text children
+ * with subtle superscript citations bound atomically with their preceding word
+ * and trailing punctuation inside `.study-citation-group` (preventing orphan
+ * citations or punctuation wrapping alone onto a new line).
  */
 function renderWithCitations(
   children: React.ReactNode,
@@ -267,46 +296,87 @@ function renderWithCitations(
 ): React.ReactNode {
   if (refMap.size === 0) return children;
 
-  return React.Children.map(children, (child) => {
-    if (typeof child === 'string') {
-      const regex = /\[(?:来源|教材|参考|资料)?(\d{1,2})\]/g;
-      if (!regex.test(child)) return child;
-      regex.lastIndex = 0;
+  const childArray = React.Children.toArray(children);
+  const output: React.ReactNode[] = [];
 
-      const nodes: React.ReactNode[] = [];
+  for (let cIdx = 0; cIdx < childArray.length; cIdx += 1) {
+    const child = childArray[cIdx];
+
+    if (typeof child === 'string') {
+      CITE_CLUSTER_RE.lastIndex = 0;
+      if (!CITE_CLUSTER_RE.test(child)) {
+        output.push(child);
+        continue;
+      }
+      CITE_CLUSTER_RE.lastIndex = 0;
+
       let lastIndex = 0;
       let match: RegExpExecArray | null;
 
-      while ((match = regex.exec(child)) !== null) {
-        const idx = Number.parseInt(match[1], 10);
-        const refItem = refMap.get(idx);
-        if (!refItem) continue;
+      while ((match = CITE_CLUSTER_RE.exec(child)) !== null) {
+        const rawCluster = match[1];
+        const trailingPunct = match[2] || '';
 
-        if (match.index > lastIndex) {
-          // Avoid leaving a trailing regular space that lets [1] orphan on the next line
-          const beforeText = child.slice(lastIndex, match.index).replace(/[ \t]+$/, '');
-          if (beforeText) {
-            nodes.push(beforeText);
+        const matchedRefs: UnifiedReferenceItem[] = [];
+        SINGLE_CITE_RE.lastIndex = 0;
+        let single: RegExpExecArray | null;
+        while ((single = SINGLE_CITE_RE.exec(rawCluster)) !== null) {
+          const idx = Number.parseInt(single[1], 10);
+          const refItem = refMap.get(idx);
+          if (refItem) {
+            matchedRefs.push(refItem);
           }
         }
 
-        nodes.push(
-          <InlineCitation
-            key={`${match.index}-${idx}`}
-            reference={refItem}
-            onClick={onCitationClick}
-            onHover={onCitationHover}
-          />,
+        if (matchedRefs.length === 0) {
+          continue;
+        }
+
+        const beforeSlice = child.slice(lastIndex, match.index);
+        const { prefix, anchor } = splitCitationAnchor(beforeSlice);
+
+        if (prefix) {
+          output.push(prefix);
+        }
+
+        // If the citation immediately follows an inline element (e.g. KaTeX math or <code>),
+        // bind that preceding inline node into the atomic no-wrap citation group.
+        let boundPrevNode: React.ReactNode = null;
+        if (!anchor && !prefix && output.length > 0) {
+          const prev = output[output.length - 1];
+          if (React.isValidElement(prev)) {
+            boundPrevNode = output.pop() ?? null;
+          }
+        }
+
+        output.push(
+          <span
+            key={`cg-${cIdx}-${match.index}`}
+            className="study-citation-group"
+          >
+            {boundPrevNode}
+            {anchor}
+            {matchedRefs.map((refItem, rIdx) => (
+              <InlineCitation
+                key={`${match!.index}-${refItem.index}-${rIdx}`}
+                reference={refItem}
+                onClick={onCitationClick}
+                onHover={onCitationHover}
+              />
+            ))}
+            {trailingPunct}
+          </span>,
         );
 
         lastIndex = match.index + match[0].length;
       }
 
-      if (lastIndex === 0) return child;
-      if (lastIndex < child.length) {
-        nodes.push(child.slice(lastIndex));
+      if (lastIndex === 0) {
+        output.push(child);
+      } else if (lastIndex < child.length) {
+        output.push(child.slice(lastIndex));
       }
-      return nodes;
+      continue;
     }
 
     if (React.isValidElement<{ children?: React.ReactNode; className?: string }>(child)) {
@@ -316,31 +386,39 @@ function renderWithCitations(
         typeof className === 'string' &&
         (className.includes('katex') || className.includes('math'))
       ) {
-        return child;
+        output.push(child);
+        continue;
       }
       if (child.type === 'code' || child.type === 'pre') {
-        return child;
+        output.push(child);
+        continue;
       }
       if (child.props && child.props.children !== undefined) {
-        return React.cloneElement(child, {
-          children: renderWithCitations(
-            child.props.children,
-            refMap,
-            onCitationClick,
-            onCitationHover,
-          ),
-        });
+        output.push(
+          React.cloneElement(child, {
+            children: renderWithCitations(
+              child.props.children,
+              refMap,
+              onCitationClick,
+              onCitationHover,
+            ),
+          }),
+        );
+        continue;
       }
     }
 
-    return child;
-  });
+    output.push(child);
+  }
+
+  return output;
 }
 
 export interface MarkdownRendererProps {
   content: string;
   sources?: SourceItem[];
   citations?: CitationItem[];
+  sourceContext?: SourceFormattingContext;
   isStreaming?: boolean;
   onCitationClick?: (sourceIndex: number) => void;
   onCitationHover?: (refIndex: number | null) => void;
@@ -350,6 +428,7 @@ export function MarkdownRenderer({
   content,
   sources,
   citations,
+  sourceContext,
   isStreaming = false,
   onCitationClick,
   onCitationHover,
@@ -360,13 +439,13 @@ export function MarkdownRenderer({
   onCitationHoverRef.current = onCitationHover;
 
   const refMap = useMemo(() => {
-    const unified = buildUnifiedReferences(sources, citations);
+    const unified = buildUnifiedReferences(sources, citations, sourceContext);
     const map = new Map<number, UnifiedReferenceItem>();
     for (const item of unified) {
       map.set(item.index, item);
     }
     return map;
-  }, [sources, citations]);
+  }, [sources, citations, sourceContext]);
 
   const components = useMemo<Components>(
     () => {

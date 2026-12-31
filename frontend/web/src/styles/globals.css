@@ -328,6 +328,11 @@
     margin: 0;
   }
 
+  /* Atomic inline citation group: keeps preceding word/chars + [1][2] + trailing punctuation together */
+  .study-citation-group {
+    white-space: nowrap;
+  }
+
   /* Muted superscript inline citation [1][2] */
   .study-citation-sup {
     position: relative;

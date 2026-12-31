@@ -93,6 +93,16 @@ export function SupportingPane({
           <SourceEvidenceTab
             sources={message?.sources}
             highlightedIndex={highlightedSourceIndex}
+            sourceContext={
+              message
+                ? {
+                    stage: message.stage,
+                    analysis: message.analysis,
+                    kgEnrichment: message.kgEnrichment,
+                    kpId: message.guidedState?.kp_id,
+                  }
+                : undefined
+            }
           />
         ) : null}
         {activeTab === 'kg' ? (

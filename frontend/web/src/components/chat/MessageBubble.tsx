@@ -24,6 +24,7 @@ import {
   parseGuidedAnswer,
   stripQuizCardMarkup,
 } from '../../utils/studyFormatter';
+import type { SourceFormattingContext } from '../../utils/textbookSourceMeta';
 import { PhotoProblemCard } from '../multimodal/PhotoProblemCard';
 import { ProactiveImageStrip } from '../multimodal/ProactiveImageStrip';
 import { CitationSourceList } from './CitationSourceList';
@@ -74,9 +75,24 @@ export function MessageBubble({
   const [favoriteHint, setFavoriteHint] = useState<string | null>(null);
   const [activeRefIndex, setActiveRefIndex] = useState<number | null>(null);
 
+  const sourceContext = useMemo<SourceFormattingContext>(
+    () => ({
+      stage: message.stage,
+      analysis: message.analysis,
+      kgEnrichment: message.kgEnrichment,
+      kpId: message.guidedState?.kp_id,
+    }),
+    [
+      message.stage,
+      message.analysis,
+      message.kgEnrichment,
+      message.guidedState?.kp_id,
+    ],
+  );
+
   const references = useMemo(
-    () => buildUnifiedReferences(message.sources, message.citations),
-    [message.sources, message.citations],
+    () => buildUnifiedReferences(message.sources, message.citations, sourceContext),
+    [message.sources, message.citations, sourceContext],
   );
 
   const isGuided = message.mode === 'guided';
@@ -301,6 +317,7 @@ export function MessageBubble({
         aborted={message.aborted}
         durationMs={message.durationMs}
         sources={message.sources}
+        sourceContext={sourceContext}
         verification={verification}
         timings={message.timings}
       />
@@ -314,6 +331,7 @@ export function MessageBubble({
                 content={parsedGuided.scaffoldingMarkdown}
                 sources={message.sources}
                 citations={message.citations}
+                sourceContext={sourceContext}
                 isStreaming={Boolean(message.isStreaming) && !parsedGuided.trailingQuestion}
                 onCitationClick={handleCitationClick}
                 onCitationHover={setActiveRefIndex}
@@ -325,6 +343,7 @@ export function MessageBubble({
                 question={parsedGuided.trailingQuestion}
                 sources={message.sources}
                 citations={message.citations}
+                sourceContext={sourceContext}
                 isStreaming={Boolean(message.isStreaming)}
                 canRevealFullExplanation={canRevealFullExplanation}
                 isBusy={isBusy}
@@ -371,6 +390,7 @@ export function MessageBubble({
                   content={parsedDirect.leadSentence}
                   sources={message.sources}
                   citations={message.citations}
+                  sourceContext={sourceContext}
                   isStreaming={Boolean(message.isStreaming) && !parsedDirect.bodyMarkdown}
                   onCitationClick={handleCitationClick}
                   onCitationHover={setActiveRefIndex}
@@ -383,6 +403,7 @@ export function MessageBubble({
                 content={parsedDirect.bodyMarkdown}
                 sources={message.sources}
                 citations={message.citations}
+                sourceContext={sourceContext}
                 isStreaming={Boolean(message.isStreaming)}
                 onCitationClick={handleCitationClick}
                 onCitationHover={setActiveRefIndex}
@@ -394,6 +415,7 @@ export function MessageBubble({
             content={cleanedContent}
             sources={message.sources}
             citations={message.citations}
+            sourceContext={sourceContext}
             isStreaming={Boolean(message.isStreaming)}
             onCitationClick={handleCitationClick}
             onCitationHover={setActiveRefIndex}

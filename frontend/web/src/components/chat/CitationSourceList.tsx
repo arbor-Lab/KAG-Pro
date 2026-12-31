@@ -73,7 +73,7 @@ export function CitationSourceList({
             const isHighlighted = activeReferenceIndex === ref.index;
             const scorePct = Math.round((ref.score ?? 0) * 100);
             return (
-              <li key={`${ref.index}-${ref.source}`}>
+              <li key={`ref-${ref.index}-${ref.sourceArrayIndex}`}>
                 <button
                   type="button"
                   onClick={() => onSelectReference(ref.sourceArrayIndex)}
@@ -111,7 +111,7 @@ export function CitationSourceList({
                       <span
                         className="truncate text-[13px] font-medium group-hover:text-[var(--accent-primary)]"
                         style={{ color: 'var(--text-secondary)' }}
-                        title={ref.source}
+                        title={ref.displayName}
                       >
                         {ref.displayName}
                       </span>

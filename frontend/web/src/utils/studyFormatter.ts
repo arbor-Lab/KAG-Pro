@@ -1,4 +1,8 @@
 import type { CitationItem, GuidedState, SourceItem } from '../types/api';
+import {
+  formatTextbookSource,
+  type SourceFormattingContext,
+} from './textbookSourceMeta';
 
 const COMPLETE_QUIZ_CARD_RE = /<<<QUIZ_CARD>>>[\s\S]*?<<<END_QUIZ_CARD>>>/g;
 const TRAILING_PARTIAL_QUIZ_RE = /\n*<<<(?:Q(?:U(?:I(?:Z(?:_(?:C(?:A(?:R(?:D(?:>(?:>(?:>[\s\S]*)?)?)?)?)?)?)?)?)?)?)?)?$/;
@@ -476,7 +480,13 @@ export function extractFirstStepHint(
 
 export interface UnifiedReferenceItem {
   index: number;
+  /** Internal opaque identifier used strictly in JS logic (never rendered to users) */
   source: string;
+  /** User-facing textbook label, e.g. "高中生物 · 浙科版" */
+  textbookLabel: string;
+  /** User-facing knowledge point / topic, e.g. "核酸与遗传信息" */
+  topic: string;
+  /** Combined user-facing label: "高中生物 · 浙科版 — 核酸与遗传信息" */
   displayName: string;
   score: number;
   text: string;
@@ -484,21 +494,25 @@ export interface UnifiedReferenceItem {
 }
 
 /**
- * Format raw textbook filenames cleanly while keeping semantic labels intact.
+ * Format raw textbook identifiers into user-facing "学段学科 · 版本 — 知识点" labels.
  */
-export function formatSourceDisplayName(source: string): string {
-  const cleaned = (source || '').trim();
-  if (!cleaned) return '教材片段';
-  return cleaned.replace(/\.(txt|md|pdf)$/i, '');
+export function formatSourceDisplayName(
+  source: string,
+  chunkText = '',
+  context?: SourceFormattingContext,
+): string {
+  return formatTextbookSource(source, chunkText, context).fullLabel;
 }
 
 /**
  * Merge `sources` and `citations` into a single 1-based ordered reference list
- * matching inline `[1]` / `[2]` markers 1-to-1.
+ * matching inline `[1]` / `[2]` markers 1-to-1, with all user-facing names
+ * packaged via the centralized Wenzhou textbook edition mapping.
  */
 export function buildUnifiedReferences(
   sources?: SourceItem[],
   citations?: CitationItem[],
+  context?: SourceFormattingContext,
 ): UnifiedReferenceItem[] {
   const srcList = sources ?? [];
   const citeList = citations ?? [];
@@ -507,11 +521,14 @@ export function buildUnifiedReferences(
     return srcList.map((src, idx) => {
       const refIdx = src.citation_index ?? idx + 1;
       const matchingCite = citeList.find((c) => c.index === refIdx);
-      const rawSource = src.source || matchingCite?.source || '教材片段';
+      const rawSource = src.source || matchingCite?.source || '';
+      const formatted = formatTextbookSource(rawSource, src.text || '', context);
       return {
         index: refIdx,
         source: rawSource,
-        displayName: formatSourceDisplayName(rawSource),
+        textbookLabel: formatted.textbookLabel,
+        topic: formatted.topic,
+        displayName: formatted.fullLabel,
         score: typeof src.score === 'number' ? src.score : matchingCite?.score ?? 0,
         text: src.text || '',
         sourceArrayIndex: idx,
@@ -520,14 +537,20 @@ export function buildUnifiedReferences(
   }
 
   if (citeList.length > 0) {
-    return citeList.map((cite, idx) => ({
-      index: cite.index || idx + 1,
-      source: cite.source || '教材片段',
-      displayName: formatSourceDisplayName(cite.source || '教材片段'),
-      score: cite.score ?? 0,
-      text: '',
-      sourceArrayIndex: idx,
-    }));
+    return citeList.map((cite, idx) => {
+      const rawSource = cite.source || '';
+      const formatted = formatTextbookSource(rawSource, '', context);
+      return {
+        index: cite.index || idx + 1,
+        source: rawSource,
+        textbookLabel: formatted.textbookLabel,
+        topic: formatted.topic,
+        displayName: formatted.fullLabel,
+        score: cite.score ?? 0,
+        text: '',
+        sourceArrayIndex: idx,
+      };
+    });
   }
 
   return [];

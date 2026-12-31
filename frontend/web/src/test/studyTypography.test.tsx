@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComposerBar } from '../components/chat/ComposerBar';
 import { MessageBubble } from '../components/chat/MessageBubble';
 import { QuizCardPanel } from '../components/chat/QuizCardPanel';
+import { SourceEvidenceTab } from '../components/inspector/SourceEvidenceTab';
 import { useChatStore } from '../stores/chatStore';
 import type { TutorMode } from '../types/api';
 import type { ChatMessage } from '../types/chat';
@@ -13,6 +14,12 @@ import {
   parseGuidedAnswer,
   stripQuizCardMarkup,
 } from '../utils/studyFormatter';
+import {
+  formatTextbookSource,
+  lookupTextbookEdition,
+  sanitizeReasoningDetail,
+  WENZHOU_TEXTBOOK_EDITIONS,
+} from '../utils/textbookSourceMeta';
 
 function createSseResponse(frames: string[]): Response {
   const encoder = new TextEncoder();
@@ -127,12 +134,15 @@ describe('Direct mode typography, muted superscript citations, and source layeri
       />,
     );
 
-    // Lightweight lead callout contains first sentence
+    // Lightweight lead callout contains first sentence and binds [1]。 inside .study-citation-group
     const lead = screen.getByTestId('direct-lead-conclusion');
     expect(lead).toHaveTextContent('原电池中发生氧化反应的是负极');
+    const leadGroup = lead.querySelector('.study-citation-group');
+    expect(leadGroup).not.toBeNull();
+    expect(leadGroup?.textContent).toBe('负极1。');
 
-    // Superscript citation button with hover tooltip and click inspector trigger
-    const cite1 = screen.getByLabelText(/查看来源 \[1\]/);
+    // Superscript citation button uses packaged textbook label (never raw filename)
+    const cite1 = screen.getByLabelText(/查看来源 \[1\]：高中化学 · 苏教版/);
     expect(cite1.tagName).toBe('BUTTON');
     expect(cite1.closest('sup')).not.toBeNull();
 
@@ -140,7 +150,11 @@ describe('Direct mode typography, muted superscript citations, and source layeri
     expect(screen.queryByLabelText(/查看来源 \[3\]/)).toBeNull();
 
     fireEvent.focus(cite1);
-    expect(screen.getByText('原电池负极失去电子发生氧化反应。', { selector: '[role="tooltip"] *' })).toBeInTheDocument();
+    const tooltip = document.querySelector('[role="tooltip"]');
+    expect(tooltip).not.toBeNull();
+    expect(tooltip?.textContent).toContain('高中化学 · 苏教版');
+    expect(tooltip?.textContent).toContain('原电池负极失去电子发生氧化反应。');
+    expect(tooltip?.textContent).not.toMatch(/gen_|\.txt/i);
 
     fireEvent.click(cite1);
     expect(onOpenInspector).toHaveBeenCalledWith('msg_direct_1', 'sources', 0);
@@ -148,10 +162,10 @@ describe('Direct mode typography, muted superscript citations, and source layeri
     // Centered display math block renders with .katex-display
     expect(document.querySelector('.katex-display')).not.toBeNull();
 
-    // End-of-message layered source list
+    // End-of-message layered source list shows packaged Wenzhou textbook + topic, ZERO raw filenames
     const sourceSection = screen.getByLabelText('参考来源');
-    expect(sourceSection).toHaveTextContent('gen_hig_che_04');
-    expect(sourceSection).toHaveTextContent('gen_hig_che_05');
+    expect(sourceSection).toHaveTextContent('高中化学 · 苏教版');
+    expect(document.body.innerHTML).not.toMatch(/gen_hig_che_|\.txt/i);
   });
 });
 
@@ -367,5 +381,156 @@ describe('chatStore guided mode SSE pass-through', () => {
     expect(assistantMsg.quizCard?.answer).toBe('A');
     expect(assistantMsg.guidedState?.action).toBe('probe');
     expect(assistantMsg.citations?.[0].marker).toBe('[1]');
+  });
+});
+
+describe('Wenzhou textbook edition mapping & zero raw-filename leakage', () => {
+  it('maps all Zhejiang Wenzhou elementary, middle, and high school editions accurately', () => {
+    // 小学
+    expect(lookupTextbookEdition('小学', '语文')).toBe('统编版');
+    expect(lookupTextbookEdition('小学', '道德与法治')).toBe('统编版');
+    expect(lookupTextbookEdition('小学', '数学')).toBe('人教版');
+    expect(lookupTextbookEdition('小学', '英语')).toBe('人教版（PEP）');
+    expect(lookupTextbookEdition('小学', '科学')).toBe('教科版');
+
+    // 初中（温州英语必须为外研版，不是人教版）
+    expect(lookupTextbookEdition('初中', '语文')).toBe('统编版');
+    expect(lookupTextbookEdition('初中', '道德与法治')).toBe('统编版');
+    expect(lookupTextbookEdition('初中', '历史')).toBe('统编版');
+    expect(lookupTextbookEdition('初中', '数学')).toBe('浙教版');
+    expect(lookupTextbookEdition('初中', '科学')).toBe('浙教版');
+    expect(lookupTextbookEdition('初中', '英语')).toBe('外研版');
+    expect(lookupTextbookEdition('初中', '历史与社会')).toBe('人教版');
+    expect(lookupTextbookEdition('初中', '地理')).toBe('人教版');
+
+    // 高中
+    expect(lookupTextbookEdition('高中', '语文')).toBe('统编版');
+    expect(lookupTextbookEdition('高中', '思想政治')).toBe('统编版');
+    expect(lookupTextbookEdition('高中', '历史')).toBe('统编版');
+    expect(lookupTextbookEdition('高中', '数学')).toBe('人教A版');
+    expect(lookupTextbookEdition('高中', '英语')).toBe('人教版（2019新版）');
+    expect(lookupTextbookEdition('高中', '物理')).toBe('人教版');
+    expect(lookupTextbookEdition('高中', '化学')).toBe('苏教版');
+    expect(lookupTextbookEdition('高中', '生物')).toBe('浙科版');
+    expect(lookupTextbookEdition('高中', '地理')).toBe('湘教版');
+    expect(lookupTextbookEdition('高中', '信息技术')).toBe('浙教版');
+    expect(lookupTextbookEdition('高中', '通用技术')).toBe('苏教版');
+
+    expect(Object.keys(WENZHOU_TEXTBOOK_EDITIONS)).toEqual(['小学', '初中', '高中']);
+  });
+
+  it('formats mapped & unmapped corpus sources without exposing filenames or fabricating chapters/pages', () => {
+    // High school biology (mapped → 浙科版)
+    const bio = formatTextbookSource(
+      'gen_hig_bio_02.txt',
+      '核酸是细胞内携带遗传信息的物质，包括 DNA 和 RNA。',
+    );
+    expect(bio.fullLabel).toBe('高中生物 · 浙科版 — 核酸与遗传信息');
+    expect(bio.fullLabel).not.toMatch(/gen_|\.txt|第.*章|必修|册|P\d+/);
+
+    // Elementary science (mapped → 教科版)
+    const eleSci = formatTextbookSource(
+      'gen_ele_sci_11.txt',
+      '计算盐水浓度时最常见错误是把水的质量当成盐水总质量。',
+    );
+    expect(eleSci.fullLabel).toBe('小学科学 · 教科版 — 盐水浓度');
+
+    // Middle school English (mapped → 外研版)
+    const midEng = formatTextbookSource(
+      'gen_mid_eng_03.txt',
+      '初中英语 - 一般过去时\n\n一、不规则动词变化',
+    );
+    expect(midEng.fullLabel).toBe('初中英语 · 外研版 — 一般过去时');
+
+    // Unmapped pair (小学奥数) → fallback to stage+subject without edition, NEVER filename
+    const oly = formatTextbookSource(
+      'gen_ele_oly_16.txt',
+      '小学奥数 - 浓度问题\n\n一、浓度问题是什么',
+    );
+    expect(oly.edition).toBeNull();
+    expect(oly.fullLabel).toBe('小学奥数 — 浓度问题');
+    expect(oly.fullLabel).not.toMatch(/gen_|\.txt/);
+
+    // Reasoning detail sanitization strips raw filenames
+    const sanitized = sanitizeReasoningDetail(
+      'gen_hig_bio_02.txt(0.93)；gen_ele_oly_16.txt(0.88)',
+      [
+        { source: 'gen_hig_bio_02.txt', text: '核酸是细胞内携带遗传信息的物质。' },
+        { source: 'gen_ele_oly_16.txt', text: '小学奥数 - 浓度问题' },
+      ],
+    );
+    expect(sanitized).toContain('高中生物 · 浙科版 — 核酸与遗传信息');
+    expect(sanitized).toContain('小学奥数 — 浓度问题');
+    expect(sanitized).not.toMatch(/gen_|\.txt/);
+  });
+
+  it('never leaks raw filenames in SourceEvidenceTab, CitationSourceList, tooltip, aria-label, or title, and binds guided inline citations atomically', () => {
+    const sources = [
+      {
+        citation_index: 1,
+        source: 'gen_hig_bio_02.txt',
+        score: 0.93,
+        text: '核酸是细胞内携带遗传信息的物质，包括 DNA 和 RNA。',
+      },
+      {
+        citation_index: 2,
+        source: 'gen_hig_bio_06.txt',
+        score: 0.88,
+        text: '细胞核是遗传信息库，是细胞代谢和遗传的控制中心。',
+      },
+    ];
+
+    const guidedMsg: ChatMessage = {
+      id: 'msg_guided_bio',
+      role: 'assistant',
+      mode: 'guided',
+      stage: '高中',
+      createdAt: Date.now(),
+      content:
+        '在细胞结构层面，存放并控制遗传信息的是细胞核 [1][2]。\n你能区分“遗传信息的携带者”和“控制中心”吗 [1]？',
+      sources,
+      citations: [
+        { index: 1, marker: '[1]', source: 'gen_hig_bio_02.txt', score: 0.93 },
+        { index: 2, marker: '[2]', source: 'gen_hig_bio_06.txt', score: 0.88 },
+      ],
+      guidedState: {
+        stuck_count: 0,
+        attempt_status: 'initial',
+        action: 'probe',
+        fallback_full_explanation: false,
+        kp_id: '核酸与遗传信息',
+      },
+    };
+
+    const { container } = render(
+      <>
+        <MessageBubble
+          message={guidedMsg}
+          isBusy={false}
+          onRegenerate={vi.fn()}
+          onOpenInspector={vi.fn()}
+          onRecordDiagnosisAnswer={vi.fn()}
+          onOpenLightbox={vi.fn()}
+          onSolveProblem={vi.fn()}
+          onFavoriteMessage={vi.fn().mockResolvedValue(undefined)}
+        />
+        <SourceEvidenceTab
+          sources={sources}
+          highlightedIndex={0}
+          sourceContext={{ stage: '高中', kpId: '核酸与遗传信息' }}
+        />
+      </>,
+    );
+
+    // Guided prose binds 胞核 + [1][2] + 。 and 吗 + [1] + ？ atomically so citations never orphan
+    const groups = container.querySelectorAll('.study-citation-group');
+    expect(groups.length).toBeGreaterThanOrEqual(2);
+    expect(groups[0].textContent).toBe('胞核12。');
+    expect(groups[1].textContent).toBe('吗1？');
+
+    // Every rendered label (evidence tab, source list, aria-labels, titles) has ZERO raw filenames
+    expect(container.innerHTML).not.toMatch(/gen_hig_bio_|\.txt/i);
+    expect(container.textContent).toContain('高中生物 · 浙科版 — 核酸与遗传信息');
+    expect(container.textContent).toContain('高中生物 · 浙科版 — 细胞核与遗传控制');
   });
 });

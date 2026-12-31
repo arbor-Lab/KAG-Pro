@@ -1,11 +1,13 @@
 import { BookOpenCheck, HelpCircle } from 'lucide-react';
 import type { CitationItem, SourceItem } from '../../types/api';
+import type { SourceFormattingContext } from '../../utils/textbookSourceMeta';
 import { MarkdownRenderer } from './MarkdownRenderer';
 
 interface GuidedQuestionCardProps {
   question: string;
   sources?: SourceItem[];
   citations?: CitationItem[];
+  sourceContext?: SourceFormattingContext;
   isStreaming?: boolean;
   canRevealFullExplanation: boolean;
   isBusy?: boolean;
@@ -25,6 +27,7 @@ export function GuidedQuestionCard({
   question,
   sources,
   citations,
+  sourceContext,
   isStreaming = false,
   canRevealFullExplanation,
   isBusy = false,
@@ -58,6 +61,7 @@ export function GuidedQuestionCard({
         content={question}
         sources={sources}
         citations={citations}
+        sourceContext={sourceContext}
         isStreaming={isStreaming}
         onCitationClick={onCitationClick}
         onCitationHover={onCitationHover}

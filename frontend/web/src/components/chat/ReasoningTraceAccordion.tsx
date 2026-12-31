@@ -20,6 +20,10 @@ import type {
 } from '../../types/api';
 import type { ThoughtStep } from '../../types/chat';
 import { formatDurationSeconds, formatMs } from '../../utils/dateGroups';
+import {
+  sanitizeReasoningDetail,
+  type SourceFormattingContext,
+} from '../../utils/textbookSourceMeta';
 
 interface ReasoningTraceAccordionProps {
   thoughts: ThoughtStep[];
@@ -28,6 +32,7 @@ interface ReasoningTraceAccordionProps {
   aborted?: boolean;
   durationMs?: number;
   sources?: SourceItem[];
+  sourceContext?: SourceFormattingContext;
   verification?: NormalizedVerification | null;
   timings?: PipelineTimings;
 }
@@ -143,6 +148,7 @@ export function ReasoningTraceAccordion({
   aborted,
   durationMs,
   sources,
+  sourceContext,
   verification,
   timings,
 }: ReasoningTraceAccordionProps) {
@@ -284,7 +290,7 @@ export function ReasoningTraceAccordion({
                           className="mt-0.5 text-xs leading-relaxed"
                           style={{ color: 'var(--text-tertiary)' }}
                         >
-                          {step.detail}
+                          {sanitizeReasoningDetail(step.detail, sources, sourceContext)}
                         </p>
                       ) : null}
                     </div>

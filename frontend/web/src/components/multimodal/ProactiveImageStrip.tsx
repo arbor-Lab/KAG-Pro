@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Image as ImageIcon, ZoomIn } from 'lucide-react';
 import type { ProactiveImageItem } from '../../types/api';
 import type { LightboxImageItem } from '../../types/chat';
+import {
+  formatTextbookSource,
+  isRawSourceIdentifier,
+} from '../../utils/textbookSourceMeta';
 
 const VISUAL_CONCEPT_PATTERNS: RegExp[] = [
   // Math geometry & function graphs
@@ -57,10 +61,17 @@ export function ProactiveImageStrip({
     return null;
   }
 
+  const formatImageSource = (raw?: string, caption?: string) => {
+    if (!raw) return '教材图库';
+    return isRawSourceIdentifier(raw)
+      ? formatTextbookSource(raw, caption || '').fullLabel
+      : raw;
+  };
+
   const lightboxItems: LightboxImageItem[] = visibleImages.map((img) => ({
     url: img.url,
     caption: img.caption,
-    source: img.source,
+    source: formatImageSource(img.source, img.caption),
     score: img.score,
   }));
 
@@ -132,9 +143,9 @@ export function ProactiveImageStrip({
                   <span
                     className="truncate"
                     style={{ color: 'var(--text-tertiary)' }}
-                    title={img.source}
+                    title={formatImageSource(img.source, img.caption)}
                   >
-                    {img.source || '教材图库'}
+                    {formatImageSource(img.source, img.caption)}
                   </span>
                   {scorePct !== null ? (
                     <span
